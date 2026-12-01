@@ -18,7 +18,17 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_te
 from sklearn.metrics import accuracy_score, log_loss, confusion_matrix, top_k_accuracy_score
 import joblib
 
-FEATURE_COLS = ["Math", "Biology", "Computer", "Communication", "Leadership", "Background"]
+FEATURE_COLS = [
+    "Analytical Thinking",
+    "Problem-Solving",
+    "Technical & Digital Skills",
+    "Research & Investigation",
+    "Communication & Presentation",
+    "Decision-Making & Critical Thinking",
+    "Creativity & Design",
+    "Leadership & Organization",
+    "Background",
+]
 TARGET_COL = "Career"
 
 

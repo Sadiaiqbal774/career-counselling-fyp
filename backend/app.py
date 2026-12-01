@@ -3251,19 +3251,24 @@ def chatbot_history():
 VALID_BACKGROUNDS = ["Pre-Medical", "Pre-Engineering", "ICS", "Commerce", "Arts"]
 
 
+SKILL_COLUMNS = [
+    "Analytical Thinking",
+    "Problem-Solving",
+    "Technical & Digital Skills",
+    "Research & Investigation",
+    "Communication & Presentation",
+    "Decision-Making & Critical Thinking",
+    "Creativity & Design",
+    "Leadership & Organization",
+]
+
+
 def generate_career_reasons(data, career, field, background):
     dominant = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(career, [])
-    skill_names = {
-        "Math": "Mathematics",
-        "Biology": "Biology",
-        "Computer": "Computer / IT",
-        "Communication": "Communication",
-        "Leadership": "Leadership",
-    }
     reasons = []
     for s in dominant:
         if s in data:
-            reasons.append(f"Strong rating in {skill_names.get(s, s)} ({data[s]}/5)")
+            reasons.append(f"Strong rating in {s} ({data[s]}/5)")
     reasons.append(f"Eligible for {field} through your {background} background")
     return reasons
 
@@ -3271,15 +3276,8 @@ def generate_career_reasons(data, career, field, background):
 def build_career_explanation(predicted_career, predicted_field, confidence, data, marks, background):
     points = []
     dominant = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(predicted_career, [])
-    skill_names = {
-        "Math": "Mathematics",
-        "Biology": "Biology",
-        "Computer": "Computer / IT",
-        "Communication": "Communication",
-        "Leadership": "Leadership",
-    }
-    dom_str = ", ".join([skill_names.get(s, s) for s in dominant]) if dominant else "your profile"
-    points.append(f"Your interest ratings (especially {dom_str}) strongly align with {predicted_career}.")
+    dom_str = ", ".join(dominant) if dominant else "your profile"
+    points.append(f"Your skill ratings (especially {dom_str}) strongly align with {predicted_career}.")
     points.append(f"Your {background} academic background qualifies for degree programs in {predicted_field}.")
     points.append(f"Your average marks of {marks:.0f}% were used to filter university programs you are eligible for.")
     return points
@@ -3389,12 +3387,12 @@ def predict():
         if marks < 0 or marks > 100:
             return jsonify({"error": "Marks must be between 0 and 100."}), 400
 
-        # 3. Validate the 5 interest ratings (Math, Biology, Computer, Communication, Leadership: int 1-5)
+        # 3. Validate the 8 skill ratings (int 1-5)
         ratings = {}
-        for skill in ["Math", "Biology", "Computer", "Communication", "Leadership"]:
+        for skill in SKILL_COLUMNS:
             raw_val = data.get(skill)
             if raw_val is None or str(raw_val).strip() == "":
-                return jsonify({"error": f"Missing interest rating for {skill}. Must be an integer from 1 to 5."}), 400
+                return jsonify({"error": f"Missing skill rating for {skill}. Must be an integer from 1 to 5."}), 400
             try:
                 val = int(raw_val)
             except (ValueError, TypeError):

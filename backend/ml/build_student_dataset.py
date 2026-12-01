@@ -5,21 +5,16 @@ This script generates synthetic student assessment data based on domain-defined 
 profiles and academic background eligibility rules. It is designed for training career guidance
 classification models without requiring a 'Marks' column.
 
-Target Interest Profiles (mean ratings on a 1-5 scale, order: Math, Biology, Computer, Communication, Leadership; std=0.7):
-- MBBS:                 Math 1.8, Biology 4.8, Computer 1.8, Communication 3.8, Leadership 3.0
-- Pharmacy:             Math 2.8, Biology 4.4, Computer 2.2, Communication 2.2, Leadership 2.0
-- Biotechnology:        Math 3.6, Biology 3.8, Computer 3.8, Communication 1.8, Leadership 1.8
-- Psychology:           Math 1.6, Biology 3.2, Computer 1.6, Communication 4.6, Leadership 2.6
-- Law:                  Math 1.8, Biology 1.8, Computer 1.8, Communication 4.8, Leadership 4.8
-- Engineering:          Math 4.8, Biology 1.6, Computer 3.0, Communication 2.0, Leadership 3.4
-- BSCS:                 Math 4.2, Biology 1.2, Computer 4.8, Communication 1.8, Leadership 1.8
-- Software Engineering: Math 3.0, Biology 1.2, Computer 4.8, Communication 3.4, Leadership 3.4
-- Data Science:         Math 4.9, Biology 2.0, Computer 3.9, Communication 1.6, Leadership 2.4
-- BBA:                  Math 3.0, Biology 1.4, Computer 2.0, Communication 3.8, Leadership 4.8
-- Accounting:           Math 4.2, Biology 1.2, Computer 2.8, Communication 1.8, Leadership 3.0
-- Economics:            Math 3.8, Biology 1.8, Computer 1.6, Communication 3.6, Leadership 2.4
-- Media Studies:        Math 1.4, Biology 1.6, Computer 3.6, Communication 4.8, Leadership 3.0
-- Education:            Math 2.4, Biology 2.8, Computer 1.4, Communication 4.2, Leadership 4.2
+Target Skill Profiles (mean ratings on a 1-5 scale):
+Skills:
+1. Analytical Thinking
+2. Problem-Solving
+3. Technical & Digital Skills
+4. Research & Investigation
+5. Communication & Presentation
+6. Decision-Making & Critical Thinking
+7. Creativity & Design
+8. Leadership & Organization
 
 Background Eligibility Rules:
 - Pre-Medical:     MBBS, Pharmacy, Biotechnology, Psychology, Law, BSCS, Software Engineering, Data Science
@@ -59,53 +54,90 @@ for bg, careers in BACKGROUND_CAREERS.items():
     for career in careers:
         CAREER_BACKGROUNDS.setdefault(career, []).append(bg)
 
-# Target interest profiles (means on 1-5 scale: Math, Biology, Computer, Communication, Leadership)
+# Target skill profiles (means on 1-5 scale for the 8 skill categories)
 CAREER_PROFILES = {
     "MBBS": {
-        "Math": 1.8, "Biology": 4.8, "Computer": 1.8, "Communication": 3.8, "Leadership": 3.0
+        "Analytical Thinking": 3.8, "Problem-Solving": 4.0, "Technical & Digital Skills": 2.0,
+        "Research & Investigation": 4.8, "Communication & Presentation": 4.2,
+        "Decision-Making & Critical Thinking": 4.8, "Creativity & Design": 1.8, "Leadership & Organization": 3.6,
     },
     "Pharmacy": {
-        "Math": 2.8, "Biology": 4.4, "Computer": 2.2, "Communication": 2.2, "Leadership": 2.0
+        "Analytical Thinking": 4.0, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.6,
+        "Research & Investigation": 4.9, "Communication & Presentation": 2.4,
+        "Decision-Making & Critical Thinking": 3.2, "Creativity & Design": 1.6, "Leadership & Organization": 2.0,
     },
     "Biotechnology": {
-        "Math": 3.6, "Biology": 3.8, "Computer": 3.8, "Communication": 1.8, "Leadership": 1.8
+        "Analytical Thinking": 4.2, "Problem-Solving": 4.0, "Technical & Digital Skills": 3.8,
+        "Research & Investigation": 5.0, "Communication & Presentation": 2.0,
+        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 2.4, "Leadership & Organization": 1.8,
     },
     "Psychology": {
-        "Math": 1.6, "Biology": 3.2, "Computer": 1.6, "Communication": 4.6, "Leadership": 2.6
+        "Analytical Thinking": 3.2, "Problem-Solving": 2.8, "Technical & Digital Skills": 1.8,
+        "Research & Investigation": 4.4, "Communication & Presentation": 4.8,
+        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 3.2, "Leadership & Organization": 2.6,
     },
     "Law": {
-        "Math": 1.8, "Biology": 1.8, "Computer": 1.8, "Communication": 4.8, "Leadership": 4.8
+        "Analytical Thinking": 4.0, "Problem-Solving": 3.6, "Technical & Digital Skills": 1.6,
+        "Research & Investigation": 4.6, "Communication & Presentation": 4.9,
+        "Decision-Making & Critical Thinking": 5.0, "Creativity & Design": 2.0, "Leadership & Organization": 4.4,
     },
     "Engineering": {
-        "Math": 4.8, "Biology": 1.6, "Computer": 3.0, "Communication": 2.0, "Leadership": 3.4
+        "Analytical Thinking": 4.6, "Problem-Solving": 4.9, "Technical & Digital Skills": 4.2,
+        "Research & Investigation": 3.0, "Communication & Presentation": 2.2,
+        "Decision-Making & Critical Thinking": 3.8, "Creativity & Design": 3.4, "Leadership & Organization": 3.6,
     },
     "BSCS": {
-        "Math": 4.2, "Biology": 1.2, "Computer": 4.8, "Communication": 1.8, "Leadership": 1.8
+        "Analytical Thinking": 4.6, "Problem-Solving": 4.8, "Technical & Digital Skills": 5.0,
+        "Research & Investigation": 2.8, "Communication & Presentation": 1.8,
+        "Decision-Making & Critical Thinking": 3.0, "Creativity & Design": 2.4, "Leadership & Organization": 1.8,
     },
     "Software Engineering": {
-        "Math": 3.0, "Biology": 1.2, "Computer": 4.8, "Communication": 3.4, "Leadership": 3.4
+        "Analytical Thinking": 3.8, "Problem-Solving": 4.6, "Technical & Digital Skills": 4.9,
+        "Research & Investigation": 2.4, "Communication & Presentation": 3.4,
+        "Decision-Making & Critical Thinking": 3.4, "Creativity & Design": 4.2, "Leadership & Organization": 3.6,
     },
     "Data Science": {
-        "Math": 4.9, "Biology": 2.0, "Computer": 3.9, "Communication": 1.6, "Leadership": 2.4
+        "Analytical Thinking": 5.0, "Problem-Solving": 4.6, "Technical & Digital Skills": 4.4,
+        "Research & Investigation": 4.4, "Communication & Presentation": 2.0,
+        "Decision-Making & Critical Thinking": 3.8, "Creativity & Design": 2.0, "Leadership & Organization": 2.2,
     },
     "BBA": {
-        "Math": 3.0, "Biology": 1.4, "Computer": 2.0, "Communication": 3.8, "Leadership": 4.8
+        "Analytical Thinking": 3.4, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.2,
+        "Research & Investigation": 2.2, "Communication & Presentation": 4.2,
+        "Decision-Making & Critical Thinking": 4.6, "Creativity & Design": 3.0, "Leadership & Organization": 5.0,
     },
     "Accounting": {
-        "Math": 4.2, "Biology": 1.2, "Computer": 2.8, "Communication": 1.8, "Leadership": 3.0
+        "Analytical Thinking": 4.9, "Problem-Solving": 4.0, "Technical & Digital Skills": 3.2,
+        "Research & Investigation": 3.0, "Communication & Presentation": 2.0,
+        "Decision-Making & Critical Thinking": 4.2, "Creativity & Design": 1.4, "Leadership & Organization": 2.8,
     },
     "Economics": {
-        "Math": 3.8, "Biology": 1.8, "Computer": 1.6, "Communication": 3.6, "Leadership": 2.4
+        "Analytical Thinking": 4.8, "Problem-Solving": 3.8, "Technical & Digital Skills": 2.4,
+        "Research & Investigation": 4.4, "Communication & Presentation": 3.6,
+        "Decision-Making & Critical Thinking": 4.4, "Creativity & Design": 1.8, "Leadership & Organization": 2.6,
     },
     "Media Studies": {
-        "Math": 1.4, "Biology": 1.6, "Computer": 3.6, "Communication": 4.8, "Leadership": 3.0
+        "Analytical Thinking": 2.0, "Problem-Solving": 2.4, "Technical & Digital Skills": 3.6,
+        "Research & Investigation": 2.8, "Communication & Presentation": 4.9,
+        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 5.0, "Leadership & Organization": 3.2,
     },
     "Education": {
-        "Math": 2.4, "Biology": 2.8, "Computer": 1.4, "Communication": 4.2, "Leadership": 4.2
+        "Analytical Thinking": 2.8, "Problem-Solving": 3.2, "Technical & Digital Skills": 2.0,
+        "Research & Investigation": 3.6, "Communication & Presentation": 4.8,
+        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 4.0, "Leadership & Organization": 4.4,
     },
 }
 
-SKILL_COLUMNS = ["Math", "Biology", "Computer", "Communication", "Leadership"]
+SKILL_COLUMNS = [
+    "Analytical Thinking",
+    "Problem-Solving",
+    "Technical & Digital Skills",
+    "Research & Investigation",
+    "Communication & Presentation",
+    "Decision-Making & Critical Thinking",
+    "Creativity & Design",
+    "Leadership & Organization",
+]
 ROWS_PER_PAIR = 40
 STD_DEV = 0.7
 NOISE_RATE = 0.05

@@ -725,6 +725,19 @@ function ScholarshipCard({ scholarship, index, yourMerit, isSaved, onToggleBookm
 }
 
 
+const SKILL_FIELDS = [
+  "Analytical Thinking",
+  "Problem-Solving",
+  "Technical & Digital Skills",
+  "Research & Investigation",
+  "Communication & Presentation",
+  "Decision-Making & Critical Thinking",
+  "Creativity & Design",
+  "Leadership & Organization",
+];
+
+const INITIAL_SKILL_STATE = Object.fromEntries(SKILL_FIELDS.map(skill => [skill, ""]));
+
 const INTEREST_OPTS = [
   { val: "1", label: "1" },
   { val: "2", label: "2" },
@@ -752,8 +765,7 @@ function UniversityRecommender() {
   const { currentUser } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    Math: "", Biology: "", Computer: "",
-    Communication: "", Leadership: "",
+    ...INITIAL_SKILL_STATE,
     Matric: "", Inter: "", Background: "", City: ""
   });
 
@@ -819,11 +831,7 @@ function UniversityRecommender() {
       const calcCity = (savedProfile.city && ["Lahore", "Islamabad"].includes(savedProfile.city)) ? savedProfile.city : (savedProfile.city || '');
 
       setFormData({
-        Math: "",
-        Biology: "",
-        Computer: "",
-        Communication: "",
-        Leadership: "",
+        ...INITIAL_SKILL_STATE,
         Matric: calcMatric,
         Inter: calcInter,
         Background: calcBackground,
@@ -846,12 +854,14 @@ function UniversityRecommender() {
     setFormData({ ...formData, [name]: nextValue });
   };
 
-  const validateForm = () => {
-    const { Math: mathVal, Biology: bioVal, Computer: compVal, Communication: commVal, Leadership: leadVal, Matric, Inter, Background, City } = formData;
+  const allSkillsSelected = SKILL_FIELDS.every(skill => Boolean(formData[skill]));
 
-    // Check all 5 sliders are chosen
-    if (!mathVal || !bioVal || !compVal || !commVal || !leadVal) {
-      return "Please select your rating (1 to 5) for all five interest areas (Math Interest, Biology Interest, Computer Interest, Communication Interest, Leadership Interest) before submitting.";
+  const validateForm = () => {
+    const { Matric, Inter, Background, City } = formData;
+
+    // Check all 8 skill ratings are chosen
+    if (!allSkillsSelected) {
+      return "Please select your rating (1 to 5) for all eight skill areas before submitting.";
     }
 
     // Check academic and location fields are filled
@@ -887,12 +897,11 @@ function UniversityRecommender() {
     setLoading(true);
 
     const avgMarks = (parseFloat(formData.Matric) + parseFloat(formData.Inter)) / 2;
+    const skillPayload = Object.fromEntries(
+      SKILL_FIELDS.map(skill => [skill, parseInt(formData[skill], 10)])
+    );
     const finalData = {
-      Math: parseInt(formData.Math),
-      Biology: parseInt(formData.Biology),
-      Computer: parseInt(formData.Computer),
-      Communication: parseInt(formData.Communication),
-      Leadership: parseInt(formData.Leadership),
+      ...skillPayload,
       Marks: avgMarks,
       Background: formData.Background,
       City: formData.City,
@@ -926,8 +935,7 @@ function UniversityRecommender() {
 
   const handleClearForm = () => {
     setFormData({
-      Math: "", Biology: "", Computer: "",
-      Communication: "", Leadership: "",
+      ...INITIAL_SKILL_STATE,
       Matric: "", Inter: "", Background: "", City: ""
     });
     setResult(null);
@@ -998,28 +1006,22 @@ function UniversityRecommender() {
 
         <form onSubmit={handleSubmit}>
 
-          {/* ── Interest Section ── */}
+          {/* ── Skill Section ── */}
           <p className="section-title">
-            <span className="step-badge">1</span> Interest Assessment
+            <span className="step-badge">1</span> Skill Assessment
           </p>
 
-          {[
-            { name: "Math", label: "Math Interest" },
-            { name: "Biology", label: "Biology Interest" },
-            { name: "Computer", label: "Computer Interest" },
-            { name: "Communication", label: "Communication Interest" },
-            { name: "Leadership", label: "Leadership Interest" },
-          ].map(({ name, label }) => (
-            <div className="field-group" key={name}>
-              <span className="field-label">{label}</span>
+          {SKILL_FIELDS.map((skill) => (
+            <div className="field-group" key={skill}>
+              <span className="field-label">{skill}</span>
               <p className="field-desc" style={{ margin: "2px 0 6px", fontSize: "12px", color: "var(--text-muted)" }}>
-                Scale 1 to 5 (1 = not interested, 5 = very interested)
+                Scale 1 to 5 (1 = beginner / low skill, 5 = expert / high skill)
               </p>
               <RadioPills
-                name={name}
+                name={skill}
                 options={INTEREST_OPTS}
                 onChange={handleChange}
-                value={formData[name]}
+                value={formData[skill]}
               />
             </div>
           ))}
@@ -1077,14 +1079,7 @@ function UniversityRecommender() {
           <div className="button-group">
             <button
               className="submit-btn"
-              disabled={
-                loading ||
-                !formData.Math ||
-                !formData.Biology ||
-                !formData.Computer ||
-                !formData.Communication ||
-                !formData.Leadership
-              }
+              disabled={loading || !allSkillsSelected}
             >
               {loading ? "Analysing your profile…" : " Get My Recommendations"}
             </button>
@@ -1098,9 +1093,9 @@ function UniversityRecommender() {
             </button>
           </div>
 
-          {(!formData.Math || !formData.Biology || !formData.Computer || !formData.Communication || !formData.Leadership) && (
+          {!allSkillsSelected && (
             <p style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "6px", textAlign: "center" }}>
-              Please select all 5 interest ratings above (Math, Biology, Computer, Communication, Leadership) to submit.
+              Please select all 8 skill ratings above to submit.
             </p>
           )}
 

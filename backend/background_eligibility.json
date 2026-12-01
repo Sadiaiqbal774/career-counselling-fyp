@@ -68,19 +68,19 @@
     "Economics": ["economics"]
   },
   "career_interest_labels": {
-    "MBBS": ["Biology", "Communication", "Leadership"],
-    "Pharmacy": ["Biology", "Math", "Computer"],
-    "Biotechnology": ["Biology", "Computer", "Math"],
-    "Psychology": ["Communication", "Biology", "Leadership"],
-    "Law": ["Communication", "Leadership"],
-    "Engineering": ["Math", "Leadership", "Computer"],
-    "BSCS": ["Computer", "Math"],
-    "Software Engineering": ["Computer", "Communication", "Leadership"],
-    "Data Science": ["Math", "Computer"],
-    "BBA": ["Leadership", "Communication", "Math"],
-    "Accounting": ["Math", "Leadership", "Computer"],
-    "Economics": ["Math", "Communication", "Leadership"],
-    "Media Studies": ["Communication", "Computer", "Leadership"],
-    "Education": ["Communication", "Leadership", "Biology"]
+    "MBBS": ["Research & Investigation", "Decision-Making & Critical Thinking", "Communication & Presentation"],
+    "Pharmacy": ["Research & Investigation", "Analytical Thinking", "Problem-Solving"],
+    "Biotechnology": ["Research & Investigation", "Analytical Thinking", "Technical & Digital Skills"],
+    "Psychology": ["Communication & Presentation", "Research & Investigation", "Decision-Making & Critical Thinking"],
+    "Law": ["Decision-Making & Critical Thinking", "Communication & Presentation", "Research & Investigation"],
+    "Engineering": ["Problem-Solving", "Analytical Thinking", "Technical & Digital Skills"],
+    "BSCS": ["Technical & Digital Skills", "Problem-Solving", "Analytical Thinking"],
+    "Software Engineering": ["Technical & Digital Skills", "Problem-Solving", "Creativity & Design"],
+    "Data Science": ["Analytical Thinking", "Problem-Solving", "Technical & Digital Skills"],
+    "BBA": ["Leadership & Organization", "Decision-Making & Critical Thinking", "Communication & Presentation"],
+    "Accounting": ["Analytical Thinking", "Decision-Making & Critical Thinking", "Problem-Solving"],
+    "Economics": ["Analytical Thinking", "Research & Investigation", "Decision-Making & Critical Thinking"],
+    "Media Studies": ["Creativity & Design", "Communication & Presentation", "Technical & Digital Skills"],
+    "Education": ["Communication & Presentation", "Leadership & Organization", "Creativity & Design"]
   }
 }
