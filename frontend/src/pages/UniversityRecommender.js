@@ -737,6 +737,19 @@ const SKILL_FIELDS = [
 ];
 
 const INITIAL_SKILL_STATE = Object.fromEntries(SKILL_FIELDS.map(skill => [skill, ""]));
+const EMPTY_FORM_STATE = { ...INITIAL_SKILL_STATE, Matric: "", Inter: "", Background: "", City: "" };
+
+const getFormStorageKey = (uid) => `universityRecommenderForm:${uid || "guest"}`;
+const getResultStorageKey = (uid) => `universityRecommenderResult:${uid || "guest"}`;
+
+const readSavedJson = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
 
 const INTEREST_OPTS = [
   { val: "1", label: "1" },
@@ -764,12 +777,12 @@ const CITY_OPTS = [
 function UniversityRecommender() {
   const { currentUser } = useAuth();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    ...INITIAL_SKILL_STATE,
-    Matric: "", Inter: "", Background: "", City: ""
+  const [formData, setFormData] = useState(() => {
+    const saved = readSavedJson(getFormStorageKey(currentUser?.id));
+    return saved ? { ...EMPTY_FORM_STATE, ...saved } : { ...EMPTY_FORM_STATE };
   });
 
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(() => readSavedJson(getResultStorageKey(currentUser?.id)));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
@@ -830,12 +843,21 @@ function UniversityRecommender() {
       const calcBackground = savedProfile.intermediate_group || savedProfile.intermediateGroup || modelAnswers.Background || '';
       const calcCity = (savedProfile.city && ["Lahore", "Islamabad"].includes(savedProfile.city)) ? savedProfile.city : (savedProfile.city || '');
 
-      setFormData({
-        ...INITIAL_SKILL_STATE,
-        Matric: calcMatric,
-        Inter: calcInter,
-        Background: calcBackground,
-        City: calcCity,
+      const savedForm = readSavedJson(getFormStorageKey(currentUser?.id));
+      const savedResult = readSavedJson(getResultStorageKey(currentUser?.id));
+      if (savedResult) {
+        setResult(savedResult);
+      }
+
+      setFormData((prev) => {
+        const base = savedForm ? { ...EMPTY_FORM_STATE, ...savedForm } : prev;
+        return {
+          ...base,
+          Matric: base.Matric || calcMatric,
+          Inter: base.Inter || calcInter,
+          Background: base.Background || calcBackground,
+          City: base.City || calcCity,
+        };
       });
 
       setProfileLoaded(true);
@@ -851,7 +873,15 @@ function UniversityRecommender() {
   const handleChange = (e) => {
     const { name, value, type } = e.target;
     const nextValue = type === 'number' && value !== '' && Number(value) < 0 ? '0' : value;
-    setFormData({ ...formData, [name]: nextValue });
+    setFormData((prev) => {
+      const next = { ...prev, [name]: nextValue };
+      try {
+        localStorage.setItem(getFormStorageKey(currentUser?.id), JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
   };
 
   const allSkillsSelected = SKILL_FIELDS.every(skill => Boolean(formData[skill]));
@@ -925,6 +955,12 @@ function UniversityRecommender() {
         return;
       }
       setResult(data);
+      try {
+        localStorage.setItem(getFormStorageKey(currentUser?.id), JSON.stringify(formData));
+        localStorage.setItem(getResultStorageKey(currentUser?.id), JSON.stringify(data));
+      } catch {
+        // ignore storage quota errors
+      }
     } catch (err) {
       setError("Server not responding. Please make sure the backend is running.");
       setResult(null);
@@ -934,12 +970,15 @@ function UniversityRecommender() {
   };
 
   const handleClearForm = () => {
-    setFormData({
-      ...INITIAL_SKILL_STATE,
-      Matric: "", Inter: "", Background: "", City: ""
-    });
+    setFormData({ ...EMPTY_FORM_STATE });
     setResult(null);
     setError("");
+    try {
+      localStorage.removeItem(getFormStorageKey(currentUser?.id));
+      localStorage.removeItem(getResultStorageKey(currentUser?.id));
+    } catch {
+      // ignore storage errors
+    }
   };
 
   return (
