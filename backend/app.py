@@ -3322,7 +3322,40 @@ def score_university(row, marks, city, quiz_fields, field):
         why.append(f"Located in {city}")
     if field in quiz_fields:
         score += 5
+    uni_lower = str(row["university"]).lower()
+    if field == "Medicine & Health Sciences" and any(
+        k in uni_lower for k in ("medical", "health", "shifa", "aga khan", "riphah", "hamdard", "dow", "king edward", "khyber", "liaquat", "nishtar", "baqai")
+    ):
+        score += 20
+    elif field in ("Computer Science & Technology", "Engineering") and any(
+        k in uni_lower for k in ("nust", "fast", "comsats", "uet", "giki", "iba", "lums", "itu", "pieas", "bahria", "air university", "ned", "quaid-i-azam", "engineering", "technology")
+    ):
+        score += 15
     return round(min(max(score, 0), 100), 1), "; ".join(why)
+
+
+MEDICAL_UNI_KEYWORDS = (
+    "medical university", "health sciences", "medical sciences", "medical college",
+    "dental", "king edward", "dow university", "khyber medical", "nishtar",
+    "liaquat university of medical", "jinnah sindh medical", "baqai medical",
+    "peoples university of medical", "faisalabad medical", "rawalpindi medical",
+    "fatima jinnah medical", "ayub medical",
+)
+
+NON_MEDICAL_SPECIALIST_KEYWORDS = (
+    "engineering and technology", "university of engineering", "engineering university",
+    "institute of technology", "management sciences", "management and sciences",
+    "textile", "modern languages", "arid agriculture", "agriculture university",
+    "air university", "fast", "nust", "uet", "giki", "comsats", "kinnaird",
+    "fatima jinnah women", "gift university", "beaconhouse national", "virtual university",
+)
+
+
+def is_university_domain_compatible(university_name, predicted_field):
+    uni_lower = str(university_name or "").lower()
+    if predicted_field == "Medicine & Health Sciences":
+        return not any(kw in uni_lower for kw in NON_MEDICAL_SPECIALIST_KEYWORDS)
+    return not any(kw in uni_lower for kw in MEDICAL_UNI_KEYWORDS)
 
 
 def score_scholarship(row, marks, city, field):
@@ -3447,7 +3480,7 @@ def predict():
         if unmasked_top_field not in allowed_fields:
             needed_bgs = [bg for bg, flds in eligibility_rules.items() if unmasked_top_field in flds]
             background_notice = (
-                f"Your interest ratings strongly align with {unmasked_top_career} ({unmasked_top_field}), "
+                f"Your skill ratings strongly align with {unmasked_top_career} ({unmasked_top_field}), "
                 f"but students with a {background} background are not eligible for this field in Pakistan. "
                 f"Eligible backgrounds for this career include: {', '.join(needed_bgs)}."
             )
@@ -3484,6 +3517,14 @@ def predict():
 
         career_progs = uni_df[uni_df["program"].apply(matches_career)].drop_duplicates(subset=["university", "program"])
         field_progs = uni_df[uni_df["program"].apply(matches_field)].drop_duplicates(subset=["university", "program"])
+
+        # Filter out domain-mismatched universities (e.g. medical universities for CS, engineering/management unis for MBBS)
+        compatible_career = career_progs[career_progs["university"].apply(lambda u: is_university_domain_compatible(u, predicted_field))]
+        if not compatible_career.empty:
+            career_progs = compatible_career
+        compatible_field = field_progs[field_progs["university"].apply(lambda u: is_university_domain_compatible(u, predicted_field))]
+        if not compatible_field.empty:
+            field_progs = compatible_field
 
         clean_city = str(city).strip().lower() if city else ""
 

@@ -66,13 +66,15 @@ def main():
 
     # Compare ONLY these two settings
     settings = {
-        "Setting 1: RandomForestClassifier(n_estimators=100, random_state=42)": {
+        "Setting 1: RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42)": {
             "n_estimators": 100,
+            "class_weight": "balanced",
             "random_state": 42,
         },
-        "Setting 2: RandomForestClassifier(n_estimators=300, min_samples_leaf=3, random_state=42)": {
+        "Setting 2: RandomForestClassifier(n_estimators=300, min_samples_leaf=3, class_weight='balanced', random_state=42)": {
             "n_estimators": 300,
             "min_samples_leaf": 3,
+            "class_weight": "balanced",
             "random_state": 42,
         },
     }

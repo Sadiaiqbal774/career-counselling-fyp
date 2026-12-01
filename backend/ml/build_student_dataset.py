@@ -57,19 +57,19 @@ for bg, careers in BACKGROUND_CAREERS.items():
 # Target skill profiles (means on 1-5 scale for the 8 skill categories)
 CAREER_PROFILES = {
     "MBBS": {
-        "Analytical Thinking": 3.8, "Problem-Solving": 4.0, "Technical & Digital Skills": 2.0,
-        "Research & Investigation": 4.8, "Communication & Presentation": 4.2,
-        "Decision-Making & Critical Thinking": 4.8, "Creativity & Design": 1.8, "Leadership & Organization": 3.6,
+        "Analytical Thinking": 4.4, "Problem-Solving": 4.4, "Technical & Digital Skills": 2.2,
+        "Research & Investigation": 4.9, "Communication & Presentation": 4.4,
+        "Decision-Making & Critical Thinking": 4.9, "Creativity & Design": 2.0, "Leadership & Organization": 4.0,
     },
     "Pharmacy": {
-        "Analytical Thinking": 4.0, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.6,
-        "Research & Investigation": 4.9, "Communication & Presentation": 2.4,
+        "Analytical Thinking": 4.0, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.2,
+        "Research & Investigation": 4.8, "Communication & Presentation": 2.4,
         "Decision-Making & Critical Thinking": 3.2, "Creativity & Design": 1.6, "Leadership & Organization": 2.0,
     },
     "Biotechnology": {
-        "Analytical Thinking": 4.2, "Problem-Solving": 4.0, "Technical & Digital Skills": 3.8,
+        "Analytical Thinking": 4.2, "Problem-Solving": 3.8, "Technical & Digital Skills": 3.2,
         "Research & Investigation": 5.0, "Communication & Presentation": 2.0,
-        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 2.4, "Leadership & Organization": 1.8,
+        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 2.2, "Leadership & Organization": 1.8,
     },
     "Psychology": {
         "Analytical Thinking": 3.2, "Problem-Solving": 2.8, "Technical & Digital Skills": 1.8,
@@ -92,9 +92,9 @@ CAREER_PROFILES = {
         "Decision-Making & Critical Thinking": 3.0, "Creativity & Design": 2.4, "Leadership & Organization": 1.8,
     },
     "Software Engineering": {
-        "Analytical Thinking": 3.8, "Problem-Solving": 4.6, "Technical & Digital Skills": 4.9,
-        "Research & Investigation": 2.4, "Communication & Presentation": 3.4,
-        "Decision-Making & Critical Thinking": 3.4, "Creativity & Design": 4.2, "Leadership & Organization": 3.6,
+        "Analytical Thinking": 3.6, "Problem-Solving": 4.5, "Technical & Digital Skills": 4.9,
+        "Research & Investigation": 2.0, "Communication & Presentation": 3.0,
+        "Decision-Making & Critical Thinking": 3.0, "Creativity & Design": 3.8, "Leadership & Organization": 3.0,
     },
     "Data Science": {
         "Analytical Thinking": 5.0, "Problem-Solving": 4.6, "Technical & Digital Skills": 4.4,
