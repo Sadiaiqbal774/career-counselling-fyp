@@ -6,6 +6,79 @@ export const answerScores = {
   'Strongly Disagree': 1,
 };
 
+export const defaultQuestionOptions = Object.entries(answerScores).map(([label, points]) => ({
+  label,
+  points,
+}));
+
+export const categoryOrder = ['Technology', 'Medical', 'Business', 'Arts'];
+
+const categoryAliasMap = {
+  technology: 'Technology',
+  technical: 'Technology',
+  tech: 'Technology',
+  medical: 'Medical',
+  medicine: 'Medical',
+  healthcare: 'Medical',
+  business: 'Business',
+  arts: 'Arts',
+  'creative arts': 'Arts',
+};
+
+export function normalizeQuizCategory(category) {
+  if (!category || typeof category !== 'string') return null;
+  return categoryAliasMap[category.trim().toLowerCase()] || null;
+}
+
+export function getQuestionOptions(question) {
+  if (Array.isArray(question?.options) && question.options.length > 0) {
+    return question.options.map((opt) => ({
+      label: String(opt.label ?? ''),
+      points: Number(opt.points) || 0,
+    }));
+  }
+  return defaultQuestionOptions;
+}
+
+export function resolveOptionPoints(question, selectedLabel) {
+  if (!selectedLabel) return 0;
+  const options = getQuestionOptions(question);
+  const matched = options.find((opt) => opt.label === selectedLabel);
+  if (matched) return Number(matched.points) || 0;
+  return Number(answerScores[selectedLabel]) || 0;
+}
+
+export function getQuestionMaxPoints(question) {
+  const options = getQuestionOptions(question);
+  if (!options.length) return 5;
+  return Math.max(...options.map((opt) => Number(opt.points) || 0), 0);
+}
+
+export function calculateQuizScores(questions, answers, baseScores = null) {
+  const accumulator = { ...getEmptyScores(), ...(baseScores || {}) };
+  (questions || []).forEach((question) => {
+    const category = normalizeQuizCategory(question.category);
+    if (!category || !categoryOrder.includes(category)) return;
+    const answer = answers?.[question.id];
+    if (answer) {
+      accumulator[category] = (Number(accumulator[category]) || 0) + resolveOptionPoints(question, answer);
+    }
+  });
+  return accumulator;
+}
+
+export function computeMaxQuizScore(genQuestions, specificByCat, topCategories = []) {
+  const generalMax = (genQuestions || []).reduce((sum, q) => sum + getQuestionMaxPoints(q), 0);
+  const targetCats = Array.isArray(topCategories) && topCategories.length > 0
+    ? topCategories
+    : ['Technology'];
+  const specificMax = targetCats.reduce(
+    (sum, cat) => sum + ((specificByCat?.[cat] || []).reduce((s, q) => s + getQuestionMaxPoints(q), 0)),
+    0,
+  );
+  return Math.max(1, generalMax + specificMax);
+}
+
 export const storageKeys = {
   scores: 'careerQuizScores',
   topCategories: 'careerQuizTopCategories',
@@ -13,8 +86,6 @@ export const storageKeys = {
 };
 
 export const userStorageKey = (key, userId) => `${key}:${userId || 'guest'}`;
-
-export const categoryOrder = ['Technology', 'Medical', 'Business', 'Arts'];
 
 export const generalQuestions = [
   {

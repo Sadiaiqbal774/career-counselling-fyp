@@ -1,45 +1,65 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import useQuizQuestions from '../hooks/useQuizQuestions';
 import supabase from '../lib/supabase';
 import {
-  answerScores,
-  generalQuestions,
-  getEmptyScores,
+  calculateQuizScores,
+  getQuestionOptions,
   getTopTiedCategories,
   storageKeys,
   userStorageKey,
 } from '../data/quizData';
 
-const answerOptions = Object.keys(answerScores);
-
-const calculateScores = (answers) =>
-  generalQuestions.reduce(
-    (accumulator, question) => {
-      const answer = answers[question.id];
-      if (answer) {
-        accumulator[question.category] += answerScores[answer];
-      }
-      return accumulator;
-    },
-    getEmptyScores(),
-  );
-
 function GeneralQuiz() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { generalQuestions, loading: loadingQuestions } = useQuizQuestions();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [errorMessage, setErrorMessage] = useState('');
 
+  useEffect(() => {
+    if (generalQuestions.length > 0 && currentQuestionIndex >= generalQuestions.length) {
+      setCurrentQuestionIndex(generalQuestions.length - 1);
+    }
+  }, [generalQuestions.length, currentQuestionIndex]);
+
   const currentQuestion = generalQuestions[currentQuestionIndex];
   const isLastQuestion = currentQuestionIndex === generalQuestions.length - 1;
-  const currentAnswer = answers[currentQuestion.id] ?? '';
+  const currentAnswer = currentQuestion ? (answers[currentQuestion.id] ?? '') : '';
+  const answerOptions = useMemo(
+    () => getQuestionOptions(currentQuestion),
+    [currentQuestion],
+  );
 
   const progressText = useMemo(
     () => `Question ${currentQuestionIndex + 1} of ${generalQuestions.length}`,
-    [currentQuestionIndex],
+    [currentQuestionIndex, generalQuestions.length],
   );
+
+  if (loadingQuestions) {
+    return (
+      <main className="page-shell">
+        <section className="card quiz-card" style={{ textAlign: 'center', padding: '48px 24px' }}>
+          <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>Loading quiz questions…</p>
+        </section>
+      </main>
+    );
+  }
+
+  if (!currentQuestion) {
+    return (
+      <main className="page-shell">
+        <section className="card quiz-card" style={{ textAlign: 'center', padding: '48px 24px' }}>
+          <p style={{ marginBottom: '16px' }}>No quiz questions are available right now.</p>
+          <button type="button" className="primary-button" onClick={() => navigate('/dashboard')}>
+            Back to Dashboard
+          </button>
+        </section>
+      </main>
+    );
+  }
 
   const handleAnswerSelect = (answer) => {
     setAnswers((prevAnswers) => ({
@@ -59,7 +79,7 @@ function GeneralQuiz() {
       ...answers,
       [currentQuestion.id]: currentAnswer,
     };
-    const updatedScores = calculateScores(nextAnswers);
+    const updatedScores = calculateQuizScores(generalQuestions, nextAnswers);
 
     if (isLastQuestion) {
       const topCategories = getTopTiedCategories(updatedScores);
@@ -109,12 +129,12 @@ function GeneralQuiz() {
         <div className="option-grid">
           {answerOptions.map((option) => (
             <button
-              key={option}
+              key={option.label}
               type="button"
-              className={`option-button ${currentAnswer === option ? 'selected' : ''}`}
-              onClick={() => handleAnswerSelect(option)}
+              className={`option-button ${currentAnswer === option.label ? 'selected' : ''}`}
+              onClick={() => handleAnswerSelect(option.label)}
             >
-              {option}
+              {option.label}
             </button>
           ))}
         </div>

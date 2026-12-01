@@ -99,9 +99,85 @@ admin_json_resources = {
     "eligibility": backend_dir / "eligibility_criteria.json",
     "activity": backend_dir / "system_activity.json",
     "deleted_users": backend_dir / "deleted_users.json",
+    "quiz-questions": backend_dir / "quiz_questions.json",
 }
 # These resources are monitoring/audit logs, not admin-managed content — never deletable.
 read_only_admin_resources = {"chatbot-interactions", "activity", "deleted_users"}
+
+VALID_QUIZ_TYPES = ("general", "specific")
+VALID_QUIZ_CATEGORIES = ("Technology", "Medical", "Business", "Arts")
+QUIZ_CATEGORY_ALIASES = {
+    "technology": "Technology",
+    "technical": "Technology",
+    "tech": "Technology",
+    "medical": "Medical",
+    "medicine": "Medical",
+    "healthcare": "Medical",
+    "business": "Business",
+    "arts": "Arts",
+    "creative arts": "Arts",
+}
+DEFAULT_QUIZ_OPTIONS = [
+    {"label": "Strongly Agree", "points": 5},
+    {"label": "Agree", "points": 4},
+    {"label": "Neutral", "points": 3},
+    {"label": "Disagree", "points": 2},
+    {"label": "Strongly Disagree", "points": 1},
+]
+
+
+def validate_and_normalize_quiz_question(payload):
+    """Validate and normalize an admin-managed quiz MCQ so its category always maps
+    to a canonical scoring bucket (Technology, Medical, Business, Arts)."""
+    if not isinstance(payload, dict):
+        return None, "A JSON object is required."
+
+    quiz_type = str(payload.get("quizType") or "").strip().lower()
+    if quiz_type not in VALID_QUIZ_TYPES:
+        return None, "Quiz type must be 'general' or 'specific'."
+
+    raw_category = str(payload.get("category") or "").strip()
+    canonical_category = QUIZ_CATEGORY_ALIASES.get(raw_category.lower())
+    if not canonical_category:
+        return None, f"Category must be one of: {', '.join(VALID_QUIZ_CATEGORIES)}."
+
+    text = str(payload.get("text") or "").strip()
+    if not text:
+        return None, "Question text is required."
+
+    raw_options = payload.get("options")
+    if raw_options is None:
+        normalized_options = [dict(opt) for opt in DEFAULT_QUIZ_OPTIONS]
+    else:
+        if not isinstance(raw_options, list) or len(raw_options) < 2:
+            return None, "At least 2 MCQ options are required."
+        normalized_options = []
+        seen_labels = set()
+        for opt in raw_options:
+            if not isinstance(opt, dict):
+                return None, "Each option must be an object with label and points."
+            label = str(opt.get("label") or "").strip()
+            if not label:
+                return None, "All MCQ option labels must be non-empty."
+            label_key = label.lower()
+            if label_key in seen_labels:
+                return None, f"Duplicate MCQ option '{label}' is not allowed."
+            seen_labels.add(label_key)
+            try:
+                pts = float(opt.get("points"))
+            except (TypeError, ValueError):
+                return None, f"Option '{label}' must have a numeric points value."
+            if pts < 0 or pts > 100:
+                return None, f"Points for option '{label}' must be between 0 and 100."
+            pts_val = int(pts) if pts.is_integer() else round(pts, 2)
+            normalized_options.append({"label": label, "points": pts_val})
+
+    return {
+        "quizType": quiz_type,
+        "category": canonical_category,
+        "text": text,
+        "options": normalized_options,
+    }, None
 
 # Percentages and money caps entered by admins must never be negative.
 non_negative_numeric_fields = ("income_cap_pkr", "min_merit_pct", "minimumMarks")
@@ -2891,6 +2967,13 @@ def admin_resource(resource):
         record = {column: str(payload.get(column, "")).strip() for column in columns}
         records.append({"id": str(len(records)), **record})
         save_admin_records(resource, records)
+    elif resource == "quiz-questions":
+        normalized, err = validate_and_normalize_quiz_question(payload)
+        if err:
+            return jsonify({"message": err}), 400
+        record = {"id": secrets.token_hex(8), **normalized}
+        records.append(record)
+        save_json_records(resource, records)
     elif resource in admin_json_resources:
         record = {"id": secrets.token_hex(8), **payload}
         records.append(record)
@@ -2908,7 +2991,14 @@ def admin_resource(resource):
         records.append({"id": str(len(records)), **record})
         save_admin_records(resource, records)
     created_rec = records[-1]
-    item_title = created_rec.get("name") or created_rec.get("title") or created_rec.get("field") or created_rec.get("degree_name") or f"Record {created_rec.get('id')}"
+    item_title = (
+        created_rec.get("name")
+        or created_rec.get("title")
+        or created_rec.get("field")
+        or created_rec.get("degree_name")
+        or (created_rec.get("text")[:80] if isinstance(created_rec.get("text"), str) else None)
+        or f"Record {created_rec.get('id')}"
+    )
     log_activity(f"admin_{resource}_added", {
         "resource": resource,
         "recordId": str(created_rec.get("id")),
@@ -2935,6 +3025,15 @@ def admin_update_resource(resource, record_id):
     if record_index is None:
         return jsonify({"message": "Record not found."}), 404
     if request.method == "DELETE":
+        if resource == "quiz-questions":
+            target_rec = records[record_index]
+            if target_rec.get("quizType") == "general":
+                remaining_general = sum(
+                    1 for idx, rec in enumerate(records)
+                    if idx != record_index and rec.get("quizType") == "general"
+                )
+                if remaining_general < 1:
+                    return jsonify({"message": "At least one General Quiz question is required."}), 400
         deleted_record = records.pop(record_index)
         (save_json_records if resource in admin_json_resources else save_admin_records)(resource, records)
         if resource == "universities":
@@ -2942,7 +3041,13 @@ def admin_update_resource(resource, record_id):
             remaining_programs = [program for program in programs if str(program.get("university_id")) != record_id]
             if len(remaining_programs) != len(programs):
                 save_admin_records("programs", remaining_programs)
-        item_title = deleted_record.get("name") or deleted_record.get("title") or deleted_record.get("field") or f"Record {record_id}"
+        item_title = (
+            deleted_record.get("name")
+            or deleted_record.get("title")
+            or deleted_record.get("field")
+            or (deleted_record.get("text")[:80] if isinstance(deleted_record.get("text"), str) else None)
+            or f"Record {record_id}"
+        )
         log_activity(f"admin_{resource}_deleted", {
             "resource": resource,
             "recordId": str(record_id),
@@ -2984,6 +3089,19 @@ def admin_update_resource(resource, record_id):
         updated = {column: str(payload.get(column, "")).strip() for column in columns}
         records[record_index] = {"id": record_id, **updated}
         save_admin_records(resource, records)
+    elif resource == "quiz-questions":
+        normalized, err = validate_and_normalize_quiz_question(payload)
+        if err:
+            return jsonify({"message": err}), 400
+        if records[record_index].get("quizType") == "general" and normalized["quizType"] != "general":
+            remaining_general = sum(
+                1 for idx, rec in enumerate(records)
+                if idx != record_index and rec.get("quizType") == "general"
+            )
+            if remaining_general < 1:
+                return jsonify({"message": "At least one General Quiz question is required."}), 400
+        records[record_index] = {"id": record_id, **normalized}
+        save_json_records(resource, records)
     elif resource in admin_json_resources:
         records[record_index] = {"id": record_id, **{key: value for key, value in payload.items() if key != "id"}}
         save_json_records(resource, records)
@@ -2996,7 +3114,13 @@ def admin_update_resource(resource, record_id):
         updated = {column: str(payload.get(column, "")) for column in columns}
         records[record_index] = {"id": record_id, **updated}
         save_admin_records(resource, records)
-    item_title = payload.get("name") or payload.get("title") or payload.get("field") or f"Record {record_id}"
+    item_title = (
+        payload.get("name")
+        or payload.get("title")
+        or payload.get("field")
+        or (payload.get("text")[:80] if isinstance(payload.get("text"), str) else None)
+        or f"Record {record_id}"
+    )
     log_activity(f"admin_{resource}_updated", {
         "resource": resource,
         "recordId": str(record_id),
@@ -3157,6 +3281,17 @@ def ai_chat_query():
 def chatbot_responses():
     records = load_json_records("chatbot-responses") or []
     return jsonify({"responses": records}), 200
+
+
+@app.route("/api/quiz/questions", methods=["GET"])
+def quiz_questions():
+    records = load_json_records("quiz-questions") or []
+    quiz_type = request.args.get("quizType")
+    if quiz_type in VALID_QUIZ_TYPES:
+        records = [r for r in records if r.get("quizType") == quiz_type]
+    response = jsonify({"questions": records})
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate, max-age=0"
+    return response, 200
 
 
 @app.route("/api/chatbot/interactions", methods=["POST"])

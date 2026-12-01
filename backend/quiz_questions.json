@@ -1,0 +1,674 @@
+[
+  {
+    "id": "gen_1",
+    "quizType": "general",
+    "category": "Technology",
+    "text": "I enjoy solving problems with computers, apps, and digital tools.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_2",
+    "quizType": "general",
+    "category": "Business",
+    "text": "I like planning projects, organizing tasks, and leading teams.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_3",
+    "quizType": "general",
+    "category": "Medical",
+    "text": "I am interested in helping people stay healthy and feel better.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_4",
+    "quizType": "general",
+    "category": "Arts",
+    "text": "I enjoy drawing, music, writing, or other creative activities.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_5",
+    "quizType": "general",
+    "category": "Technology",
+    "text": "I would like to learn how websites, apps, or games are built.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_6",
+    "quizType": "general",
+    "category": "Business",
+    "text": "I like working with money, sales, marketing, or business ideas.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_7",
+    "quizType": "general",
+    "category": "Medical",
+    "text": "I stay calm and focused when I need to support someone in need.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "gen_8",
+    "quizType": "general",
+    "category": "Arts",
+    "text": "I enjoy expressing ideas through design, performance, or storytelling.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_tech_1",
+    "quizType": "specific",
+    "category": "Technology",
+    "text": "I enjoy learning about coding, software, and new digital tools.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_tech_2",
+    "quizType": "specific",
+    "category": "Technology",
+    "text": "I like finding efficient ways to automate repetitive work.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_tech_3",
+    "quizType": "specific",
+    "category": "Technology",
+    "text": "I would enjoy building apps, websites, or smart systems.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_tech_4",
+    "quizType": "specific",
+    "category": "Technology",
+    "text": "I am curious about data, cybersecurity, or artificial intelligence.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_med_1",
+    "quizType": "specific",
+    "category": "Medical",
+    "text": "I enjoy learning about the human body and health science.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_med_2",
+    "quizType": "specific",
+    "category": "Medical",
+    "text": "I would like to care for patients or support their recovery.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_med_3",
+    "quizType": "specific",
+    "category": "Medical",
+    "text": "I can handle careful, detail-oriented work in health-related settings.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_med_4",
+    "quizType": "specific",
+    "category": "Medical",
+    "text": "I am interested in medicine, nursing, or allied health careers.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_bus_1",
+    "quizType": "specific",
+    "category": "Business",
+    "text": "I enjoy making plans, setting goals, and managing resources.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_bus_2",
+    "quizType": "specific",
+    "category": "Business",
+    "text": "I like persuading people and sharing ideas clearly.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_bus_3",
+    "quizType": "specific",
+    "category": "Business",
+    "text": "I am interested in entrepreneurship, marketing, or finance.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_bus_4",
+    "quizType": "specific",
+    "category": "Business",
+    "text": "I enjoy making decisions that help a team or company grow.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_arts_1",
+    "quizType": "specific",
+    "category": "Arts",
+    "text": "I enjoy creating artwork, music, or visual designs.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_arts_2",
+    "quizType": "specific",
+    "category": "Arts",
+    "text": "I like expressing feelings or stories through creative work.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_arts_3",
+    "quizType": "specific",
+    "category": "Arts",
+    "text": "I am interested in media, animation, theatre, or content creation.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  },
+  {
+    "id": "spec_arts_4",
+    "quizType": "specific",
+    "category": "Arts",
+    "text": "I enjoy thinking creatively and trying original ideas.",
+    "options": [
+      {
+        "label": "Strongly Agree",
+        "points": 5
+      },
+      {
+        "label": "Agree",
+        "points": 4
+      },
+      {
+        "label": "Neutral",
+        "points": 3
+      },
+      {
+        "label": "Disagree",
+        "points": 2
+      },
+      {
+        "label": "Strongly Disagree",
+        "points": 1
+      }
+    ]
+  }
+]

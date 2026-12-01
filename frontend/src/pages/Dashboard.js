@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getEmptyScores } from '../data/quizData';
+import { computeMaxQuizScore, getEmptyScores } from '../data/quizData';
 import { getProfileCompletion, readUserProfile } from '../data/userData';
 import { getBookmarks } from '../data/bookmarkData';
+import useQuizQuestions from '../hooks/useQuizQuestions';
 import useQuizScores from '../hooks/useQuizScores';
 import useUserProfile from '../hooks/useUserProfile';
 import './Dashboard.css';
@@ -19,11 +20,12 @@ function Dashboard() {
   const savedCount = (bookmarks.universities?.length || 0) + (bookmarks.scholarships?.length || 0);
 
   const { scores: storedScores, topCategories: storedTopCategories } = useQuizScores(currentUser);
+  const { generalQuestions, specificQuestionsByCategory } = useQuizQuestions();
 
   const hasQuizResults = Boolean(storedScores);
   const scoreValues = storedScores ? Object.values(storedScores).map((v) => Number(v) || 0) : Object.values(getEmptyScores());
   const totalScore = scoreValues.reduce((sum, v) => sum + v, 0);
-  const maxScore = 60;
+  const maxScore = computeMaxQuizScore(generalQuestions, specificQuestionsByCategory, storedTopCategories);
   const assessmentProgress = hasQuizResults
     ? Math.min(100, Math.round((totalScore / maxScore) * 100))
     : 0;

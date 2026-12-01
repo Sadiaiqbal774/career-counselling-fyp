@@ -1,23 +1,20 @@
 import { useMemo, useState, useEffect } from 'react';
 import supabase from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
+import useQuizQuestions from '../hooks/useQuizQuestions';
 import { useNavigate } from 'react-router-dom';
 import {
-  answerScores,
+  calculateQuizScores,
   getEmptyScores,
-  specificQuestionsByCategory,
+  getQuestionOptions,
   storageKeys,
   userStorageKey,
 } from '../data/quizData';
 
-const answerOptions = Object.keys(answerScores);
-
-const calculateStagePoints = (answers) =>
-  Object.values(answers).reduce((total, answer) => total + answerScores[answer], 0);
-
 function SpecificQuiz() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const { specificQuestionsByCategory, loading: loadingQuestions } = useQuizQuestions();
 
   // ── Persist / load from localStorage + Supabase ───────────────────────────
   const [storedScores, setStoredScores] = useState(() =>
@@ -70,16 +67,22 @@ function SpecificQuiz() {
     return focusCategories.flatMap((cat) =>
       (specificQuestionsByCategory[cat] || []).map((q) => ({
         ...q,
-        id: `${cat}__${q.id}`,   // e.g. "Technology__1"
+        id: `${cat}__${q.id}`,   // e.g. "Technology__spec_tech_1"
         category: cat,
       }))
     );
-  }, [focusCategories]);
+  }, [focusCategories, specificQuestionsByCategory]);
 
   // ── Quiz state ─────────────────────────────────────────────────────────────
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => {
+    if (!loadingQuestions && !loadingFromSupabase && storedScores && storedTopCategories && allQuestions.length === 0) {
+      navigate('/result', { replace: true });
+    }
+  }, [loadingQuestions, loadingFromSupabase, storedScores, storedTopCategories, allQuestions.length, navigate]);
 
   const baseScores = useMemo(
     () => ({ ...getEmptyScores(), ...(storedScores || {}) }),
@@ -89,27 +92,18 @@ function SpecificQuiz() {
   const currentQuestion = allQuestions[currentQuestionIndex];
   const isLastQuestion = currentQuestionIndex === allQuestions.length - 1;
   const currentAnswer = currentQuestion ? (answers[currentQuestion.id] ?? '') : '';
+  const answerOptions = useMemo(
+    () => getQuestionOptions(currentQuestion),
+    [currentQuestion]
+  );
 
   const progressText = useMemo(
     () => `Question ${currentQuestionIndex + 1} of ${allQuestions.length}`,
     [currentQuestionIndex, allQuestions.length]
   );
 
-  // ── Derived score boost per category from current answers ──────────────────
-  const updatedScoresFromAnswers = useMemo(() => {
-    const updated = { ...baseScores };
-    focusCategories.forEach((cat) => {
-      const catAnswers = {};
-      allQuestions.forEach((q) => {
-        if (q.category === cat && answers[q.id]) catAnswers[q.id] = answers[q.id];
-      });
-      updated[cat] = baseScores[cat] + calculateStagePoints(catAnswers);
-    });
-    return updated;
-  }, [answers, baseScores, focusCategories, allQuestions]);
-
   // ── Loading / gate states ──────────────────────────────────────────────────
-  if (loadingFromSupabase) {
+  if (loadingFromSupabase || loadingQuestions) {
     return (
       <main className="page-shell">
         <section className="card quiz-card" style={{ textAlign: 'center', padding: '48px 24px' }}>
@@ -150,14 +144,7 @@ function SpecificQuiz() {
 
     if (isLastQuestion) {
       // Build final scores from all specific-quiz answers
-      const finalScores = { ...baseScores };
-      focusCategories.forEach((cat) => {
-        const catAnswers = {};
-        allQuestions.forEach((q) => {
-          if (q.category === cat && nextAnswers[q.id]) catAnswers[q.id] = nextAnswers[q.id];
-        });
-        finalScores[cat] = baseScores[cat] + calculateStagePoints(catAnswers);
-      });
+      const finalScores = calculateQuizScores(allQuestions, nextAnswers, baseScores);
 
       localStorage.setItem(userStorageKey(storageKeys.scores, currentUser?.id), JSON.stringify(finalScores));
       localStorage.setItem(userStorageKey(storageKeys.topCategories, currentUser?.id), JSON.stringify(storedTopCategories));
@@ -190,13 +177,6 @@ function SpecificQuiz() {
     navigate('/general-quiz');
   };
 
-  // ── Category banner (which category are we on right now?) ─────────────────
-  const currentCategory = currentQuestion.category;
-  const categoryLabel =
-    focusCategories.length > 1
-      ? `${currentCategory} (${focusCategories.indexOf(currentCategory) + 1} of ${focusCategories.length})`
-      : currentCategory;
-
   return (
     <main className="page-shell">
       <section className="card quiz-card">
@@ -217,12 +197,12 @@ function SpecificQuiz() {
         <div className="option-grid">
           {answerOptions.map((option) => (
             <button
-              key={option}
+              key={option.label}
               type="button"
-              className={`option-button ${currentAnswer === option ? 'selected' : ''}`}
-              onClick={() => handleAnswerSelect(option)}
+              className={`option-button ${currentAnswer === option.label ? 'selected' : ''}`}
+              onClick={() => handleAnswerSelect(option.label)}
             >
-              {option}
+              {option.label}
             </button>
           ))}
         </div>

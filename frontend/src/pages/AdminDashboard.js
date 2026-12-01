@@ -45,6 +45,7 @@ const tabs = [
   ['scholarships', 'Scholarships'],
   ['universities', 'Universities'],
   ['assessments', 'Assessments'],
+  ['quiz-questions', 'Quiz Questions'],
   ['chatbot', 'Chatbot'],
   ['eligibility', 'Eligibility'],
   ['activity', 'System reports'],
@@ -57,6 +58,7 @@ const tabDescriptions = {
   scholarships: 'The scholarship listings shown in the Scholarship Finder.',
   universities: 'University profiles and the programs listed under each.',
   assessments: 'Read-only. Every quiz and recommender result a student has taken.',
+  'quiz-questions': 'Add, edit, or delete General and Specific quiz MCQs and how they score each category.',
   chatbot: 'Monitor visitor conversations and manage the automated replies.',
   eligibility: 'Minimum-marks thresholds used by the eligibility checker.',
   activity: 'Read-only. A log of system events kept for auditing.',
@@ -97,6 +99,13 @@ const tabIcons = {
       <path d="M7.5 10.5l1.7 1.7 3.3-3.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  'quiz-questions': (
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="7.25" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M7.8 7.8a2.2 2.2 0 1 1 3.3 1.9c-.7.4-1.1.9-1.1 1.7v.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="10" cy="14.3" r="0.9" fill="currentColor" />
+    </svg>
+  ),
   chatbot: (
     <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v6a2.5 2.5 0 0 1-2.5 2.5H8l-4 3v-3H5.5A2.5 2.5 0 0 1 3 11.5v-6Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -132,6 +141,7 @@ const resourceLabels = {
   scholarships: 'Scholarships',
   universities: 'Universities',
   assessments: 'Assessments',
+  'quiz-questions': 'Quiz Questions',
   'chatbot-interactions': 'Conversation log',
   'chatbot-responses': 'Auto-reply rules',
   eligibility: 'Eligibility',
@@ -144,11 +154,12 @@ function getResourceSingular(resource) {
   if (resource === 'users') return 'User';
   if (resource === 'eligibility') return 'Eligibility Rule';
   if (resource === 'chatbot-responses') return 'Auto-Reply Rule';
+  if (resource === 'quiz-questions') return 'Quiz Question';
   return 'Record';
 }
 
 function displayName(record) {
-  const candidates = [record.University, record.name, record.field, record.keyword, record.type];
+  const candidates = [record.University, record.name, record.text, record.field, record.keyword, record.type];
   for (const c of candidates) {
     if (c && !isHash(c)) return c;
   }
@@ -803,6 +814,9 @@ function friendlyEventLabel(type) {
     admin_chatbot_responses_added: 'Chatbot FAQ Added',
     admin_chatbot_responses_updated: 'Chatbot FAQ Updated',
     admin_chatbot_responses_deleted: 'Chatbot FAQ Deleted',
+    'admin_quiz-questions_added': 'Quiz Question Added',
+    'admin_quiz-questions_updated': 'Quiz Question Updated',
+    'admin_quiz-questions_deleted': 'Quiz Question Deleted',
   };
   return map[type] || type.replace(/^admin_/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
@@ -2150,10 +2164,36 @@ function MonitoringSummary({ tab, records }) {
   return null;
 }
 
+const QUIZ_CATEGORIES = [
+  { value: 'Technology', label: 'Technology (Technical)' },
+  { value: 'Medical', label: 'Medical (Healthcare)' },
+  { value: 'Business', label: 'Business' },
+  { value: 'Arts', label: 'Arts (Creative Arts)' },
+];
+
+const DEFAULT_QUIZ_OPTIONS = [
+  { label: 'Strongly Agree', points: 5 },
+  { label: 'Agree', points: 4 },
+  { label: 'Neutral', points: 3 },
+  { label: 'Disagree', points: 2 },
+  { label: 'Strongly Disagree', points: 1 },
+];
+
 function formValues(tab, record) {
   if (tab === 'universities') return { name: record?.University || record?.name || '', city: record?.City || record?.city || '', province: record?.Province || record?.province || '', sector: record?.Sector || record?.sector || '', website: record?.Website || record?.website || record?.website_url || record?.url || '' };
   if (tab === 'scholarships') return { name: record?.name || '', provider: record?.provider || '', provinces: record?.provinces || '', basis: record?.basis ? scholarshipBasisLabel(record.basis) : '', providerType: record?.provider_type || '', eligibility: record?.eligibility_raw || '', incomeCap: (record?.income_cap_pkr !== null && record?.income_cap_pkr !== undefined) ? String(record.income_cap_pkr) : '', minMerit: (record?.min_merit_pct !== null && record?.min_merit_pct !== undefined) ? String(record.min_merit_pct) : '', coverage: record?.coverage || '', sourceUrl: record?.source_url || '' };
   if (tab === 'chatbot-responses') return { keyword: record?.keyword || '', response: record?.response || '', link: record?.link || '', linkLabel: record?.linkLabel || '' };
+  if (tab === 'quiz-questions') {
+    const opts = Array.isArray(record?.options) && record.options.length > 0
+      ? record.options.map((opt) => ({ label: String(opt.label || ''), points: opt.points ?? 0 }))
+      : DEFAULT_QUIZ_OPTIONS.map((opt) => ({ ...opt }));
+    return {
+      quizType: record?.quizType || 'general',
+      category: record?.category || 'Technology',
+      text: record?.text || '',
+      options: opts,
+    };
+  }
   return { field: record?.field || '', description: record?.description || '', minimumMarks: (record?.minimumMarks !== undefined && record?.minimumMarks !== null && record?.minimumMarks !== '') ? record.minimumMarks : '' };
 }
 
@@ -2232,6 +2272,40 @@ function EntityForm({ tab, record, onSave, onCancel }) {
         setFormError(`All fields are required. Please fill in: ${missing.join(', ')}.`);
         return false;
       }
+    } else if (tab === 'quiz-questions') {
+      setSubmitted(true);
+      if (!isFilled(form.text)) {
+        if (event) { event.preventDefault(); event.stopPropagation(); }
+        setFormError('Question text is required.');
+        return false;
+      }
+      const opts = Array.isArray(form.options) ? form.options : [];
+      if (opts.length < 2) {
+        if (event) { event.preventDefault(); event.stopPropagation(); }
+        setFormError('At least 2 MCQ options are required.');
+        return false;
+      }
+      const seen = new Set();
+      for (const opt of opts) {
+        const lbl = String(opt.label || '').trim();
+        if (!lbl) {
+          if (event) { event.preventDefault(); event.stopPropagation(); }
+          setFormError('Every MCQ option must have a label.');
+          return false;
+        }
+        if (seen.has(lbl.toLowerCase())) {
+          if (event) { event.preventDefault(); event.stopPropagation(); }
+          setFormError(`Duplicate MCQ option "${lbl}" is not allowed.`);
+          return false;
+        }
+        seen.add(lbl.toLowerCase());
+        const pts = Number(opt.points);
+        if (opt.points === '' || opt.points === null || Number.isNaN(pts) || pts < 0 || pts > 100) {
+          if (event) { event.preventDefault(); event.stopPropagation(); }
+          setFormError(`Points for "${lbl}" must be between 0 and 100.`);
+          return false;
+        }
+      }
     }
     return true;
   };
@@ -2259,7 +2333,17 @@ function EntityForm({ tab, record, onSave, onCancel }) {
           }
         : tab === 'chatbot-responses'
           ? { keyword: form.keyword, response: form.response, link: form.link, linkLabel: form.linkLabel }
-          : { field: form.field, description: form.description, minimumMarks: Number(form.minimumMarks) || 0 };
+          : tab === 'quiz-questions'
+            ? {
+                quizType: form.quizType || 'general',
+                category: form.category || 'Technology',
+                text: (form.text || '').trim(),
+                options: (form.options || []).map((opt) => ({
+                  label: String(opt.label || '').trim(),
+                  points: Number(opt.points) || 0,
+                })),
+              }
+            : { field: form.field, description: form.description, minimumMarks: Number(form.minimumMarks) || 0 };
     onSave(data);
   };
   return <form className="admin-edit-form" onSubmit={submit}>
@@ -2303,6 +2387,94 @@ function EntityForm({ tab, record, onSave, onCancel }) {
       <label>Response<textarea value={form.response} onChange={(event) => update('response', event.target.value)} placeholder="Write the helpful reply the assistant should send" required /></label>
       <label>Link to page (optional)<select value={form.link} onChange={(event) => update('link', event.target.value)}><option value="">No link</option><option value="/quiz">Career quiz</option><option value="/university-recommender">University Recommender</option><option value="/scholarships">Scholarship Finder</option><option value="/profile">Profile</option><option value="/dashboard">Dashboard</option></select></label>
       {form.link && <label>Link button text<input value={form.linkLabel} onChange={(event) => update('linkLabel', event.target.value)} placeholder="e.g. Open Scholarship Finder" /></label>}
+    </>}
+    {tab === 'quiz-questions' && <>
+      <label>
+        Quiz Stage <span style={{ color: '#dc2626' }}>*</span>
+        <span className="admin-field-help">General Quiz is shown to every student. Specific Quiz is shown when a student matches or ties on this category.</span>
+        <select value={form.quizType} onChange={(event) => update('quizType', event.target.value)} required>
+          <option value="general">General Quiz</option>
+          <option value="specific">Specific Quiz</option>
+        </select>
+      </label>
+      <label>
+        Category <span style={{ color: '#dc2626' }}>*</span>
+        <span className="admin-field-help">Points earned on this MCQ are added directly to the selected category score and final career result.</span>
+        <select value={form.category} onChange={(event) => update('category', event.target.value)} required>
+          {QUIZ_CATEGORIES.map((cat) => (
+            <option key={cat.value} value={cat.value}>{cat.label}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Question Text <span style={{ color: '#dc2626' }}>*</span>
+        <textarea
+          style={submitted && !isFilled(form.text) ? { borderColor: '#dc2626', backgroundColor: '#fef2f2' } : undefined}
+          value={form.text}
+          onChange={(event) => update('text', event.target.value)}
+          placeholder="e.g. I enjoy debugging code, building software tools, or exploring AI."
+          required
+        />
+      </label>
+      <div style={{ marginTop: '4px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '10px', flexWrap: 'wrap' }}>
+          <span style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--ink)' }}>MCQ Options &amp; Category Points</span>
+          <button
+            type="button"
+            className="admin-small-button"
+            onClick={() => update('options', [...(form.options || []), { label: '', points: 1 }])}
+          >
+            + Add Option
+          </button>
+        </div>
+        <span className="admin-field-help" style={{ display: 'block', marginBottom: '10px' }}>
+          Students choose one option; its points are added to the {form.category || 'selected'} category total.
+        </span>
+        {(form.options || []).map((opt, idx) => (
+          <div
+            key={idx}
+            style={{ display: 'grid', gridTemplateColumns: '1fr 110px auto', gap: '8px', alignItems: 'center', marginBottom: '8px' }}
+          >
+            <input
+              type="text"
+              value={opt.label}
+              onChange={(event) => {
+                const next = (form.options || []).map((o, i) => (i === idx ? { ...o, label: event.target.value } : o));
+                update('options', next);
+              }}
+              placeholder={`Option ${idx + 1} label`}
+              aria-label={`Option ${idx + 1} label`}
+              required
+            />
+            <input
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              value={opt.points}
+              onChange={(event) => {
+                const next = (form.options || []).map((o, i) => (i === idx ? { ...o, points: clampNonNegative(event.target.value) } : o));
+                update('options', next);
+              }}
+              placeholder="Points"
+              aria-label={`Option ${idx + 1} points`}
+              required
+            />
+            <button
+              type="button"
+              className="admin-action admin-action--danger"
+              disabled={(form.options || []).length <= 2}
+              title={(form.options || []).length <= 2 ? 'At least 2 options are required' : 'Remove option'}
+              onClick={() => {
+                if ((form.options || []).length <= 2) return;
+                update('options', (form.options || []).filter((_, i) => i !== idx));
+              }}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+      </div>
     </>}
     {formError && (
       <div style={{ color: '#b91c1c', background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '8px', padding: '10px 14px', fontSize: '13px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2994,7 +3166,7 @@ function AdminDashboard() {
   const [editingProgram, setEditingProgram] = useState(null);
   const [showProgramForm, setShowProgramForm] = useState(false);
   const [newUniversityPrograms, setNewUniversityPrograms] = useState([]);
-  const [universitySearch, setUniversitySearch] = useState(''); const [universityCityFilter, setUniversityCityFilter] = useState('all'); const [scholarshipSearch, setScholarshipSearch] = useState(''); const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [formResetKey, setFormResetKey] = useState(0);
+  const [universitySearch, setUniversitySearch] = useState(''); const [universityCityFilter, setUniversityCityFilter] = useState('all'); const [scholarshipSearch, setScholarshipSearch] = useState(''); const [quizSearch, setQuizSearch] = useState(''); const [quizTypeFilter, setQuizTypeFilter] = useState('all'); const [quizCategoryFilter, setQuizCategoryFilter] = useState('all'); const [error, setError] = useState(''); const [notice, setNotice] = useState(''); const [formResetKey, setFormResetKey] = useState(0);
   const [userSearch, setUserSearch] = useState(''); const [userFilter, setUserFilter] = useState('all');
   const [assessmentFilter, setAssessmentFilter] = useState('all');
   const [expandedPrograms, setExpandedPrograms] = useState({});
@@ -3259,6 +3431,9 @@ function AdminDashboard() {
     setUniversityCityFilter(options.city || 'all');
     setUniversitySearch(options.search || '');
     setScholarshipSearch(options.scholarshipSearch || '');
+    setQuizSearch('');
+    setQuizTypeFilter('all');
+    setQuizCategoryFilter('all');
     if (options.assessmentFilter) {
       setAssessmentFilter(options.assessmentFilter);
     } else {
@@ -3417,6 +3592,7 @@ function AdminDashboard() {
       setRecords((prev) => (tab === 'activity' ? deduplicateActivities([actionItem, ...prev]) : prev));
     } catch (saveError) {
       setRecords(previousRecords);
+      setNotice('');
       setError(saveError.message);
     }
   };
@@ -3546,6 +3722,7 @@ function AdminDashboard() {
           await api(`/api/admin/${activeResource}/${record.id}`, { method: 'DELETE' });
         } catch (deleteError) {
           setRecords(previousRecords);
+          setNotice('');
           setError(deleteError.message);
         }
       } else if (target.type === 'program') {
@@ -3643,6 +3820,17 @@ function AdminDashboard() {
     ? records.filter((record) => universityMatches(record, universitySearch, universityCityFilter))
     : activeResource === 'scholarships'
     ? records.filter((record) => scholarshipMatches(record, scholarshipSearch))
+    : activeResource === 'quiz-questions'
+    ? records.filter((record) => {
+        if (quizTypeFilter !== 'all' && record.quizType !== quizTypeFilter) return false;
+        if (quizCategoryFilter !== 'all' && record.category !== quizCategoryFilter) return false;
+        if (quizSearch.trim()) {
+          const q = quizSearch.toLowerCase();
+          return String(record.text || '').toLowerCase().includes(q)
+            || String(record.category || '').toLowerCase().includes(q);
+        }
+        return true;
+      })
     : records;
   const pagedRecords = visibleRecords.slice(0, visibleCount);
 
@@ -4444,6 +4632,8 @@ function AdminDashboard() {
                           : `${records.length} scholarships`)
                       : activeResource === 'chatbot-responses'
                       ? `${records.length} rules`
+                      : activeResource === 'quiz-questions'
+                      ? `${visibleRecords.length} of ${records.length} questions`
                       : `${records.length} records`}
                   </span>
                 </div>
@@ -4565,12 +4755,67 @@ function AdminDashboard() {
                   )}
                 </div>
               )}
+              {activeResource === 'quiz-questions' && (
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', margin: '0 0 16px' }}>
+                  <div className="admin-search-wrapper" style={{ margin: 0, flex: '1 1 260px' }}>
+                    <svg className="admin-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                      className="admin-search"
+                      type="text"
+                      inputMode="search"
+                      placeholder="Search quiz questions by text or category..."
+                      aria-label="Search quiz questions"
+                      value={quizSearch}
+                      onChange={(event) => setQuizSearch(event.target.value)}
+                    />
+                    {quizSearch && (
+                      <button
+                        type="button"
+                        className="admin-search-clear"
+                        onClick={() => setQuizSearch('')}
+                        aria-label="Clear search"
+                        title="Clear search"
+                      >
+                        &times;
+                      </button>
+                    )}
+                  </div>
+                  <select
+                    aria-label="Filter by quiz stage"
+                    value={quizTypeFilter}
+                    onChange={(event) => setQuizTypeFilter(event.target.value)}
+                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#ffffff', color: '#1e293b', cursor: 'pointer' }}
+                  >
+                    <option value="all">All Stages</option>
+                    <option value="general">General Quiz</option>
+                    <option value="specific">Specific Quiz</option>
+                  </select>
+                  <select
+                    aria-label="Filter by category"
+                    value={quizCategoryFilter}
+                    onChange={(event) => setQuizCategoryFilter(event.target.value)}
+                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#ffffff', color: '#1e293b', cursor: 'pointer' }}
+                  >
+                    <option value="all">All Categories</option>
+                    {QUIZ_CATEGORIES.map((cat) => (
+                      <option key={cat.value} value={cat.value}>{cat.label}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               {visibleRecords.length === 0 && (
                 <div className="admin-empty-search-state">
                   <p>
                     No {activeResource} found matching "
                     <strong>
-                      {activeResource === 'universities' ? (universityCityFilter !== 'all' ? `${universityCityFilter} ${universitySearch}`.trim() : universitySearch) : scholarshipSearch}
+                      {activeResource === 'universities'
+                        ? (universityCityFilter !== 'all' ? `${universityCityFilter} ${universitySearch}`.trim() : universitySearch)
+                        : activeResource === 'quiz-questions'
+                        ? (quizSearch || `${quizTypeFilter} / ${quizCategoryFilter}`)
+                        : scholarshipSearch}
                     </strong>
                     ".
                   </p>
@@ -4583,6 +4828,11 @@ function AdminDashboard() {
                         setUniversityCityFilter('all');
                       }
                       if (activeResource === 'scholarships') setScholarshipSearch('');
+                      if (activeResource === 'quiz-questions') {
+                        setQuizSearch('');
+                        setQuizTypeFilter('all');
+                        setQuizCategoryFilter('all');
+                      }
                     }}
                   >
                     Clear Search
@@ -4759,6 +5009,14 @@ function AdminDashboard() {
                   <div className="admin-record" key={record.id} style={{ alignItems: 'center', padding: '16px 12px' }}>
                     <div className="admin-record__content" style={{ flex: '1 1 auto' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                        {activeResource === 'quiz-questions' && (
+                          <>
+                            <StatusPill tone={record.quizType === 'general' ? 'public' : 'private'}>
+                              {record.quizType === 'general' ? 'General Quiz' : 'Specific Quiz'}
+                            </StatusPill>
+                            <span className="admin-card-chip">{record.category}</span>
+                          </>
+                        )}
                         <p className="admin-record__title" style={{ margin: 0, fontWeight: 700 }}>{displayName(record)}</p>
                       </div>
                       {activeResource === 'eligibility' && record.description && (
@@ -4766,6 +5024,11 @@ function AdminDashboard() {
                       )}
                       {activeResource === 'chatbot-responses' && record.response && (
                         <p className="admin-record__meta" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{record.response}</p>
+                      )}
+                      {activeResource === 'quiz-questions' && Array.isArray(record.options) && (
+                        <p className="admin-record__meta" style={{ marginTop: '6px', color: 'var(--ink-muted)' }}>
+                          {record.options.map((o) => `${o.label} (${o.points} pts)`).join(' · ')}
+                        </p>
                       )}
                     </div>
                     <div className="admin-record__actions" style={{ display: 'flex', gap: '8px' }}>
