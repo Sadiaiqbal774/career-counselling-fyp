@@ -194,6 +194,16 @@ function ModernLanding() {
               <span className="trust-item">✓ Pre-Med, Eng & ICS</span>
             </div>
           </div>
+
+          <div className="landing-hero__visual">
+            <div className="landing-hero__blob-frame">
+              <img
+                src={`${process.env.PUBLIC_URL}/landing%20image.jpg`}
+                alt="Student exploring career and university pathways"
+                className="landing-hero__blob-img"
+              />
+            </div>
+          </div>
         </div>
       </section>
       <section className="landing-stats-banner">
