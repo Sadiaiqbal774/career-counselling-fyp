@@ -105,11 +105,14 @@ admin_json_resources = {
 read_only_admin_resources = {"chatbot-interactions", "activity", "deleted_users"}
 
 VALID_QUIZ_TYPES = ("general", "specific")
-VALID_QUIZ_CATEGORIES = ("Technology", "Medical", "Business", "Arts")
+VALID_QUIZ_CATEGORIES = ("Technology", "Engineering", "Medical", "Business", "Arts")
 QUIZ_CATEGORY_ALIASES = {
     "technology": "Technology",
     "technical": "Technology",
     "tech": "Technology",
+    "engineering": "Engineering",
+    "eng": "Engineering",
+    "engg": "Engineering",
     "medical": "Medical",
     "medicine": "Medical",
     "healthcare": "Medical",
@@ -1161,11 +1164,11 @@ def load_supabase_quiz_scores(force_refresh=False):
         if not _recommendation and _highest_cat:
             _career_map = {
                 "Technology": "Software Developer or IT Specialist",
+                "Engineering": "Civil, Mechanical, Electrical, or Chemical Engineer",
                 "Medical": "Doctor, Nurse, or Healthcare Professional",
                 "Business": "Business Analyst, Marketer, or Entrepreneur",
                 "Arts": "Graphic Designer, Artist, or Creative Professional",
                 "Computer Science & Technology": "Computer Science & Technology",
-                "Engineering": "Engineering",
                 "Medicine & Health Sciences": "Medicine & Health Sciences",
                 "Business & Commerce": "Business & Commerce",
                 "Natural & Applied Sciences": "Natural & Applied Sciences",
@@ -2826,6 +2829,7 @@ def admin_resource(resource):
                     if not recommendation and highest_cat:
                         career_map = {
                             "Technology": "Software Developer or IT Specialist",
+                            "Engineering": "Civil, Mechanical, Electrical, or Chemical Engineer",
                             "Medical": "Doctor, Nurse, or Healthcare Professional",
                             "Business": "Business Analyst, Marketer, or Entrepreneur",
                             "Arts": "Graphic Designer, Artist, or Creative Professional",

@@ -10,6 +10,7 @@ import {
 } from '../data/quizData';
 import GeneralQuiz from './GeneralQuiz';
 import SpecificQuiz from './SpecificQuiz';
+import Result from './Result';
 
 jest.mock('../context/AuthContext', () => ({
   useAuth: () => ({ currentUser: null }),
@@ -37,11 +38,36 @@ describe('Dynamic Quiz MCQs & Category Scoring', () => {
     jest.restoreAllMocks();
   });
 
-  test('normalizeQuizCategory maps Technical alias to Technology and rejects unknown categories', () => {
+  test('normalizeQuizCategory maps Technical and Engineering aliases and rejects unknown categories', () => {
     expect(normalizeQuizCategory('Technical')).toBe('Technology');
     expect(normalizeQuizCategory('technology')).toBe('Technology');
+    expect(normalizeQuizCategory('Engineering')).toBe('Engineering');
+    expect(normalizeQuizCategory('eng')).toBe('Engineering');
     expect(normalizeQuizCategory('Medical')).toBe('Medical');
     expect(normalizeQuizCategory('Unknown')).toBeNull();
+  });
+
+  test('Result suggests Engineering careers when Engineering has the highest score', () => {
+    localStorage.setItem(
+      userStorageKey(storageKeys.scores, 'guest'),
+      JSON.stringify({ Technology: 10, Engineering: 28, Medical: 8, Business: 6, Arts: 4 }),
+    );
+    localStorage.setItem(
+      userStorageKey(storageKeys.topCategories, 'guest'),
+      JSON.stringify(['Engineering']),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/result']}>
+        <Result />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Engineering' })).toBeInTheDocument();
+    expect(screen.getAllByText(/Civil, Mechanical, Electrical, or Chemical Engineer/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('Civil Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Mechanical Engineer')).toBeInTheDocument();
+    expect(screen.getByText('Electrical Engineer')).toBeInTheDocument();
   });
 
   test('calculateQuizScores includes newly added MCQ points in Technology total and changes winner', () => {

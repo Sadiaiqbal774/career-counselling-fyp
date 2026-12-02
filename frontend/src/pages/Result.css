@@ -395,6 +395,39 @@ html.dark-mode .result-topbar-pill,
   gap: 6px;
 }
 
+.result-suggested-careers {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, rgba(140, 96, 32, 0.22));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.result-suggested-careers__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted, #7A6555);
+}
+
+.result-suggested-careers__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.result-suggested-career-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #2C2016);
+  border: 1px solid var(--border, #E5D6C5);
+}
+
 .result-recommended-tag {
   font-size: 11px;
   text-transform: uppercase;

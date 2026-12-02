@@ -85,6 +85,7 @@ function getRelevantFields(profile, quizScores) {
   }
   if (quizScores) {
     if ((quizScores.Technology || 0) > 3) { fields.add("technology"); fields.add("computer science"); }
+    if ((quizScores.Engineering || 0) > 3) { fields.add("engineering"); fields.add("technology"); }
     if ((quizScores.Medical || 0) > 3) { fields.add("medical"); fields.add("health"); }
     if ((quizScores.Business || 0) > 3) { fields.add("business"); fields.add("management"); }
     if ((quizScores.Arts || quizScores.SocialSciences || 0) > 3) { fields.add("arts"); fields.add("social"); }

@@ -670,5 +670,83 @@
         "points": 1
       }
     ]
+  },
+  {
+    "id": "gen_9",
+    "quizType": "general",
+    "category": "Engineering",
+    "text": "I enjoy designing, building, or testing machines, structures, or electrical systems.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
+  },
+  {
+    "id": "gen_10",
+    "quizType": "general",
+    "category": "Engineering",
+    "text": "I like applying mathematics and physics to solve real-world mechanical or civil challenges.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
+  },
+  {
+    "id": "spec_eng_1",
+    "quizType": "specific",
+    "category": "Engineering",
+    "text": "I enjoy working with CAD designs, circuits, robotics, or technical blueprints.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
+  },
+  {
+    "id": "spec_eng_2",
+    "quizType": "specific",
+    "category": "Engineering",
+    "text": "I am interested in civil, mechanical, electrical, or chemical engineering fields.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
+  },
+  {
+    "id": "spec_eng_3",
+    "quizType": "specific",
+    "category": "Engineering",
+    "text": "I like analyzing how physical systems, structures, or engines operate and improve.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
+  },
+  {
+    "id": "spec_eng_4",
+    "quizType": "specific",
+    "category": "Engineering",
+    "text": "I would enjoy leading engineering projects in construction, manufacturing, or energy.",
+    "options": [
+      { "label": "Strongly Agree", "points": 5 },
+      { "label": "Agree", "points": 4 },
+      { "label": "Neutral", "points": 3 },
+      { "label": "Disagree", "points": 2 },
+      { "label": "Strongly Disagree", "points": 1 }
+    ]
   }
 ]

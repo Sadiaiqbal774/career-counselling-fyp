@@ -37,7 +37,25 @@ class QuizQuestionsAdminTests(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         data = resp.get_json()
         self.assertIn("questions", data)
-        self.assertGreaterEqual(len(data["questions"]), 24)
+        self.assertGreaterEqual(len(data["questions"]), 30)
+        eng_general = [q for q in data["questions"] if q.get("category") == "Engineering" and q.get("quizType") == "general"]
+        eng_specific = [q for q in data["questions"] if q.get("category") == "Engineering" and q.get("quizType") == "specific"]
+        self.assertGreaterEqual(len(eng_general), 2)
+        self.assertGreaterEqual(len(eng_specific), 4)
+
+    def test_admin_can_add_engineering_mcq_with_alias_normalization(self):
+        p1, p2, p3, p4 = self._patched_env()
+        with p1, p2, p3, p4, patch.object(app, "get_authenticated_admin", return_value={"id": "admin-1", "email": "admin@example.com"}):
+            resp = self.client.post(
+                "/api/admin/quiz-questions",
+                json={
+                    "quizType": "general",
+                    "category": "eng",
+                    "text": "Do you enjoy structural and mechanical design?",
+                },
+            )
+            self.assertEqual(resp.status_code, 201)
+            self.assertEqual(resp.get_json()["record"]["category"], "Engineering")
 
     def test_admin_can_add_edit_and_delete_mcq_with_category_normalization(self):
         p1, p2, p3, p4 = self._patched_env()

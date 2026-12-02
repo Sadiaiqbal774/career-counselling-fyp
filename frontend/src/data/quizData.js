@@ -11,12 +11,15 @@ export const defaultQuestionOptions = Object.entries(answerScores).map(([label, 
   points,
 }));
 
-export const categoryOrder = ['Technology', 'Medical', 'Business', 'Arts'];
+export const categoryOrder = ['Technology', 'Engineering', 'Medical', 'Business', 'Arts'];
 
 const categoryAliasMap = {
   technology: 'Technology',
   technical: 'Technology',
   tech: 'Technology',
+  engineering: 'Engineering',
+  eng: 'Engineering',
+  engg: 'Engineering',
   medical: 'Medical',
   medicine: 'Medical',
   healthcare: 'Medical',
@@ -128,6 +131,16 @@ export const generalQuestions = [
     category: 'Arts',
     text: 'I enjoy expressing ideas through design, performance, or storytelling.',
   },
+  {
+    id: 9,
+    category: 'Engineering',
+    text: 'I enjoy designing, building, or testing machines, structures, or electrical systems.',
+  },
+  {
+    id: 10,
+    category: 'Engineering',
+    text: 'I like applying mathematics and physics to solve real-world mechanical or civil challenges.',
+  },
 ];
 
 export const specificQuestionsByCategory = {
@@ -151,6 +164,28 @@ export const specificQuestionsByCategory = {
       id: 4,
       category: 'Technology',
       text: 'I am curious about data, cybersecurity, or artificial intelligence.',
+    },
+  ],
+  Engineering: [
+    {
+      id: 1,
+      category: 'Engineering',
+      text: 'I enjoy working with CAD designs, circuits, robotics, or technical blueprints.',
+    },
+    {
+      id: 2,
+      category: 'Engineering',
+      text: 'I am interested in civil, mechanical, electrical, or chemical engineering fields.',
+    },
+    {
+      id: 3,
+      category: 'Engineering',
+      text: 'I like analyzing how physical systems, structures, or engines operate and improve.',
+    },
+    {
+      id: 4,
+      category: 'Engineering',
+      text: 'I would enjoy leading engineering projects in construction, manufacturing, or energy.',
     },
   ],
   Medical: [
@@ -223,14 +258,54 @@ export const specificQuestionsByCategory = {
 
 export const careerRecommendations = {
   Technology: 'Software Developer or IT Specialist',
+  Engineering: 'Civil, Mechanical, Electrical, or Chemical Engineer',
   Medical: 'Doctor, Nurse, or Healthcare Professional',
   Business: 'Business Analyst, Marketer, or Entrepreneur',
   Arts: 'Graphic Designer, Artist, or Creative Professional',
 };
 
+export const careerSuggestionsByCategory = {
+  Technology: [
+    'Software Developer',
+    'AI / Machine Learning Engineer',
+    'Data Scientist',
+    'Cybersecurity Analyst',
+    'Cloud & DevOps Engineer',
+  ],
+  Engineering: [
+    'Civil Engineer',
+    'Mechanical Engineer',
+    'Electrical Engineer',
+    'Chemical Engineer',
+    'Mechatronics & Robotics Engineer',
+  ],
+  Medical: [
+    'Doctor (MBBS / BDS)',
+    'Registered Nurse',
+    'Pharmacist (Pharm-D)',
+    'Physiotherapist (DPT)',
+    'Biomedical & Allied Health Specialist',
+  ],
+  Business: [
+    'Business Analyst',
+    'Digital Marketing Manager',
+    'Financial / Investment Analyst',
+    'Entrepreneur / Product Manager',
+    'Supply Chain Specialist',
+  ],
+  Arts: [
+    'Graphic & Brand Designer',
+    'UI / UX Product Designer',
+    'Animator & Media Producer',
+    'Content Strategist & Writer',
+    'Creative Director',
+  ],
+};
+
 export function getEmptyScores() {
   return {
     Technology: 0,
+    Engineering: 0,
     Medical: 0,
     Business: 0,
     Arts: 0,

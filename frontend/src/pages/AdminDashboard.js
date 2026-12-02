@@ -361,6 +361,7 @@ function timestampValue(record) {
 
 function getCategoryBadgeTone(category = '') {
   const cat = String(category || '').toLowerCase();
+  if (cat.includes('engin')) return 'warn';
   if (cat.includes('tech') || cat.includes('comput') || cat.includes('software') || cat.includes('it')) return 'info';
   if (cat.includes('med') || cat.includes('health') || cat.includes('bio') || cat.includes('pharma')) return 'good';
   if (cat.includes('biz') || cat.includes('business') || cat.includes('commerce') || cat.includes('manag') || cat.includes('finance')) return 'bronze';
@@ -893,7 +894,15 @@ function DonutChart({ data, total, selectedDomain, onSelectDomain }) {
               }}
               onClick={() => {
                 if (onSelectDomain) {
-                  const key = item.name.includes('Tech') ? 'Technology' : item.name.includes('Business') ? 'Business' : item.name.includes('Medicine') ? 'Medical' : 'Arts';
+                  const key = item.name.includes('Engineering')
+                    ? 'Engineering'
+                    : item.name.includes('Tech')
+                    ? 'Technology'
+                    : item.name.includes('Business')
+                    ? 'Business'
+                    : item.name.includes('Medicine')
+                    ? 'Medical'
+                    : 'Arts';
                   onSelectDomain(key);
                 }
               }}
@@ -959,6 +968,17 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      )
+    },
+    Engineering: {
+      title: 'Engineering & Applied Systems',
+      gradient: 'linear-gradient(90deg, #d97706 0%, #f59e0b 100%)',
+      subpaths: 'Civil, Mechanical, Electrical, Chemical, Mechatronics Engineering',
+      badgeTone: 'warn',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1H21a2 2 0 1 1 0 4h-.09c-.65 0-1.18.4-1.44 1z" />
         </svg>
       )
     },
@@ -1038,21 +1058,24 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
   const chatbotPct = summary.total ? Math.round((actualChatbotCount / summary.total) * 100) : 0;
   const userPct = summary.total ? Math.round((summary.categories.user / summary.total) * 100) : 0;
 
-  const assessmentDomainCounts = { Technology: 0, Business: 0, Medical: 0, Arts: 0 };
+  const assessmentDomainCounts = { Technology: 0, Engineering: 0, Business: 0, Medical: 0, Arts: 0 };
   const assessmentCareerCounts = {};
 
   if (assessments.length > 0) {
     assessments.forEach((a) => {
       const field = (a.highest_category || a.matchedField || a.field || a.category || (a.result?.matchedField) || '').toLowerCase();
       const career = a.recommendation || a.career || a.recommendedCareer || (a.result?.career) || '';
+      const careerLower = career.toLowerCase();
       if (career) {
         assessmentCareerCounts[career] = (assessmentCareerCounts[career] || 0) + 1;
       }
-      if (field.includes('tech') || field.includes('comp') || career.toLowerCase().includes('software') || career.toLowerCase().includes('data') || career.toLowerCase().includes('engineer')) {
+      if (field.includes('engin') || careerLower.includes('civil') || careerLower.includes('mechanical') || careerLower.includes('electrical') || careerLower.includes('chemical')) {
+        assessmentDomainCounts.Engineering += 1;
+      } else if (field.includes('tech') || field.includes('comp') || careerLower.includes('software') || careerLower.includes('data') || careerLower.includes('engineer')) {
         assessmentDomainCounts.Technology += 1;
-      } else if (field.includes('bus') || field.includes('comm') || career.toLowerCase().includes('business') || career.toLowerCase().includes('analyst') || career.toLowerCase().includes('banker') || career.toLowerCase().includes('finance')) {
+      } else if (field.includes('bus') || field.includes('comm') || careerLower.includes('business') || careerLower.includes('analyst') || careerLower.includes('banker') || careerLower.includes('finance')) {
         assessmentDomainCounts.Business += 1;
-      } else if (field.includes('med') || field.includes('health') || career.toLowerCase().includes('doctor') || career.toLowerCase().includes('pharm') || career.toLowerCase().includes('mbbs') || career.toLowerCase().includes('biomedical')) {
+      } else if (field.includes('med') || field.includes('health') || careerLower.includes('doctor') || careerLower.includes('pharm') || careerLower.includes('mbbs') || careerLower.includes('biomedical')) {
         assessmentDomainCounts.Medical += 1;
       } else {
         assessmentDomainCounts.Arts += 1;
@@ -1067,6 +1090,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
 
   const donutData = [
     { name: 'Computer Science & Tech', count: assessmentDomainCounts.Technology || 0, color: '#2563eb' },
+    { name: 'Engineering', count: assessmentDomainCounts.Engineering || 0, color: '#f59e0b' },
     { name: 'Business & Commerce', count: assessmentDomainCounts.Business || 0, color: '#10b981' },
     { name: 'Medicine & Health', count: assessmentDomainCounts.Medical || 0, color: '#f43f5e' },
     { name: 'Arts & Humanities', count: assessmentDomainCounts.Arts || 0, color: '#8b5cf6' },
@@ -1773,6 +1797,7 @@ function AdminOverview({ data, onNavigate }) {
   // Student Career Recommender Alignment from completed assessments (FR-13-02)
   const domainAptitudeCounts = {
     Technology: 0,
+    Engineering: 0,
     Business: 0,
     Medical: 0,
     Arts: 0,
@@ -1781,7 +1806,9 @@ function AdminOverview({ data, onNavigate }) {
   assessments.forEach((a) => {
     const field = (a.highest_category || a.matchedField || a.field || a.category || (a.result?.matchedField) || '').toLowerCase();
     const career = (a.recommendation || a.career || a.recommendedCareer || (a.result?.career) || '').toLowerCase();
-    if (field.includes('tech') || field.includes('comp') || career.includes('software') || career.includes('ai') || career.includes('data') || career.includes('developer') || career.includes('engineer')) {
+    if (field.includes('engin') || career.includes('civil') || career.includes('mechanical') || career.includes('electrical') || career.includes('chemical')) {
+      domainAptitudeCounts.Engineering += 1;
+    } else if (field.includes('tech') || field.includes('comp') || career.includes('software') || career.includes('ai') || career.includes('data') || career.includes('developer') || career.includes('engineer')) {
       domainAptitudeCounts.Technology += 1;
     } else if (field.includes('bus') || field.includes('comm') || career.includes('business') || career.includes('finance') || career.includes('market') || career.includes('analyst') || career.includes('banker')) {
       domainAptitudeCounts.Business += 1;
@@ -1939,6 +1966,22 @@ function AdminOverview({ data, onNavigate }) {
               </div>
               <div className="admin-bar-track" style={{ height: '7px', marginTop: '6px' }}>
                 <div className="admin-bar-fill" style={{ width: `${Math.round((domainAptitudeCounts.Technology / totalAptitude) * 100)}%`, background: 'linear-gradient(90deg, #2563eb 0%, #38bdf8 100%)' }} />
+              </div>
+            </div>
+
+            <div
+              className="admin-dash-domain-item admin-dash-domain-item--clickable"
+              onClick={() => onNavigate('assessments', { assessmentFilter: 'Engineering' })}
+              title="Click to view Engineering assessments →"
+              style={{ cursor: 'pointer' }}
+            >
+              <div className="admin-dash-domain-header">
+                <span className="admin-legend-dot" style={{ background: '#f59e0b' }} />
+                <strong style={{ fontSize: '0.88rem' }}>Engineering &amp; Applied Systems</strong>
+                <span className="admin-dash-domain-val">{domainAptitudeCounts.Engineering} ({Math.round((domainAptitudeCounts.Engineering / totalAptitude) * 100)}%) &rarr;</span>
+              </div>
+              <div className="admin-bar-track" style={{ height: '7px', marginTop: '6px' }}>
+                <div className="admin-bar-fill" style={{ width: `${Math.round((domainAptitudeCounts.Engineering / totalAptitude) * 100)}%`, background: 'linear-gradient(90deg, #d97706 0%, #f59e0b 100%)' }} />
               </div>
             </div>
 
@@ -2166,6 +2209,7 @@ function MonitoringSummary({ tab, records }) {
 
 const QUIZ_CATEGORIES = [
   { value: 'Technology', label: 'Technology (Technical)' },
+  { value: 'Engineering', label: 'Engineering' },
   { value: 'Medical', label: 'Medical (Healthcare)' },
   { value: 'Business', label: 'Business' },
   { value: 'Arts', label: 'Arts (Creative Arts)' },

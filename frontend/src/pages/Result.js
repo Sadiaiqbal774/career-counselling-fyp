@@ -7,6 +7,8 @@ import { useAuth } from '../context/AuthContext';
 import { exportElementToPdf } from '../utils/pdfExport';
 import {
   careerRecommendations,
+  careerSuggestionsByCategory,
+  categoryOrder,
   getHighestCategory,
   getTopTiedCategories,
   storageKeys,
@@ -17,6 +19,7 @@ import './Result.css';
 const careerFieldTitleMap = {
   Medical: 'Healthcare',
   Technology: 'Technology',
+  Engineering: 'Engineering',
   Business: 'Business',
   Arts: 'Creative Arts',
 };
@@ -24,21 +27,23 @@ const careerFieldTitleMap = {
 const careerDescriptions = {
   Medical: 'Doctor, nurse or healthcare professional. Your answers leaned toward medicine and helping people.',
   Technology: 'Software developer, engineer or IT specialist. Your answers leaned toward computing and problem solving.',
+  Engineering: 'Civil, mechanical, electrical, or chemical engineer. Your answers leaned toward designing systems, structures, and applied problem solving.',
   Business: 'Business analyst, marketer or entrepreneur. Your answers leaned toward leadership, strategy and management.',
   Arts: 'Graphic designer, artist or creative professional. Your answers leaned toward creative expression and visual design.',
 };
 
 // Existing brown and tan tokens mapped to descending point tiers
-const tierFills = ['url(#bubble0Gradient)', '#C9B39C', '#DCCBBA', '#EFE4D6'];
-const tierDotColors = ['#4A3324', '#C9B39C', '#DCCBBA', '#EFE4D6'];
-const tierTextColors = ['#FFFFFF', '#2C2016', '#2C2016', '#2C2016'];
+const tierFills = ['url(#bubble0Gradient)', '#C9B39C', '#DCCBBA', '#EFE4D6', '#F6EFE6'];
+const tierDotColors = ['#4A3324', '#C9B39C', '#DCCBBA', '#EFE4D6', '#F6EFE6'];
+const tierTextColors = ['#FFFFFF', '#2C2016', '#2C2016', '#2C2016', '#2C2016'];
 
-// Anchors calibrated for larger 460x280 SVG canvas with >=10px spacing
+// Anchors calibrated for 460x280 SVG canvas with >=10px spacing across up to 5 bubbles
 const bubbleAnchors = [
-  { cx: 145, cy: 140 },
-  { cx: 320, cy: 85 },
-  { cx: 375, cy: 195 },
-  { cx: 265, cy: 215 },
+  { cx: 118, cy: 140 },
+  { cx: 270, cy: 74 },
+  { cx: 392, cy: 76 },
+  { cx: 268, cy: 198 },
+  { cx: 392, cy: 198 },
 ];
 
 function Result() {
@@ -90,7 +95,8 @@ function Result() {
 
   const highestCategory = getHighestCategory(storedScores);
   const tiedTopCategories = getTopTiedCategories(storedScores);
-  const isFullTie = tiedTopCategories.length === 4; // 4 = total number of categories
+  const categoryKeys = categoryOrder;
+  const isFullTie = tiedTopCategories.length === categoryKeys.length;
   const isPartialTie = tiedTopCategories.length > 1 && !isFullTie;
 
   // Hero labels — change when all (or multiple) are tied
@@ -103,7 +109,7 @@ function Result() {
   const heroLabel = isFullTie || isPartialTie ? "It's a Tie!" : 'Your top match';
 
   const heroDescription = isFullTie
-    ? 'Your scores are equal across all four fields. Take the Specific Quiz to discover where your deeper interest truly lies!'
+    ? 'Your scores are equal across all fields. Take the Specific Quiz to discover where your deeper interest truly lies!'
     : isPartialTie
     ? `${tiedTopCategories.join(' and ')} are equally matched. Take the Specific Quiz to find your best fit!`
     : careerDescriptions[highestCategory] || `Your answers show strong alignment with the ${highestCategory} field.`;
@@ -118,7 +124,6 @@ function Result() {
   }).format(new Date());
 
   // Category point breakdown
-  const categoryKeys = ['Technology', 'Medical', 'Business', 'Arts'];
   const totalPoints = categoryKeys.reduce((acc, cat) => acc + (Number(storedScores[cat]) || 0), 0) || 1;
 
   const sortedCategories = categoryKeys
@@ -143,23 +148,32 @@ function Result() {
 
   // Dynamic tie detection — tiedTopCategories already computed above
   let tieMessage = null;
-  if (tiedTopCategories.length === 4) {
-    tieMessage = 'All four categories — Technology, Medical, Business, and Arts — are tied. Every field is a strong career direction for you!';
-  } else if (tiedTopCategories.length === 3) {
-    tieMessage = `${tiedTopCategories[0]}, ${tiedTopCategories[1]}, and ${tiedTopCategories[2]} are tied for the top match — all three are strong career directions to explore.`;
+  if (isFullTie) {
+    tieMessage = `All ${categoryKeys.length} categories — ${categoryKeys.join(', ')} — are tied. Every field is a strong career direction for you!`;
+  } else if (tiedTopCategories.length >= 3) {
+    const last = tiedTopCategories[tiedTopCategories.length - 1];
+    const head = tiedTopCategories.slice(0, -1).join(', ');
+    tieMessage = `${head}, and ${last} are tied for the top match — all of them are strong career directions to explore.`;
   } else if (tiedTopCategories.length === 2) {
     tieMessage = `${tiedTopCategories[0]} and ${tiedTopCategories[1]} tied for the top match, so both are strong career directions to explore.`;
   }
+
+  // Suggested concrete career roles for the matched category (or tied categories)
+  const suggestedCareerRoles = isFullTie
+    ? categoryKeys.flatMap((cat) => (careerSuggestionsByCategory[cat] || []).slice(0, 1))
+    : isPartialTie
+    ? [...new Set(tiedTopCategories.flatMap((cat) => (careerSuggestionsByCategory[cat] || []).slice(0, 3)))]
+    : (careerSuggestionsByCategory[highestCategory] || []);
 
   // Circular ring calculations (r=38, C ≈ 238.76)
   const ringCircumference = 238.76;
   const strokeDashoffset = ringCircumference * (1 - Math.min(100, Math.max(0, topPercent)) / 100);
 
-  // Enlarged bubble radius calculation with ample space for labels
+  // Bubble radius calculation calibrated so up to 5 bubbles fit cleanly inside 460x280
   const getBubbleRadius = (pts, idx) => {
-    if (idx === 0) return 85;
+    if (idx === 0) return 74;
     const ratio = Math.sqrt(Math.max(0, pts) / maxPoints);
-    return Math.round(42 + 16 * ratio);
+    return Math.round(35 + 13 * ratio);
   };
 
   // Accessibility summary for chart
@@ -397,18 +411,30 @@ function Result() {
                 </span>
                 <div className="result-recommended-role">
                   {isFullTie
-                    ? 'Technology · Medical · Business · Arts'
+                    ? categoryKeys.join(' · ')
                     : isPartialTie
                     ? tiedTopCategories.map((c) => careerRecommendations[c] || c).join(' / ')
                     : careerRecommendations[highestCategory] || topMatchTitle}
                 </div>
                 <p className="result-recommended-detail">
                   {isFullTie
-                    ? 'All four fields scored equally. Your interests are broad — the Specific Quiz will reveal your strongest passion.'
+                    ? 'All fields scored equally. Your interests are broad — the Specific Quiz will reveal your strongest passion.'
                     : isPartialTie
                     ? `${tiedTopCategories.join(' and ')} scored equally. The Specific Quiz will help identify your best fit.`
                     : `Your assessment reflects aptitude for structured problem solving, strategic thinking, and applied expertise in ${topMatchTitle.toLowerCase()}.`}
                 </p>
+                {suggestedCareerRoles.length > 0 && (
+                  <div className="result-suggested-careers">
+                    <span className="result-suggested-careers__label">Suggested careers</span>
+                    <div className="result-suggested-careers__pills">
+                      {suggestedCareerRoles.map((role) => (
+                        <span key={role} className="result-suggested-career-pill">
+                          {role}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Action Buttons */}
