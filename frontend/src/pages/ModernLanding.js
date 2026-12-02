@@ -57,7 +57,7 @@ function ModernLanding() {
     {
       step: '03',
       title: 'Get Your Actionable Roadmap',
-      desc: 'Receive instant match scores, admission merit requirements for top Pakistani universities, and eligible financial aid options.',
+      desc: 'Receive instant match scores, admission merit requirements for top Pakistani universities, and eligible scholarships options.',
       icon: '🎯',
     },
   ];
@@ -102,7 +102,7 @@ function ModernLanding() {
     },
     {
       title: 'Live University Recommender',
-      icon: '🏛️',
+      icon: '🏛️',
       desc: 'Explore nationwide accredited universities and programs matched to your career field, filtered by city and admission merit eligibility.',
     },
     {
