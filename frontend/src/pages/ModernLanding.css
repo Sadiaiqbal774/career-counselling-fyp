@@ -40,12 +40,12 @@
 }
 
 .landing-hero__container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
-  gap: 48px;
+  gap: 40px;
 }
 
 .landing-hero__copy {
@@ -187,15 +187,15 @@
    ========================================================================== */
 .landing-hero__visual {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 
 .landing-hero__blob-frame {
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 1 / 0.94;
-  border-radius: 58% 42% 65% 35% / 44% 62% 38% 56%;
+  max-width: 560px;
+  aspect-ratio: 1 / 0.95;
+  border-radius: 56% 44% 64% 36% / 43% 60% 40% 57%;
   overflow: hidden;
   border: 6px solid #ECE0D1;
   background: #F4EDE3;
@@ -1024,7 +1024,7 @@
   }
 
   .landing-hero__blob-frame {
-    max-width: 360px;
+    max-width: 460px;
   }
 
   .showcase-card {
@@ -1072,7 +1072,7 @@
   }
 
   .landing-hero__blob-frame {
-    max-width: 290px;
+    max-width: 350px;
     border-width: 5px;
   }
 

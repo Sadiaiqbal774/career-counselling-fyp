@@ -180,7 +180,7 @@ function ModernLanding() {
                 className="landing-btn landing-btn--ghost"
                 onClick={() => navigate(currentUser ? '/university-recommender' : '/login')}
               >
-                Explore Universities 🏛️
+                Explore Universities 🏛️
               </button>
             </div>
 
