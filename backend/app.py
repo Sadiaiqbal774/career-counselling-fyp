@@ -3432,8 +3432,12 @@ def generate_career_reasons(data, career, field, background):
 def build_career_explanation(predicted_career, predicted_field, confidence, data, marks, background):
     points = []
     dominant = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(predicted_career, [])
-    dom_str = ", ".join(dominant) if dominant else "your profile"
-    points.append(f"Your skill ratings (especially {dom_str}) strongly align with {predicted_career}.")
+    matched = sorted(
+        [(s, data[s]) for s in dominant if s in data and data[s] >= 3],
+        key=lambda item: -item[1],
+    )
+    dom_str = ", ".join(s for s, _ in matched) if matched else "your overall profile"
+    points.append(f"Your skill ratings (especially {dom_str}) align with {predicted_career}.")
     points.append(f"Your {background} academic background qualifies for degree programs in {predicted_field}.")
     points.append(f"Your average marks of {marks:.0f}% were used to filter university programs you are eligible for.")
     return points
@@ -3457,7 +3461,7 @@ NEARBY_CITIES = {
     "karachi": ["jamshoro", "hyderabad", "thatta", "nawabshah", "sukkur"],
     "peshawar": ["nowshera", "mardan", "charsadda", "swabi", "kohat", "abbottabad", "islamabad"],
     "faisalabad": ["chinyot", "sargodha", "jhang", "sahiwal", "lahore", "gujranwala"],
-    "multan": ["khanewal", "bahawalpur", "sahiwal", "muzaffargarh", "dera ghazi khan", "d.g. khan"],
+    "multan": ["khanewal", "muzaffargarh", "bahawalpur", "dera ghazi khan", "d.g. khan", "sahiwal"],
     "sukkur": ["khairpur", "larkana", "nawabshah", "hyderabad", "karachi"],
     "quetta": ["khuzdar", "loralai", "sibi", "zhob"],
 }
@@ -3526,7 +3530,7 @@ def score_university(row, marks, city, quiz_fields, field):
             score += 10
             why.append(f"Safe choice: your {marks:.0f}% comfortably meets the {merit:.0f}% merit")
     else:
-        score += 12
+        score += 5
         why.append("Merit not published - confirm with the university")
     city_tier, city_sub_rank, city_reason = get_city_proximity(row["city_norm"], city)
     if city:
@@ -3658,8 +3662,10 @@ def predict():
 
         # 4. Normalize City
         city = data.get("City", None)
-        if city and str(city).strip().lower() in ("all", "all cities", "nationwide", ""):
-            city = None
+        if city is not None:
+            city_norm_str = str(city).strip().lower()
+            if city_norm_str in ("all", "all cities", "all cities (nationwide)", "nationwide", ""):
+                city = None
 
         # 5. Build one-row DataFrame matching model feature_names_in_ and predict_proba
         features = {
@@ -3697,7 +3703,7 @@ def predict():
         confidence = round(float(masked_proba[ranked_indices[0]]), 3)
         low_confidence = bool(confidence < 0.4)
 
-        # Background notice if unmasked top career was blocked by eligibility rules
+        # Background notice if unmasked top career was blocked OR high interest doesn't match background
         background_notice = None
         if unmasked_top_field not in allowed_fields:
             needed_bgs = [bg for bg, flds in eligibility_rules.items() if unmasked_top_field in flds]
@@ -3705,6 +3711,18 @@ def predict():
                 f"Your skill ratings strongly align with {unmasked_top_career} ({unmasked_top_field}), "
                 f"but students with a {background} background are not eligible for this field in Pakistan. "
                 f"Eligible backgrounds for this career include: {', '.join(needed_bgs)}."
+            )
+        elif ratings.get("Medical & Healthcare Interest", 0) >= 4 and "Medicine & Health Sciences" not in allowed_fields:
+            background_notice = (
+                f"You rated Medical & Healthcare Interest high ({ratings['Medical & Healthcare Interest']}/5), "
+                f"but medical programs (MBBS, Pharmacy, Allied Health Sciences) require a Pre-Medical background in Pakistan "
+                f"rather than {background}."
+            )
+        elif ratings.get("Technical & Digital Skills", 0) >= 4 and "Computer Science & Technology" not in allowed_fields:
+            background_notice = (
+                f"You rated Technical & Digital Skills high ({ratings['Technical & Digital Skills']}/5), "
+                f"but Computer Science and Engineering degrees require an ICS, Pre-Engineering, or Pre-Medical background "
+                f"rather than {background}."
             )
 
         # Top 3 careers
@@ -3753,76 +3771,115 @@ def predict():
         clean_city = str(city).strip().lower() if city else ""
 
         seen_pairs = set()
-        visible_rows = []
+        seen_base_programs = set()
         hidden_count = 0
 
-        def process_programs(pool_df, is_fallback=0):
+        def collect_eligible(pool_df, is_fallback=0):
             nonlocal hidden_count
+            items = []
             for _, row in pool_df.iterrows():
-                pair = (row["university"], row["program"])
+                uni_name = str(row["university"])
+                prog_name = str(row["program"])
+                pair = (uni_name, prog_name)
                 if pair in seen_pairs:
                     continue
                 seen_pairs.add(pair)
+
+                # Skip duplicate "(2 years)" entry if 4-year program at same university was already added
+                base_prog = re.sub(r"\s*\(2\s*years?\)\s*$", "", prog_name, flags=re.IGNORECASE).strip().lower()
+                is_two_year = base_prog != prog_name.strip().lower()
+                base_key = (uni_name.lower(), base_prog)
+                if is_two_year and base_key in seen_base_programs:
+                    continue
+
                 merit = row["eligibility_pct"]
                 if pd.notna(merit) and marks < float(merit):
                     hidden_count += 1
+                    continue
+
+                seen_base_programs.add(base_key)
+                city_tier, city_sub_rank, _ = get_city_proximity(row["city_norm"], city)
+                items.append((row, is_fallback, city_tier, city_sub_rank))
+            return items
+
+        career_items = collect_eligible(career_progs, is_fallback=0)
+        field_items = collect_eligible(field_progs, is_fallback=1)
+
+        city_notice = None
+        if clean_city:
+            in_city_career = [it for it in career_items if it[2] <= 1]
+            nearby_career = [it for it in career_items if it[2] == 2]
+
+            if in_city_career:
+                visible_rows = list(in_city_career)
+                # For Medicine & Health Sciences with very few exact-career matches in-city (e.g. MBBS in Islamabad),
+                # include other Medicine & Health Sciences programs in the SAME city rather than leaving other cities out.
+                if predicted_field == "Medicine & Health Sciences" and len(visible_rows) < 3:
+                    in_city_field = [it for it in field_items if it[2] <= 1]
+                    visible_rows.extend(in_city_field)
+                elif len(visible_rows) < 6:
+                    city_notice = (
+                        f"Showing {len(visible_rows)} eligible {predicted_career} program(s) found in {city}. "
+                        f"Select 'All Cities (Nationwide)' to view programs in other cities."
+                    )
+            elif nearby_career:
+                visible_rows = list(nearby_career)
+                city_notice = (
+                    f"No eligible {predicted_career} programs found directly in {city}. "
+                    f"Showing closest universities in nearby cities."
+                )
+            elif career_items:
+                visible_rows = list(career_items)
+                city_notice = (
+                    f"No eligible {predicted_career} programs found in or near {city}. "
+                    f"Showing top programs across Pakistan instead."
+                )
+            else:
+                in_city_field = [it for it in field_items if it[2] <= 1]
+                nearby_field = [it for it in field_items if it[2] == 2]
+                if in_city_field:
+                    visible_rows = list(in_city_field)
+                    city_notice = (
+                        f"No exact {predicted_career} programs found in {city}. "
+                        f"Showing related {predicted_field} programs in {city}."
+                    )
+                elif nearby_field:
+                    visible_rows = list(nearby_field)
+                    city_notice = (
+                        f"No eligible {predicted_career} programs found in {city}. "
+                        f"Showing related programs in nearby cities."
+                    )
                 else:
-                    city_tier, city_sub_rank, _ = get_city_proximity(row["city_norm"], city)
-                    visible_rows.append((row, is_fallback, city_tier, city_sub_rank))
-
-        # First matching career's keywords across eligible universities
-        process_programs(career_progs, is_fallback=0)
-
-        # Count how many eligible exact-career matches exist in the selected or nearby cities
-        local_career_count = sum(
-            1 for _, fb, ct, _ in visible_rows
-            if fb == 0 and (not clean_city or ct <= 2)
-        )
-
-        # If fewer than 4 local career matches, also add programs from the same field
-        if local_career_count < 4:
-            process_programs(field_progs, is_fallback=1)
+                    visible_rows = list(field_items)
+                    if visible_rows:
+                        city_notice = (
+                            f"No eligible {predicted_career} programs found in or near {city}. "
+                            f"Showing related programs across Pakistan instead."
+                        )
+        else:
+            visible_rows = list(career_items)
+            if len(visible_rows) < 4:
+                visible_rows.extend(field_items)
 
         marks_notice = None
         if hidden_count > 0:
             marks_notice = f"{hidden_count} program(s) were excluded because their merit cutoff exceeds your average marks of {marks:.0f}%."
 
-        city_notice = None
-        if clean_city and visible_rows:
-            has_in_city = any(ct <= 1 for _, _, ct, _ in visible_rows)
-            has_nearby = any(ct == 2 for _, _, ct, _ in visible_rows)
-            if not has_in_city and has_nearby:
-                city_notice = f"No eligible {predicted_career} programs found directly in {city}. Showing closest universities in nearby cities."
-            elif not has_in_city:
-                city_notice = f"No eligible {predicted_career} programs found in or near {city}. Showing top programs across Pakistan instead."
-
         ranked_rows = []
         for row, is_fallback, city_tier, city_sub_rank in visible_rows:
             sc, why = score_university(row, marks, city, set(), predicted_field)
             merit_val = float(row["eligibility_pct"]) if pd.notna(row["eligibility_pct"]) else -1.0
-            in_local_area = 0 if (not clean_city or city_tier <= 2) else 1
             sort_key = (
-                in_local_area,
                 is_fallback,
-                city_tier,
-                city_sub_rank,
+                city_tier if clean_city else 0,
                 -sc,
                 -merit_val,
+                city_sub_rank if clean_city else 0,
                 str(row["university"]),
             )
             ranked_rows.append((sort_key, city_tier, sc, why, row))
         ranked_rows.sort(key=lambda x: x[0])
         top_ranked = ranked_rows[:6]
-
-        if clean_city and top_ranked:
-            in_city_shown = sum(1 for _, ct, _, _, _ in top_ranked if ct <= 1)
-            nearby_shown = sum(1 for _, ct, _, _, _ in top_ranked if ct == 2)
-            if in_city_shown == 0 and nearby_shown > 0:
-                city_notice = f"No eligible {predicted_career} programs found directly in {city}. Showing closest universities in nearby cities."
-            elif in_city_shown == 0:
-                city_notice = f"No eligible {predicted_career} programs found in or near {city}. Showing top programs across Pakistan instead."
-            elif in_city_shown < len(top_ranked):
-                city_notice = f"Showing {in_city_shown} eligible program(s) in {city}, followed by closest matching universities nearby."
 
         ranked_rows = [(sc, why, row) for _, _, sc, why, row in top_ranked]
 
