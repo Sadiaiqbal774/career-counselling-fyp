@@ -737,10 +737,6 @@ const SKILL_FIELDS = [
   "Medical & Healthcare Interest",
 ];
 
-const SKILL_HELPERS = {
-  "Medical & Healthcare Interest": "Interest in MBBS, Pharmacy, Nursing & Allied Health Sciences — Scale 1 to 5",
-};
-
 const INITIAL_SKILL_STATE = Object.fromEntries(SKILL_FIELDS.map(skill => [skill, ""]));
 const EMPTY_FORM_STATE = { ...INITIAL_SKILL_STATE, Matric: "", Inter: "", Background: "", City: "" };
 
@@ -1058,7 +1054,7 @@ function UniversityRecommender() {
             <div className="field-group" key={skill}>
               <span className="field-label">{skill}</span>
               <p className="field-desc" style={{ margin: "2px 0 6px", fontSize: "12px", color: "var(--text-muted)" }}>
-                {SKILL_HELPERS[skill] || "Scale 1 to 5 (1 = beginner / low skill, 5 = expert / high skill)"}
+                Scale 1 to 5 (1 = beginner / low skill, 5 = expert / high skill)
               </p>
               <RadioPills
                 name={skill}
