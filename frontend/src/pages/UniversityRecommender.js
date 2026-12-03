@@ -1237,63 +1237,11 @@ function UniversityRecommender() {
                 </p>
               )}
 
-              {/* Close top careers or low confidence warning */}
-              {(() => {
-                const top1 = result.top_careers?.[0]?.probability ?? result.confidence ?? 0;
-                const top2 = result.top_careers?.[1]?.probability ?? 0;
-                const isWithin10 = result.top_careers?.length >= 2 && Math.abs(top1 - top2) <= 0.10;
-                if (result.low_confidence || isWithin10) {
-                  return (
-                    <div style={{ fontSize: "12.5px", color: "#92400e", background: "#fef3c7", border: "1px solid #fcd34d", padding: "8px 12px", borderRadius: "8px", marginTop: "10px", lineHeight: 1.5 }}>
-                      ⚡ <strong>Close Career Match:</strong> The top recommended careers are very close in match score. We recommend exploring the other considered careers above as well to explore all suitable options.
-                    </div>
-                  );
-                }
-                return null;
-              })()}
-
-              {result.explanation && result.explanation.length > 0 && (
-                <div style={{ marginTop: "10px" }}>
-                  <p style={{ fontSize: "12px", fontWeight: 600, color: "var(--accent-dk)", marginBottom: "2px" }}>Why this career?</p>
-                  <ul className="reasons-list">
-                    {result.explanation.map((r, i) => <li key={i}>{r}</li>)}
-                  </ul>
-                </div>
-              )}
               {result.reasons && result.reasons.length > 0 && (
                 <ul className="reasons-list">
                   {result.reasons.map((r, i) => <li key={i}>{r}</li>)}
                 </ul>
               )}
-
-              <div
-                style={{
-                  marginTop: "12px",
-                  padding: "10px 12px",
-                  borderRadius: "8px",
-                  background: "var(--bg-card)",
-                  border: "1px solid var(--border)",
-                  fontSize: "12px",
-                  color: "var(--text-muted)",
-                  lineHeight: 1.55,
-                }}
-              >
-                <p style={{ fontWeight: 700, color: "var(--text)", marginBottom: "4px" }}>
-                  Important Notes &amp; Disclaimers
-                </p>
-                <ul style={{ paddingLeft: "18px", margin: 0 }}>
-                  {(result.report_notes && result.report_notes.length > 0
-                    ? result.report_notes
-                    : [
-                        "Marks do not change your recommended career or field; marks are used only for the university and scholarship 'Eligible' check.",
-                        "The training data is synthetic, so the results follow the system's domain and eligibility rules, not real student results.",
-                        "Universities change their merit every year, so students must check the official university website before applying.",
-                      ]
-                  ).map((note, idx) => (
-                    <li key={idx}>{note}</li>
-                  ))}
-                </ul>
-              </div>
             </div>
 
             {/* Recommendation Type Tabs */}
@@ -1390,7 +1338,7 @@ function UniversityRecommender() {
 
                           <span>
                             <strong>Required Merit:</strong>{" "}
-                            {uni.Merit ? `${uni.Merit}%` : "Merit not confirmed, check the university website"}
+                            {uni.Merit ? `${uni.Merit}%` : "Not confirmed"}
                           </span>
                         </div>
 
@@ -1419,21 +1367,10 @@ function UniversityRecommender() {
                           </>
                         )}
 
-                        <p
-                          style={{
-                            fontSize: "13px",
-                            color: "var(--text-muted)",
-                            marginTop: "6px",
-                          }}
-                        >
-                          <strong style={{ color: "var(--text)" }}>
-                            Requirements:
-                          </strong>{" "}
-                          {uni.requirements}
-                        </p>
-                        {uni.why && (
-                          <p style={{ fontSize: "12.5px", color: "var(--accent-dk)", margin: "4px 0" }}>
-                            <strong>Why this university ({uni.match_score}% fit):</strong> {uni.why}
+                        {uni.other_programs && uni.other_programs.length > 0 && (
+                          <p style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "6px" }}>
+                            <strong style={{ color: "var(--text)" }}>Also offers:</strong>{" "}
+                            {uni.other_programs.join(", ")}
                           </p>
                         )}
 
@@ -1486,28 +1423,6 @@ function UniversityRecommender() {
                           );
                         })()}
 
-                        {uni.guidance && uni.guidance.length > 0 && (
-                          <>
-                            <p
-                              style={{
-                                fontSize: "12px",
-                                fontWeight: 600,
-                                color: "var(--text-muted)",
-                                marginTop: "12px",
-                                textTransform: "uppercase",
-                                letterSpacing: ".05em",
-                              }}
-                            >
-                              Guidance
-                            </p>
-
-                            <ul className="guidance-list">
-                              {uni.guidance.map((g, idx) => (
-                                <li key={idx}>{g}</li>
-                              ))}
-                            </ul>
-                          </>
-                        )}
                       </div>
                     );
                   })}

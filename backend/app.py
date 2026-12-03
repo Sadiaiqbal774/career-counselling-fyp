@@ -3373,6 +3373,53 @@ FIELD_SCHOLAR_KEYWORDS = {
 }
 
 
+# University names in the data are written out in full ("National University of Computer and
+# Emerging Sciences"), so short forms such as "fast" or "nust" alone never matched them.
+WELL_KNOWN_TECH_UNI_KEYWORDS = (
+    "national university of sciences and technology", "nust",
+    "national university of computer and emerging sciences", "fast",
+    "comsats", "university of engineering and technology", "uet",
+    "ghulam ishaq khan", "giki", "institute of business administration", "iba",
+    "lahore university of management sciences", "lums",
+    "information technology university", "itu",
+    "pakistan institute of engineering and applied sciences", "pieas",
+    "bahria university", "air university", "ned university",
+    "quaid-i-azam university", "university of the punjab",
+)
+
+KNOWN_CITY_NAMES = sorted(
+    {c for c in CITY_PROVINCE} | {c for nearby in NEARBY_CITIES.values() for c in nearby} | {
+        "topi", "nilore", "jamshoro", "dera ismail khan", "gambat", "khairpur", "loralai",
+        "nawabshah", "tando jam", "mirpur", "muzaffarabad", "kohat", "bannu", "gilgit", "skardu",
+        "turbat", "khuzdar", "rahim yar khan", "sahiwal", "okara", "kasur", "jhelum", "mianwali",
+    },
+    key=len,
+    reverse=True,
+)
+
+
+def display_city(raw_city):
+    """Turn a stored location (sometimes a full street address) into a short city name."""
+    text = str(raw_city or "").strip()
+    lower = text.lower()
+    found = []
+    for name in KNOWN_CITY_NAMES:
+        match = re.search(r"\b" + re.escape(name) + r"\b", lower)
+        if match:
+            found.append((match.start(), name))
+    if found:
+        # Prefer the city written last before any "(also ...)" note, e.g. "Topi, Swabi" -> "Swabi",
+        # "Malir, Karachi (affiliated ...)" -> "Karachi".
+        head = lower.split("(")[0]
+        in_head = [f for f in found if f[0] < len(head)] or found
+        name = max(in_head)[1]
+        return " ".join(part.capitalize() for part in name.split())
+    return text.split("(")[0].strip().rstrip(",") or text
+
+
+MAX_UNIVERSITY_RESULTS = 15
+
+
 def score_university(row, marks, city, quiz_fields, field):
     score, why = 50.0, []
     merit = row["eligibility_pct"]
@@ -3381,17 +3428,17 @@ def score_university(row, marks, city, quiz_fields, field):
         if margin < 0:
             score -= 40
             why.append(f"Your {marks:.0f}% is below the {merit:.0f}% merit")
+        # Every program the student is eligible for gets the same base boost; a close match
+        # adds only a little, so strong students still see well-known universities whose
+        # merit is far below their marks (e.g. FAST for a 95% student).
         elif margin <= 8:
             score += 28
             why.append(f"Strong target: your {marks:.0f}% closely matches the {merit:.0f}% merit")
         elif margin <= 15:
-            score += 23
+            score += 24
             why.append(f"Competitive match: your {marks:.0f}% comfortably meets the {merit:.0f}% merit")
-        elif margin <= 25:
-            score += 17
-            why.append(f"Safe choice: your {marks:.0f}% meets the {merit:.0f}% merit")
         else:
-            score += 10
+            score += 20
             why.append(f"Safe choice: your {marks:.0f}% comfortably meets the {merit:.0f}% merit")
     else:
         score += 5
@@ -3418,7 +3465,7 @@ def score_university(row, marks, city, quiz_fields, field):
     ):
         score += 20
     elif field in ("Computer Science & Technology", "Engineering") and any(
-        k in uni_lower for k in ("nust", "fast", "comsats", "uet", "giki", "iba", "lums", "itu", "pieas", "bahria", "air university", "ned", "quaid-i-azam", "engineering", "technology")
+        k in uni_lower for k in WELL_KNOWN_TECH_UNI_KEYWORDS
     ):
         score += 15
     return round(min(max(score, 0), 100), 1), "; ".join(why)
@@ -3745,7 +3792,25 @@ def predict():
             )
             ranked_rows.append((sort_key, city_tier, is_fallback, sc, why, row))
         ranked_rows.sort(key=lambda x: x[0])
-        top_ranked = ranked_rows[:6]
+
+        # One card per university: keep its best-ranked program and list the other
+        # matching programs on the same card instead of repeating the university.
+        best_per_uni = {}
+        other_programs = {}
+        top_ranked = []
+        for entry in ranked_rows:
+            row = entry[5]
+            uni_key = str(row["university"]).strip().lower()
+            if uni_key in best_per_uni:
+                prog = str(row["program"]).strip()
+                if prog and prog not in other_programs[uni_key]:
+                    other_programs[uni_key].append(prog)
+                continue
+            if len(top_ranked) >= MAX_UNIVERSITY_RESULTS:
+                continue
+            best_per_uni[uni_key] = entry
+            other_programs[uni_key] = []
+            top_ranked.append(entry)
 
         ranked_rows = [(is_fallback, sc, why, row) for _, _, is_fallback, sc, why, row in top_ranked]
 
@@ -3765,7 +3830,8 @@ def predict():
             universities_list.append({
                 "University": row["university"],
                 "Program": row["program"],
-                "City": row["city_norm"],
+                "other_programs": other_programs.get(str(row["university"]).strip().lower(), []),
+                "City": display_city(row["city_norm"]),
                 "Merit": merit,
                 "your_marks": marks,
                 "eligibility": eligibility,
