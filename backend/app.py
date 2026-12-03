@@ -3290,6 +3290,42 @@ def generate_career_reasons(data, career, field, background):
     return reasons
 
 
+CAREER_SUMMARIES = {
+    "MBBS": "Become a doctor: a 5-year medical degree followed by a house job, leading to clinical practice or specialisation.",
+    "Pharmacy": "Study medicines and how they work (Pharm-D), for careers in hospitals, the pharmaceutical industry and drug research.",
+    "Allied Health Sciences": "Work alongside doctors in patient care through degrees such as DPT, nursing, medical lab technology, radiology or nutrition.",
+    "Biotechnology": "Use biology and lab research to develop medicines, improve crops and solve health and environmental problems.",
+    "Psychology": "Understand how people think, feel and behave, for careers in counselling, clinical psychology, HR and research.",
+    "Media Studies": "Create and manage content for news, film, digital media and advertising through mass communication and journalism.",
+    "Education": "Teach and shape learning, with routes into schools, colleges, curriculum design and educational leadership.",
+    "Law": "Study the legal system (LLB) to work as a lawyer, legal advisor, judge or in policy and human rights.",
+    "Engineering": "Design and build machines, structures and systems in fields such as electrical, mechanical, civil and computer engineering.",
+    "BSCS": "Learn programming, algorithms and computer systems for careers in software development, AI and IT.",
+    "Software Engineering": "Plan, build and maintain software products, working in teams on apps, websites and large systems.",
+    "Data Science": "Turn data into decisions using statistics, programming and machine learning.",
+    "BBA": "Learn how businesses are run, from management and marketing to finance and entrepreneurship.",
+    "Accounting": "Manage and check financial records, with routes into chartered accountancy, auditing, tax and corporate finance.",
+    "Economics": "Study how markets, governments and people use resources, for careers in banking, policy, research and analysis.",
+}
+
+
+def join_or(items):
+    """["A"] -> "A"; ["A", "B"] -> "A or B"; ["A", "B", "C"] -> "A, B or C"."""
+    items = [str(i) for i in items if i]
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + " or " + items[-1]
+
+
+def career_strengths(ratings, career):
+    """Skill names (no numbers) from the career's key skills that the student rated highly."""
+    key_skills = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(career, [])
+    strong = [s for s in key_skills if ratings.get(s, 0) >= 4]
+    if not strong:
+        strong = [s for s in key_skills if ratings.get(s, 0) >= 3]
+    return strong[:3]
+
+
 def build_career_explanation(predicted_career, predicted_field, confidence, data, marks, background):
     points = []
     dominant = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(predicted_career, [])
@@ -3619,23 +3655,20 @@ def predict():
         if unmasked_top_field not in allowed_fields:
             needed_bgs = [bg for bg, flds in eligibility_rules.items() if unmasked_top_field in flds]
             background_notice = (
-                f"Your skill ratings strongly align with {unmasked_top_career} ({unmasked_top_field}), "
-                f"but students with a {background} background are not eligible for this field in Pakistan. "
-                f"Eligible backgrounds for this career include: {', '.join(needed_bgs)}."
+                f"Your skills also suit {unmasked_top_career} ({unmasked_top_field}), but it needs a "
+                f"{join_or(needed_bgs)} background, so we have suggested careers open to {background} students."
             )
         elif ratings.get("Medical & Healthcare Interest", 0) >= 4 and "Medicine & Health Sciences" not in allowed_fields:
             med_bgs = [bg for bg, flds in eligibility_rules.items() if "Medicine & Health Sciences" in flds]
             background_notice = (
-                f"You rated Medical & Healthcare Interest high ({ratings['Medical & Healthcare Interest']}/5), "
-                f"but medical programs (MBBS, Pharmacy, Allied Health Sciences) require a {', '.join(med_bgs)} background in Pakistan "
-                f"rather than {background}."
+                f"You showed strong interest in healthcare, but medical degrees (MBBS, Pharmacy, Allied Health) "
+                f"need a {join_or(med_bgs)} background, not {background}."
             )
         elif ratings.get("Technical & Digital Skills", 0) >= 4 and "Computer Science & Technology" not in allowed_fields:
             cs_bgs = [bg for bg, flds in eligibility_rules.items() if "Computer Science & Technology" in flds]
             background_notice = (
-                f"You rated Technical & Digital Skills high ({ratings['Technical & Digital Skills']}/5), "
-                f"but Computer Science degrees require a {', '.join(cs_bgs)} background "
-                f"rather than {background}."
+                f"You showed strong technical skills, but Computer Science degrees "
+                f"need a {join_or(cs_bgs)} background, not {background}."
             )
 
         # Top 3 careers
@@ -3723,52 +3756,41 @@ def predict():
             in_city_career = [it for it in career_items if it[2] <= 1]
             nearby_career = [it for it in career_items if it[2] == 2]
 
+            def uni_count(items):
+                return len({str(it[0]["university"]).strip().lower() for it in items})
+
             if in_city_career:
                 visible_rows = list(in_city_career)
-                exact_count = len(visible_rows)
+                exact_count = uni_count(visible_rows)
                 if exact_count < 4:
                     in_city_field = [it for it in field_items if it[2] <= 1]
                     visible_rows.extend(in_city_field)
                 if exact_count < 6:
+                    noun = "university" if exact_count == 1 else "universities"
                     city_notice = (
-                        f"Showing {exact_count} exact {predicted_career} program(s) found in {city}"
-                        + (" along with broader related programs." if exact_count < 4 and len(visible_rows) > exact_count else ".")
-                        + " Select 'All Cities (Nationwide)' to view programs in other cities."
+                        f"{exact_count} {noun} in {city} offer{'s' if exact_count == 1 else ''} {predicted_career}"
+                        + (", plus related programs." if exact_count < 4 and len(visible_rows) > len(in_city_career) else ".")
+                        + " Choose All Cities to see more."
                     )
             elif nearby_career:
                 visible_rows = list(nearby_career)
-                city_notice = (
-                    f"No eligible {predicted_career} programs found directly in {city}. "
-                    f"Showing closest universities in nearby cities."
-                )
+                city_notice = f"No {predicted_career} program found in {city} for your marks. Showing nearby cities."
             elif career_items:
                 visible_rows = list(career_items)
-                city_notice = (
-                    f"No eligible {predicted_career} programs found in or near {city}. "
-                    f"Showing top programs across Pakistan instead."
-                )
+                city_notice = f"No {predicted_career} program found in or near {city} for your marks. Showing all of Pakistan."
             else:
                 in_city_field = [it for it in field_items if it[2] <= 1]
                 nearby_field = [it for it in field_items if it[2] == 2]
                 if in_city_field:
                     visible_rows = list(in_city_field)
-                    city_notice = (
-                        f"No exact {predicted_career} programs found in {city}. "
-                        f"Showing related {predicted_field} programs in {city}."
-                    )
+                    city_notice = f"No {predicted_career} program found in {city}. Showing related {predicted_field} programs there."
                 elif nearby_field:
                     visible_rows = list(nearby_field)
-                    city_notice = (
-                        f"No eligible {predicted_career} programs found in {city}. "
-                        f"Showing related programs in nearby cities."
-                    )
+                    city_notice = f"No {predicted_career} program found in {city}. Showing related programs in nearby cities."
                 else:
                     visible_rows = list(field_items)
                     if visible_rows:
-                        city_notice = (
-                            f"No eligible {predicted_career} programs found in or near {city}. "
-                            f"Showing related programs across Pakistan instead."
-                        )
+                        city_notice = f"No {predicted_career} program found in or near {city}. Showing related programs across Pakistan."
         else:
             visible_rows = list(career_items)
             if len(visible_rows) < 4:
@@ -3776,7 +3798,7 @@ def predict():
 
         marks_notice = None
         if hidden_count > 0:
-            marks_notice = f"{hidden_count} program(s) were excluded because their merit cutoff exceeds your average marks of {marks:.0f}%."
+            marks_notice = f"{hidden_count} program(s) are hidden because their merit is above your {marks:.0f}%."
 
         ranked_rows = []
         for row, is_fallback, city_tier, city_sub_rank in visible_rows:
@@ -3908,6 +3930,9 @@ def predict():
             "marks_notice": marks_notice,
             "reasons": reasons,
             "explanation": explanation,
+            "career_summary": CAREER_SUMMARIES.get(predicted_career, ""),
+            "strengths": career_strengths(ratings, predicted_career),
+            "also_consider": [c["career"] for c in top_careers if c["career"] != predicted_career][:2],
             "report_notes": [
                 "Marks do not change your recommended career or field; marks are used only for the university and scholarship 'Eligible' check.",
                 "The training data is synthetic, so career recommendations follow the system's domain and eligibility rules rather than real historical student results.",
@@ -3920,17 +3945,15 @@ def predict():
             "pakistan_scholarships": pakistan_scholarships,
         }
 
-        user_id = data.get("userId")
-        user_name = data.get("userName")
-        user_email = data.get("userEmail")
-
-        if user_id and (not user_name or is_hash_like(user_name)):
-            user_name = resolve_user_display_name(
-                user_id,
-                fallback="Student",
-                explicit_name=user_name,
-                email=user_email
-            )
+        # Record the assessment under the signed-in user only when the request carries a
+        # valid Supabase token; userId / userEmail in the body are not trusted.
+        claims, _token = get_authenticated_user()
+        user_id = claims.get("sub") if claims else None
+        user_email = claims.get("email") if claims else None
+        user_name = None
+        if claims:
+            meta = claims.get("user_metadata") or {}
+            user_name = meta.get("full_name") or meta.get("name") or (user_email.split("@")[0] if user_email else None)
 
         log_activity("assessment_completed", {
             "career": predicted_career,

@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { markPasswordRecovery, urlLooksLikeRecovery } from './passwordRecovery';
 
 const rawSupabaseUrl = (process.env.REACT_APP_SUPABASE_URL || '').trim();
 const rawSupabaseAnonKey = (process.env.REACT_APP_SUPABASE_ANON_KEY || '').trim();
@@ -35,6 +36,19 @@ const supabase = createClient(
 );
 
 export default supabase;
+
+// Remember genuine password-recovery visits. Supabase may read and clear the URL hash
+// before the reset page mounts, so record it as early as possible.
+if (typeof window !== 'undefined') {
+  if (urlLooksLikeRecovery(window.location.hash || '', window.location.search || '')) {
+    markPasswordRecovery();
+  }
+  try {
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') markPasswordRecovery();
+    });
+  } catch (_) {}
+}
 
 // --------------------------------------------------------------
 // Dedicated, completely isolated Admin Supabase client

@@ -500,6 +500,15 @@ globalStyle.textContent = `
   }
   .reasons-list { margin-top: 10px; padding-left: 18px; font-size: 13.5px; line-height: 1.75; color: var(--text-muted); }
   .reasons-list li::marker { color: var(--accent); }
+  .career-field-chip { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent-dk); background: var(--accent-lt); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+  .career-summary { font-size: 14px; line-height: 1.6; color: var(--text); margin: 0 0 12px; }
+  .career-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .career-chip-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 2px; }
+  .career-chip { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); }
+  .career-chip.strength { background: #e8f5ee; border-color: #a7d7bb; color: #1f5f3c; }
+  .career-note { font-size: 12.5px; line-height: 1.5; padding: 8px 12px; border-radius: 8px; margin-top: 10px; }
+  .career-note.warn { color: #854d0e; background: #fef9c3; border: 1px solid #fde047; }
+  .career-note.info { color: var(--accent-dk); background: var(--accent-lt); border: 1px solid var(--border); }
 
   /* empty state */
   .empty-state {
@@ -776,7 +785,7 @@ const CITY_OPTS = [
 
 // ─── Main App ─────────────────────────────────────────────────────
 function UniversityRecommender() {
-  const { currentUser } = useAuth();
+  const { currentUser, getAccessToken } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState(() => {
     const saved = readSavedJson(getFormStorageKey(currentUser?.id));
@@ -840,7 +849,9 @@ function UniversityRecommender() {
         : (modelAnswers.Marks ? String(modelAnswers.Marks) : '');
 
       const calcInter = savedProfile.intermediate_marks || savedProfile.intermediateMarks || '';
-      const calcBackground = savedProfile.intermediate_group || savedProfile.intermediateGroup || modelAnswers.Background || '';
+      const rawBackground = savedProfile.intermediate_group || savedProfile.intermediateGroup || modelAnswers.Background || '';
+      // Only pre-fill a background the recommender actually supports.
+      const calcBackground = BG_OPTS.some((o) => o.val === rawBackground) ? rawBackground : '';
       const calcCity = (savedProfile.city && ["Lahore", "Islamabad"].includes(savedProfile.city)) ? savedProfile.city : (savedProfile.city || '');
 
       const savedForm = readSavedJson(getFormStorageKey(currentUser?.id));
@@ -936,15 +947,22 @@ function UniversityRecommender() {
       Background: formData.Background,
       City: formData.City,
       quizScores: readUserQuizData(currentUser?.id)?.scores || {},
-      userId: currentUser?.id || null,
-      userName: currentUser?.name || currentUser?.full_name || currentUser?.displayName || (currentUser?.email ? currentUser.email.split('@')[0] : 'Visitor'),
-      userEmail: currentUser?.email || null,
     };
 
     try {
+      // The backend records the assessment under the signed-in user from this token.
+      let token = null;
+      try {
+        token = getAccessToken ? await getAccessToken() : null;
+      } catch {
+        token = null;
+      }
       const response = await fetch(`${API_URL}/predict`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify(finalData)
       });
       const data = await response.json();
@@ -1193,55 +1211,47 @@ function UniversityRecommender() {
           <div>
             {/* Career Card */}
             <div className="career-header">
-              <p style={{ fontSize: "11px", fontWeight: 600, color: "var(--accent)", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: "6px" }}>
-                Recommended Career
-              </p>
-              <h3 style={{ margin: "0 0 4px 0", fontSize: "22px", color: "var(--accent-dk)" }}>
-                {result.predicted_career || result.career}
-              </h3>
-              {(result.matched_field || result.career) && (
-                <p style={{ fontSize: "13.5px", color: "var(--text-muted)", margin: "0 0 10px 0", fontWeight: 500 }}>
-                  Academic Field: <strong style={{ color: "var(--text)" }}>{result.matched_field || result.career}</strong>
-                </p>
-              )}
+              {(() => {
+                const careerName = result.predicted_career || result.career;
+                const strengths = Array.isArray(result.strengths) ? result.strengths : [];
+                const alsoConsider = Array.isArray(result.also_consider)
+                  ? result.also_consider
+                  : (result.top_careers || []).map((c) => c.career).filter((c) => c !== careerName).slice(0, 2);
+                const infoNotes = [result.city_notice, result.marks_notice].filter(Boolean);
+                return (
+                  <>
+                    <p style={{ fontSize: "11px", fontWeight: 600, color: "var(--accent)", letterSpacing: ".08em", textTransform: "uppercase", marginBottom: "6px" }}>
+                      Your recommended career
+                    </p>
+                    <h3 style={{ margin: "0 0 8px 0", fontSize: "22px", color: "var(--accent-dk)" }}>
+                      {careerName}
+                    </h3>
+                    {result.matched_field && <span className="career-field-chip">{result.matched_field}</span>}
+                    {result.career_summary && <p className="career-summary">{result.career_summary}</p>}
 
-              {/* Other careers considered with percentages */}
-              {result.top_careers && result.top_careers.filter((c) => c.career !== (result.predicted_career || result.career)).length > 0 && (
-                <p style={{ fontSize: "13px", color: "var(--text)", marginTop: "8px", lineHeight: 1.5 }}>
-                  <strong style={{ color: "var(--accent-dk)" }}>Other careers the model considered:</strong>{" "}
-                  {result.top_careers
-                    .filter((c) => c.career !== (result.predicted_career || result.career))
-                    .map((c) => `${c.career} (${Math.round(c.probability * 100)}%)`)
-                    .join(", ")}
-                </p>
-              )}
+                    {strengths.length > 0 && (
+                      <div className="career-chip-row">
+                        <span className="career-chip-label">Why it fits you:</span>
+                        {strengths.map((s) => <span key={s} className="career-chip strength">{s}</span>)}
+                      </div>
+                    )}
 
-              {/* Background notice if present */}
-              {result.background_notice && (
-                <div style={{ fontSize: "12.5px", color: "#854d0e", background: "#fef9c3", border: "1px solid #fde047", padding: "8px 12px", borderRadius: "8px", marginTop: "10px", lineHeight: 1.5 }}>
-                  ⚠️ <strong>Background Eligibility Notice:</strong> {result.background_notice}
-                </div>
-              )}
+                    {alsoConsider.length > 0 && (
+                      <div className="career-chip-row">
+                        <span className="career-chip-label">Also worth exploring:</span>
+                        {alsoConsider.map((c) => <span key={c} className="career-chip">{c}</span>)}
+                      </div>
+                    )}
 
-              {/* Marks notice if present */}
-              {result.marks_notice && (
-                <div style={{ fontSize: "12.5px", color: "var(--accent-dk)", background: "var(--accent-lt)", border: "1px solid var(--border)", padding: "8px 12px", borderRadius: "8px", marginTop: "10px", lineHeight: 1.5 }}>
-                  ℹ️ {result.marks_notice}
-                </div>
-              )}
-
-              {/* City notice */}
-              {result.city_notice && (
-                <p style={{ fontSize: "12.5px", color: "var(--accent-dk)", marginTop: "8px", background: "var(--accent-lt)", padding: "6px 12px", borderRadius: "6px" }}>
-                  ℹ️ {result.city_notice}
-                </p>
-              )}
-
-              {result.reasons && result.reasons.length > 0 && (
-                <ul className="reasons-list">
-                  {result.reasons.map((r, i) => <li key={i}>{r}</li>)}
-                </ul>
-              )}
+                    {result.background_notice && (
+                      <div className="career-note warn">{result.background_notice}</div>
+                    )}
+                    {infoNotes.length > 0 && (
+                      <div className="career-note info">{infoNotes.join(" ")}</div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
             {/* Recommendation Type Tabs */}

@@ -3,6 +3,12 @@ import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import supabase from '../lib/supabase';
 import { isStrongPassword } from '../lib/authHelpers';
+import {
+  clearPasswordRecovery,
+  hasPasswordRecovery,
+  markPasswordRecovery,
+  urlLooksLikeRecovery,
+} from '../lib/passwordRecovery';
 import './Auth.css';
 import PasswordField from '../components/PasswordField';
 
@@ -24,11 +30,13 @@ function ResetPassword() {
   useEffect(() => {
     let mounted = true;
 
-    // Listen for auth events. Enable the form if a session is established
-    // (covers PASSWORD_RECOVERY, SIGNED_IN, INITIAL_SESSION, TOKEN_REFRESHED)
+    // Only a real recovery may open the form. An ordinary signed-in session
+    // (SIGNED_IN, INITIAL_SESSION, TOKEN_REFRESHED) must not, or anyone with access
+    // to a signed-in browser could change the password here without the old one.
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
-      if (session) {
+      if (event === 'PASSWORD_RECOVERY' && session) {
+        markPasswordRecovery();
         setRecoveryReady(true);
         setRecoveryChecked(true);
       }
@@ -61,6 +69,7 @@ function ResetPassword() {
           const { data, error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
           if (!mounted) return;
           if (!exchangeError && data?.session) {
+            markPasswordRecovery();
             setRecoveryReady(true);
             setRecoveryChecked(true);
             return;
@@ -71,39 +80,40 @@ function ResetPassword() {
         } catch (_) {}
       }
 
-      // 2. Recovery / Access token present in hash or query
-      if (
-        hash.includes('type=recovery') ||
-        search.includes('type=recovery') ||
-        hash.includes('access_token=') ||
-        searchParams.get('type') === 'recovery'
-      ) {
+      // 2. Recovery link (implicit flow): the URL says type=recovery
+      if (urlLooksLikeRecovery(hash, search) || searchParams.get('type') === 'recovery') {
+        if (!mounted) return;
+        markPasswordRecovery();
+        setRecoveryReady(true);
+        setRecoveryChecked(true);
+        return;
+      }
+
+      // 3. Supabase already read the recovery link before this page opened: a session
+      //    counts only if this tab was marked as a recovery visit.
+      const sessionIsRecovery = async () => {
+        if (!hasPasswordRecovery()) return false;
+        try {
+          const { data } = await supabase.auth.getSession();
+          return Boolean(data?.session);
+        } catch (_) {
+          return false;
+        }
+      };
+
+      if (await sessionIsRecovery()) {
         if (!mounted) return;
         setRecoveryReady(true);
         setRecoveryChecked(true);
         return;
       }
 
-      // 3. Existing authenticated session (e.g. Supabase client already parsed hash or logged-in user)
-      try {
-        const { data } = await supabase.auth.getSession();
-        if (!mounted) return;
-        if (data?.session) {
-          setRecoveryReady(true);
-          setRecoveryChecked(true);
-          return;
-        }
-      } catch (_) {}
-
       // 4. Grace period for asynchronous URL hash parsing by Supabase JS client
       setTimeout(async () => {
         if (!mounted) return;
-        try {
-          const { data } = await supabase.auth.getSession();
-          if (data?.session) {
-            setRecoveryReady(true);
-          }
-        } catch (_) {}
+        if (await sessionIsRecovery()) {
+          setRecoveryReady(true);
+        }
         setRecoveryChecked(true);
       }, 600);
     };
@@ -168,7 +178,7 @@ function ResetPassword() {
     }
 
     if (!isStrongPassword(password)) {
-      setError('Password must be at least 8 characters and include uppercase, lowercase, number, and special character.');
+      setError('Password must be at least 6 characters.');
       return;
     }
 
@@ -176,6 +186,7 @@ function ResetPassword() {
 
     try {
       await updatePassword(password);
+      clearPasswordRecovery();
 
       setMessage('Password reset successfully! Redirecting to login...');
       setTimeout(() => navigate('/login'), 2000);
@@ -217,7 +228,7 @@ function ResetPassword() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter new password"
                 required
-                minLength="8"
+                minLength="6"
               />
             </label>
 
@@ -228,7 +239,7 @@ function ResetPassword() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm new password"
                 required
-                minLength="8"
+                minLength="6"
               />
             </label>
 

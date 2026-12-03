@@ -15,9 +15,10 @@ describe('CareerGuide App Redesign Verification', () => {
   test('Requirement 1 & 3: Logo is always shown in header and Settings nav link is removed', () => {
     render(<App />);
 
-    // Header logo button is always present
-    const logos = screen.getAllByRole('button', { name: /Go to CareerGuide home/i });
-    expect(logos.length).toBeGreaterThan(0);
+    // Header logo is always present
+    const header = document.querySelector('.app-navbar');
+    expect(header).toBeInTheDocument();
+    expect(header.querySelector('.career-guide-logo')).toBeInTheDocument();
 
     // Settings nav link should NOT exist in navigation
     const navSettings = screen.queryByRole('link', { name: /^Settings$/i });
@@ -47,7 +48,7 @@ describe('CareerGuide App Redesign Verification', () => {
     );
 
     // Back button below header inside container
-    expect(screen.getByRole('button', { name: /← Back to dashboard/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Back to dashboard/i }).length).toBeGreaterThan(0);
 
     // Full width top match
     expect(screen.getByText(/Your top match/i)).toBeInTheDocument();
@@ -97,7 +98,8 @@ describe('CareerGuide App Redesign Verification', () => {
 
     // Account section
     expect(screen.getByRole('heading', { name: /Account/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Change password/i })).toBeInTheDocument();
+    // "Change password" for password accounts, "Set a password" for others
+    expect(screen.getByRole('button', { name: /Change password|Set a password/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Sign out/i })).toBeInTheDocument();
   });
 });

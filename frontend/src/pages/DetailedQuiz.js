@@ -60,8 +60,6 @@ function DetailedQuiz() {
           }, { onConflict: 'user_id' });
         } catch (_) {}
       }
-        } catch (_) {}
-      }
       navigate('/result');
     }
   };

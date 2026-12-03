@@ -89,7 +89,7 @@ export function AuthProvider({ children }) {
                 school: sp.school || '',
                 marks: sp.marks !== null && sp.marks !== undefined ? String(sp.marks) : '',
                 intermediateMarks: sp.intermediate_marks !== null && sp.intermediate_marks !== undefined ? String(sp.intermediate_marks) : '',
-                intermediateGroup: sp.intermediate_group || 'Pre-Engineering',
+                intermediateGroup: sp.intermediate_group || '',
                 entryTest: sp.entry_test || 'None',
                 entryTestScore: sp.entry_test_score ? String(sp.entry_test_score) : '',
                 academicLevel: ['Matric', 'Intermediate'].includes(sp.academic_level) ? sp.academic_level : 'Intermediate',

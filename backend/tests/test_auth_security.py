@@ -172,5 +172,44 @@ class AuthenticationSecurityTests(unittest.TestCase):
         self.assertEqual(saved["userName"], "verified")
 
 
+class PredictIdentityTests(unittest.TestCase):
+    def _body(self, **extra):
+        body = dict(zip(app.SKILL_COLUMNS, [4, 5, 5, 3, 2, 3, 2, 2, 1]))
+        body.update(Background="ICS", Marks=80, **extra)
+        return body
+
+    def test_predict_ignores_identity_fields_in_body(self):
+        client = app.app.test_client()
+        with patch.object(app, "load_json_records", return_value=[]), patch.object(
+            app, "save_json_records"
+        ) as save_records, patch.object(app, "log_activity"):
+            response = client.post(
+                "/predict",
+                json=self._body(userId="victim-id", userEmail="victim@example.com", userName="Victim"),
+            )
+        self.assertEqual(response.status_code, 200)
+        saved = [call.args[1][-1] for call in save_records.call_args_list if call.args[0] == "assessments"][0]
+        self.assertIsNone(saved["userId"])
+        self.assertIsNone(saved["userEmail"])
+
+    def test_predict_uses_verified_token_identity(self):
+        client = app.app.test_client()
+        with patch.object(
+            app, "get_authenticated_user",
+            return_value=({"sub": "verified-user", "email": "verified@example.com"}, "token"),
+        ), patch.object(app, "load_json_records", return_value=[]), patch.object(
+            app, "save_json_records"
+        ) as save_records, patch.object(app, "log_activity"):
+            response = client.post(
+                "/predict",
+                headers={"Authorization": "Bearer token"},
+                json=self._body(userId="victim-id"),
+            )
+        self.assertEqual(response.status_code, 200)
+        saved = [call.args[1][-1] for call in save_records.call_args_list if call.args[0] == "assessments"][0]
+        self.assertEqual(saved["userId"], "verified-user")
+        self.assertEqual(saved["userEmail"], "verified@example.com")
+
+
 if __name__ == "__main__":
     unittest.main()

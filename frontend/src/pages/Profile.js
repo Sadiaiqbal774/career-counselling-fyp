@@ -11,7 +11,7 @@ import './Profile.css';
 
 const EMPTY_PROFILE = {
   fullName: '', email: '', phone: '', city: '', school: '', marks: '', intermediateMarks: '',
-  intermediateGroup: 'Pre-Engineering', entryTest: 'None', entryTestScore: '',
+  intermediateGroup: '', entryTest: 'None', entryTestScore: '',
   academicLevel: 'Intermediate', preferredField: 'Technology', interests: '', notes: '',
 };
 const interestStatements = Object.values(interestExamples).flat();
@@ -165,7 +165,7 @@ function Profile() {
             school: savedProfile.school || '',
             marks: savedProfile.marks !== null && savedProfile.marks !== undefined ? String(savedProfile.marks) : '',
             intermediateMarks: savedProfile.intermediate_marks !== null && savedProfile.intermediate_marks !== undefined ? String(savedProfile.intermediate_marks) : '',
-            intermediateGroup: savedProfile.intermediate_group || 'Pre-Engineering',
+            intermediateGroup: savedProfile.intermediate_group || '',
             entryTest: savedProfile.entry_test || 'None',
             entryTestScore: savedProfile.entry_test_score ? String(savedProfile.entry_test_score) : '',
             academicLevel: ['Matric', 'Intermediate'].includes(savedProfile.academic_level) ? savedProfile.academic_level : 'Intermediate',
@@ -280,7 +280,7 @@ function Profile() {
         school: String(profile.school || '').trim(),
         marks: String(profile.marks !== null && profile.marks !== undefined ? profile.marks : '').trim(),
         intermediate_marks: String(profile.intermediateMarks !== null && profile.intermediateMarks !== undefined ? profile.intermediateMarks : '').trim(),
-        intermediate_group: String(profile.intermediateGroup || 'Pre-Engineering'),
+        intermediate_group: String(profile.intermediateGroup || ''),
         entry_test: String(profile.entryTest || 'None'),
         entry_test_score: String(profile.entryTest !== 'None' && profile.entryTestScore ? profile.entryTestScore : '').trim(),
         academic_level: String(profile.academicLevel || 'Intermediate'),
@@ -446,10 +446,12 @@ function Profile() {
                   <label className="profile-field" htmlFor="profile-intermediateGroup">
                     <span>Intermediate group</span>
                     <select id="profile-intermediateGroup" name="intermediateGroup" value={profile.intermediateGroup} onChange={handleChange}>
+                      <option value="">Select your group</option>
                       <option>Pre-Engineering</option>
                       <option>Pre-Medical</option>
                       <option>ICS</option>
                       <option>Commerce</option>
+                      <option>Arts</option>
                     </select>
                   </label>
                   <label className="profile-field" htmlFor="profile-entryTest">

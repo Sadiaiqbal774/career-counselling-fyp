@@ -24,6 +24,28 @@ jest.mock('../lib/supabase', () => ({
 describe('ResetPassword component', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    sessionStorage.clear();
+  });
+
+  test('a session from a recovery link handled before the page opened enables the form', async () => {
+    sessionStorage.setItem('cg-password-recovery', String(Date.now()));
+    supabase.auth.onAuthStateChange.mockReturnValue({
+      data: { subscription: { unsubscribe: jest.fn() } },
+    });
+    supabase.auth.getSession.mockResolvedValue({
+      data: { session: { user: { id: 'u1', email: 'test@example.com' } } },
+      error: null,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/reset-password']}>
+        <ResetPassword />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /Set new password/i })).toBeInTheDocument();
+    });
   });
 
   test('a normal logged-in session does NOT enable the form', async () => {
@@ -45,9 +67,9 @@ describe('ResetPassword component', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Invalid reset link/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Invalid or Expired Link/i })).toBeInTheDocument();
     });
-    expect(screen.getByText(/Invalid or expired reset link/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Link Expired/i })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Set new password/i })).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/^New password/i)).not.toBeInTheDocument();
   });
@@ -114,9 +136,10 @@ describe('ResetPassword component', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Invalid reset link/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Invalid or Expired Link/i })).toBeInTheDocument();
     });
     expect(screen.queryByRole('heading', { name: /Set new password/i })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^New password/i)).not.toBeInTheDocument();
   });
 });
 

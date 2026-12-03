@@ -77,7 +77,7 @@ function ChangePassword() {
       return;
     }
     if (!isStrongPassword(newPwd)) {
-      setOtpError('Password must be at least 8 characters and include uppercase, lowercase, number, and special character.');
+      setOtpError('Password must be at least 6 characters.');
       return;
     }
     try {
@@ -102,7 +102,7 @@ function ChangePassword() {
       return;
     }
     if (!isStrongPassword(password)) {
-      setError('Password does not meet strength requirements.');
+      setError('Password must be at least 6 characters.');
       return;
     }
     setIsSubmitting(true);
