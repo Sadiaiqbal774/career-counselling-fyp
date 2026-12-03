@@ -52,5 +52,21 @@ class ScholarshipDegreeFilterTests(unittest.TestCase):
         self.assertIn("computer and emerging sciences", names)
 
 
+class CleanedUniversitiesTests(unittest.TestCase):
+    def test_cleaned_programs_reach_the_recommender(self):
+        df = app.load_university_programs_df()
+        fast_lahore = df[df["university"] == "National University of Computer and Emerging Sciences (Lahore Campus)"]
+        self.assertFalse(fast_lahore.empty)
+        comsats = df[df["university"] == "COMSATS University Islamabad"]
+        self.assertTrue(comsats["program"].str.contains("Civil Engineering").any())
+
+    def test_engineering_shows_comsats_and_fast(self):
+        result = predict("Pre-Engineering", [5, 5, 4, 3, 2, 4, 4, 3, 1], marks=80, city="Islamabad")
+        self.assertEqual(result["predicted_career"], "Engineering")
+        names = " ".join(u["University"] for u in result["universities"]).lower()
+        self.assertIn("comsats", names)
+        self.assertIn("computer and emerging sciences", names)
+
+
 if __name__ == "__main__":
     unittest.main()

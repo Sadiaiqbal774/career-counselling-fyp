@@ -27,6 +27,7 @@ try:
 except Exception:
     chatbot_engine = None
 
+from cleaned_universities import cleaned_program_rows, program_key
 from supabase_auth import (
     SupabaseAuthError,
     admin_email_allowlist,
@@ -848,6 +849,15 @@ def load_university_programs_df():
             "eligibility_pct": float(eligibility_pct) if eligibility_pct not in (None, "") else None,
             "url": program.get("url") or university.get("website_url") or "",
         })
+    # Also read universities_cleaned.csv (COMSATS, FAST, Bahria, IST ... engineering and CS
+    # programs). The live data comes from Supabase storage, which does not have these rows,
+    # so they are added here unless that university already lists the same program.
+    existing = {program_key(r["university"], r["program"]) for r in rows}
+    for extra in cleaned_program_rows():
+        key = program_key(extra["university"], extra["program"])
+        if key not in existing:
+            existing.add(key)
+            rows.append(dict(extra))
     return pd.DataFrame(rows, columns=["university", "program", "city_norm", "eligibility_pct", "url"])
 
 
@@ -3491,9 +3501,31 @@ def apply_campus_city(uni_df, city):
     target = str(city or "").strip().lower()
     if not target:
         return uni_df
+
+    def base_name(name):
+        return re.sub(r"\s*\(.*?\)", "", str(name or "")).strip().lower()
+
+    # Universities that already have their own rows in this city, e.g. "COMSATS University
+    # Islamabad (Lahore Campus)". A main-campus program copied to that city joins that
+    # campus (one card), and is dropped if the campus already lists the same program.
+    real_in_city, real_keys = {}, set()
+    for _, r in uni_df.iterrows():
+        if target in str(r["city_norm"] or "").lower().split("(also")[0]:
+            real_in_city.setdefault(base_name(r["university"]), r["university"])
+            real_keys.add(program_key(r["university"], r["program"]))
+    drop = []
     for idx, row in uni_df.iterrows():
         raw = str(row["city_norm"] or "").lower()
         if target in raw.split("(also")[0]:
+            continue
+        campus_name = real_in_city.get(base_name(row["university"]))
+        if campus_name and target in campus_cities(row["university"]):
+            if program_key(campus_name, row["program"]) in real_keys:
+                drop.append(idx)
+                continue
+            uni_df.at[idx, "university"] = campus_name
+            uni_df.at[idx, "city_norm"] = target.title()
+            uni_df.at[idx, "eligibility_pct"] = None
             continue
         if target in raw:
             # Listed as e.g. "Karachi (also Islamabad)": show it as the campus in the chosen city.
@@ -3504,7 +3536,7 @@ def apply_campus_city(uni_df, city):
             uni_df.at[idx, "city_norm"] = target.title()
             uni_df.at[idx, "eligibility_pct"] = None
             uni_df.at[idx, "is_campus"] = True
-    return uni_df
+    return uni_df.drop(index=drop)
 
 
 def score_university(row, marks, city, quiz_fields, field):
@@ -4020,7 +4052,8 @@ def predict():
                 return True
             return owner is not None and owner in offering_unis
 
-        eligible_scholarships = eligible_scholarships[eligible_scholarships.apply(scholarship_fits_degree, axis=1)]
+        fits_mask = [scholarship_fits_degree(srow) for _, srow in eligible_scholarships.iterrows()]
+        eligible_scholarships = eligible_scholarships[pd.Series(fits_mask, index=eligible_scholarships.index, dtype=bool)]
 
         def build_scholarship_entry(row):
             merit = row["min_merit_pct"] if pd.notna(row["min_merit_pct"]) else None
