@@ -18,21 +18,20 @@ Skills:
 9. Medical & Healthcare Interest
 
 Background Eligibility Rules:
-- Pre-Medical:     MBBS, Pharmacy, Allied Health Sciences, Biotechnology, Psychology, Law, BSCS, Software Engineering, Data Science, BBA, Accounting, Economics
-- Pre-Engineering: Engineering, BSCS, Software Engineering, Data Science, BBA
-- ICS:             BSCS, Software Engineering, Data Science, Engineering, BBA
-- Commerce:        Accounting, BBA, Economics, Law, Media Studies
-- Arts:            Law, Media Studies, Psychology, Education, BBA
+- Loaded dynamically from backend/background_eligibility.json (`rules` + `career_to_field`)
+  covering all 44 allowed (Background, Career) pairs across Pre-Medical, Pre-Engineering,
+  ICS, Commerce, and Arts.
 
 Dataset Generation Rules:
-- 40 rows for each allowed (Background, career) pair.
+- 40 rows for each allowed (Background, Career) pair.
 - Each interest score sampled from Normal(mean, 0.7), rounded and clipped to [1, 5].
 - 5% label noise: for 5% of rows, replace the label with another career allowed in the same background.
 - Random seed: 42.
 - Destination: backend/student_dataset_v2.csv
-- Columns: Math, Biology, Computer, Communication, Leadership, Background, Career
+- Columns: the 9 skill ratings, Background, Career
 """
 
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -41,12 +40,18 @@ import pandas as pd
 RANDOM_SEED = 42
 
 # Background to allowed Careers mapping
+_ELIGIBILITY_PATH = Path(__file__).resolve().parent.parent / "background_eligibility.json"
+with _ELIGIBILITY_PATH.open("r", encoding="utf-8") as _f:
+    _ELIGIBILITY = json.load(_f)
+
+_CAREER_TO_FIELD = _ELIGIBILITY["career_to_field"]
 BACKGROUND_CAREERS = {
-    "Pre-Medical": ["MBBS", "Pharmacy", "Allied Health Sciences", "Biotechnology", "Psychology", "Law", "BSCS", "Software Engineering", "Data Science", "BBA", "Accounting", "Economics"],
-    "Pre-Engineering": ["Engineering", "BSCS", "Software Engineering", "Data Science", "BBA"],
-    "ICS": ["BSCS", "Software Engineering", "Data Science", "Engineering", "BBA"],
-    "Commerce": ["Accounting", "BBA", "Economics", "Law", "Media Studies"],
-    "Arts": ["Law", "Media Studies", "Psychology", "Education", "BBA"],
+    bg: [
+        career
+        for career, field in _CAREER_TO_FIELD.items()
+        if field in set(allowed_fields)
+    ]
+    for bg, allowed_fields in _ELIGIBILITY["rules"].items()
 }
 
 # Reverse mapping: Career to allowed Backgrounds
@@ -55,96 +60,96 @@ for bg, careers in BACKGROUND_CAREERS.items():
     for career in careers:
         CAREER_BACKGROUNDS.setdefault(career, []).append(bg)
 
-# Target skill profiles (means on 1-5 scale for the 8 skill categories)
+# Target skill profiles (means on 1-5 scale for the 9 skill categories)
 CAREER_PROFILES = {
     "MBBS": {
-        "Analytical Thinking": 4.6, "Problem-Solving": 4.6, "Technical & Digital Skills": 2.2,
-        "Research & Investigation": 4.9, "Communication & Presentation": 4.4,
-        "Decision-Making & Critical Thinking": 5.0, "Creativity & Design": 2.0, "Leadership & Organization": 4.4,
+        "Analytical Thinking": 4.7, "Problem-Solving": 4.7, "Technical & Digital Skills": 2.0,
+        "Research & Investigation": 4.8, "Communication & Presentation": 3.6,
+        "Decision-Making & Critical Thinking": 4.8, "Creativity & Design": 1.6, "Leadership & Organization": 3.2,
         "Medical & Healthcare Interest": 5.0,
     },
     "Pharmacy": {
-        "Analytical Thinking": 4.3, "Problem-Solving": 3.6, "Technical & Digital Skills": 2.0,
-        "Research & Investigation": 4.8, "Communication & Presentation": 2.4,
-        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 1.6, "Leadership & Organization": 2.0,
+        "Analytical Thinking": 4.3, "Problem-Solving": 3.5, "Technical & Digital Skills": 2.0,
+        "Research & Investigation": 4.8, "Communication & Presentation": 2.1,
+        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 1.5, "Leadership & Organization": 1.9,
         "Medical & Healthcare Interest": 4.8,
     },
     "Allied Health Sciences": {
-        "Analytical Thinking": 3.1, "Problem-Solving": 3.8, "Technical & Digital Skills": 2.4,
-        "Research & Investigation": 3.0, "Communication & Presentation": 4.5,
-        "Decision-Making & Critical Thinking": 3.5, "Creativity & Design": 2.6, "Leadership & Organization": 3.2,
+        "Analytical Thinking": 2.9, "Problem-Solving": 3.7, "Technical & Digital Skills": 2.3,
+        "Research & Investigation": 2.8, "Communication & Presentation": 4.6,
+        "Decision-Making & Critical Thinking": 3.4, "Creativity & Design": 2.5, "Leadership & Organization": 3.2,
         "Medical & Healthcare Interest": 4.9,
     },
     "Biotechnology": {
-        "Analytical Thinking": 4.2, "Problem-Solving": 3.8, "Technical & Digital Skills": 3.8,
-        "Research & Investigation": 5.0, "Communication & Presentation": 2.0,
-        "Decision-Making & Critical Thinking": 2.6, "Creativity & Design": 2.2, "Leadership & Organization": 1.8,
-        "Medical & Healthcare Interest": 2.7,
+        "Analytical Thinking": 4.1, "Problem-Solving": 3.7, "Technical & Digital Skills": 2.5,
+        "Research & Investigation": 5.0, "Communication & Presentation": 1.9,
+        "Decision-Making & Critical Thinking": 2.5, "Creativity & Design": 2.0, "Leadership & Organization": 1.7,
+        "Medical & Healthcare Interest": 3.4,
     },
     "Psychology": {
-        "Analytical Thinking": 3.2, "Problem-Solving": 2.8, "Technical & Digital Skills": 1.8,
-        "Research & Investigation": 4.4, "Communication & Presentation": 4.8,
-        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 3.2, "Leadership & Organization": 2.6,
-        "Medical & Healthcare Interest": 3.2,
+        "Analytical Thinking": 3.2, "Problem-Solving": 2.7, "Technical & Digital Skills": 1.6,
+        "Research & Investigation": 4.7, "Communication & Presentation": 4.8,
+        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 2.8, "Leadership & Organization": 2.0,
+        "Medical & Healthcare Interest": 3.4,
     },
     "Law": {
-        "Analytical Thinking": 4.0, "Problem-Solving": 3.6, "Technical & Digital Skills": 1.6,
-        "Research & Investigation": 4.6, "Communication & Presentation": 4.9,
-        "Decision-Making & Critical Thinking": 5.0, "Creativity & Design": 2.0, "Leadership & Organization": 4.4,
-        "Medical & Healthcare Interest": 1.4,
+        "Analytical Thinking": 3.4, "Problem-Solving": 3.0, "Technical & Digital Skills": 1.4,
+        "Research & Investigation": 4.6, "Communication & Presentation": 5.0,
+        "Decision-Making & Critical Thinking": 5.0, "Creativity & Design": 1.8, "Leadership & Organization": 4.7,
+        "Medical & Healthcare Interest": 1.1,
     },
     "Engineering": {
-        "Analytical Thinking": 4.6, "Problem-Solving": 4.9, "Technical & Digital Skills": 3.6,
-        "Research & Investigation": 3.2, "Communication & Presentation": 2.4,
-        "Decision-Making & Critical Thinking": 4.1, "Creativity & Design": 3.8, "Leadership & Organization": 4.1,
-        "Medical & Healthcare Interest": 1.4,
+        "Analytical Thinking": 4.6, "Problem-Solving": 4.8, "Technical & Digital Skills": 3.1,
+        "Research & Investigation": 3.4, "Communication & Presentation": 2.5,
+        "Decision-Making & Critical Thinking": 4.5, "Creativity & Design": 4.2, "Leadership & Organization": 4.5,
+        "Medical & Healthcare Interest": 1.3,
     },
     "BSCS": {
-        "Analytical Thinking": 4.5, "Problem-Solving": 4.9, "Technical & Digital Skills": 5.0,
-        "Research & Investigation": 2.5, "Communication & Presentation": 1.8,
-        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 2.3, "Leadership & Organization": 1.8,
-        "Medical & Healthcare Interest": 1.3,
-    },
-    "Software Engineering": {
-        "Analytical Thinking": 3.6, "Problem-Solving": 4.5, "Technical & Digital Skills": 4.9,
-        "Research & Investigation": 2.0, "Communication & Presentation": 3.0,
-        "Decision-Making & Critical Thinking": 3.0, "Creativity & Design": 3.8, "Leadership & Organization": 3.0,
-        "Medical & Healthcare Interest": 1.3,
-    },
-    "Data Science": {
-        "Analytical Thinking": 5.0, "Problem-Solving": 4.4, "Technical & Digital Skills": 4.1,
-        "Research & Investigation": 4.8, "Communication & Presentation": 2.0,
-        "Decision-Making & Critical Thinking": 4.2, "Creativity & Design": 2.0, "Leadership & Organization": 2.2,
-        "Medical & Healthcare Interest": 1.6,
-    },
-    "BBA": {
-        "Analytical Thinking": 3.4, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.2,
-        "Research & Investigation": 2.2, "Communication & Presentation": 4.2,
-        "Decision-Making & Critical Thinking": 4.6, "Creativity & Design": 3.0, "Leadership & Organization": 5.0,
-        "Medical & Healthcare Interest": 1.3,
-    },
-    "Accounting": {
-        "Analytical Thinking": 4.9, "Problem-Solving": 4.0, "Technical & Digital Skills": 3.2,
-        "Research & Investigation": 3.0, "Communication & Presentation": 2.0,
-        "Decision-Making & Critical Thinking": 4.2, "Creativity & Design": 1.4, "Leadership & Organization": 2.8,
+        "Analytical Thinking": 4.7, "Problem-Solving": 5.0, "Technical & Digital Skills": 5.0,
+        "Research & Investigation": 2.6, "Communication & Presentation": 1.6,
+        "Decision-Making & Critical Thinking": 2.4, "Creativity & Design": 1.7, "Leadership & Organization": 1.6,
         "Medical & Healthcare Interest": 1.2,
     },
-    "Economics": {
-        "Analytical Thinking": 4.8, "Problem-Solving": 3.8, "Technical & Digital Skills": 2.4,
-        "Research & Investigation": 4.4, "Communication & Presentation": 3.6,
-        "Decision-Making & Critical Thinking": 4.4, "Creativity & Design": 1.8, "Leadership & Organization": 2.6,
+    "Software Engineering": {
+        "Analytical Thinking": 3.5, "Problem-Solving": 4.4, "Technical & Digital Skills": 4.9,
+        "Research & Investigation": 1.8, "Communication & Presentation": 3.6,
+        "Decision-Making & Critical Thinking": 3.0, "Creativity & Design": 4.2, "Leadership & Organization": 3.4,
+        "Medical & Healthcare Interest": 1.2,
+    },
+    "Data Science": {
+        "Analytical Thinking": 5.0, "Problem-Solving": 4.5, "Technical & Digital Skills": 4.7,
+        "Research & Investigation": 4.8, "Communication & Presentation": 2.0,
+        "Decision-Making & Critical Thinking": 4.0, "Creativity & Design": 1.8, "Leadership & Organization": 2.0,
         "Medical & Healthcare Interest": 1.4,
     },
-    "Media Studies": {
-        "Analytical Thinking": 2.0, "Problem-Solving": 2.4, "Technical & Digital Skills": 3.6,
-        "Research & Investigation": 2.8, "Communication & Presentation": 4.9,
-        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 5.0, "Leadership & Organization": 3.2,
+    "BBA": {
+        "Analytical Thinking": 3.2, "Problem-Solving": 3.3, "Technical & Digital Skills": 2.2,
+        "Research & Investigation": 2.0, "Communication & Presentation": 4.3,
+        "Decision-Making & Critical Thinking": 4.6, "Creativity & Design": 3.0, "Leadership & Organization": 5.0,
+        "Medical & Healthcare Interest": 1.2,
+    },
+    "Accounting": {
+        "Analytical Thinking": 5.0, "Problem-Solving": 4.2, "Technical & Digital Skills": 3.2,
+        "Research & Investigation": 2.1, "Communication & Presentation": 1.8,
+        "Decision-Making & Critical Thinking": 4.5, "Creativity & Design": 1.3, "Leadership & Organization": 2.5,
+        "Medical & Healthcare Interest": 1.1,
+    },
+    "Economics": {
+        "Analytical Thinking": 4.7, "Problem-Solving": 3.6, "Technical & Digital Skills": 2.1,
+        "Research & Investigation": 4.7, "Communication & Presentation": 3.8,
+        "Decision-Making & Critical Thinking": 4.4, "Creativity & Design": 1.7, "Leadership & Organization": 2.8,
         "Medical & Healthcare Interest": 1.3,
     },
+    "Media Studies": {
+        "Analytical Thinking": 1.8, "Problem-Solving": 2.2, "Technical & Digital Skills": 4.0,
+        "Research & Investigation": 2.6, "Communication & Presentation": 4.9,
+        "Decision-Making & Critical Thinking": 2.3, "Creativity & Design": 5.0, "Leadership & Organization": 2.6,
+        "Medical & Healthcare Interest": 1.2,
+    },
     "Education": {
-        "Analytical Thinking": 2.8, "Problem-Solving": 3.2, "Technical & Digital Skills": 2.0,
-        "Research & Investigation": 3.6, "Communication & Presentation": 4.8,
-        "Decision-Making & Critical Thinking": 3.6, "Creativity & Design": 4.0, "Leadership & Organization": 4.4,
+        "Analytical Thinking": 2.6, "Problem-Solving": 3.1, "Technical & Digital Skills": 1.8,
+        "Research & Investigation": 3.0, "Communication & Presentation": 4.8,
+        "Decision-Making & Critical Thinking": 3.4, "Creativity & Design": 3.2, "Leadership & Organization": 4.0,
         "Medical & Healthcare Interest": 2.0,
     },
 }

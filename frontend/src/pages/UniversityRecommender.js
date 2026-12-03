@@ -1265,6 +1265,35 @@ function UniversityRecommender() {
                   {result.reasons.map((r, i) => <li key={i}>{r}</li>)}
                 </ul>
               )}
+
+              <div
+                style={{
+                  marginTop: "12px",
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--border)",
+                  fontSize: "12px",
+                  color: "var(--text-muted)",
+                  lineHeight: 1.55,
+                }}
+              >
+                <p style={{ fontWeight: 700, color: "var(--text)", marginBottom: "4px" }}>
+                  Important Notes &amp; Disclaimers
+                </p>
+                <ul style={{ paddingLeft: "18px", margin: 0 }}>
+                  {(result.report_notes && result.report_notes.length > 0
+                    ? result.report_notes
+                    : [
+                        "Marks do not change your recommended career or field; marks are used only for the university and scholarship 'Eligible' check.",
+                        "The training data is synthetic, so the results follow the system's domain and eligibility rules, not real student results.",
+                        "Universities change their merit every year, so students must check the official university website before applying.",
+                      ]
+                  ).map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Recommendation Type Tabs */}
@@ -1323,6 +1352,17 @@ function UniversityRecommender() {
                         <div className="uni-meta">
                           <span className="uni-tag">{uni.Program}</span>
                           <span className="uni-tag">{uni.City}</span>
+                          <span
+                            className="uni-tag"
+                            style={{
+                              background: uni.is_broader_match ? "#fef3c7" : "#e0f2fe",
+                              color: uni.is_broader_match ? "#92400e" : "#075985",
+                              border: uni.is_broader_match ? "1px solid #fcd34d" : "1px solid #bae6fd",
+                              fontWeight: 600,
+                            }}
+                          >
+                            {uni.match_label || (uni.is_broader_match ? "Broader field match" : "Exact career match")}
+                          </span>
 
                           <span
                             className={`eligible-badge ${uni.eligibility === "Eligible"
@@ -1336,7 +1376,7 @@ function UniversityRecommender() {
                               ? "✓ Eligible"
                               : uni.eligibility === "Not Eligible"
                                 ? "✗ Not Eligible"
-                                : "Merit not listed"}
+                                : "Merit not confirmed"}
                           </span>
                         </div>
 
@@ -1350,7 +1390,7 @@ function UniversityRecommender() {
 
                           <span>
                             <strong>Required Merit:</strong>{" "}
-                            {uni.Merit ? `${uni.Merit}%` : "Not Listed"}
+                            {uni.Merit ? `${uni.Merit}%` : "Merit not confirmed, check the university website"}
                           </span>
                         </div>
 

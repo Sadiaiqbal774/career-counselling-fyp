@@ -3439,7 +3439,10 @@ def build_career_explanation(predicted_career, predicted_field, confidence, data
     dom_str = ", ".join(s for s, _ in matched) if matched else "your overall profile"
     points.append(f"Your skill ratings (especially {dom_str}) align with {predicted_career}.")
     points.append(f"Your {background} academic background qualifies for degree programs in {predicted_field}.")
-    points.append(f"Your average marks of {marks:.0f}% were used to filter university programs you are eligible for.")
+    points.append(
+        f"Your average marks of {marks:.0f}% do not change your predicted career or field — "
+        f"they are used only for the university and scholarship eligibility check."
+    )
     return points
 
 
@@ -3531,7 +3534,7 @@ def score_university(row, marks, city, quiz_fields, field):
             why.append(f"Safe choice: your {marks:.0f}% comfortably meets the {merit:.0f}% merit")
     else:
         score += 5
-        why.append("Merit not published - confirm with the university")
+        why.append("Merit not confirmed, check the university website")
     city_tier, city_sub_rank, city_reason = get_city_proximity(row["city_norm"], city)
     if city:
         if city_tier == 0:
@@ -3713,15 +3716,17 @@ def predict():
                 f"Eligible backgrounds for this career include: {', '.join(needed_bgs)}."
             )
         elif ratings.get("Medical & Healthcare Interest", 0) >= 4 and "Medicine & Health Sciences" not in allowed_fields:
+            med_bgs = [bg for bg, flds in eligibility_rules.items() if "Medicine & Health Sciences" in flds]
             background_notice = (
                 f"You rated Medical & Healthcare Interest high ({ratings['Medical & Healthcare Interest']}/5), "
-                f"but medical programs (MBBS, Pharmacy, Allied Health Sciences) require a Pre-Medical background in Pakistan "
+                f"but medical programs (MBBS, Pharmacy, Allied Health Sciences) require a {', '.join(med_bgs)} background in Pakistan "
                 f"rather than {background}."
             )
         elif ratings.get("Technical & Digital Skills", 0) >= 4 and "Computer Science & Technology" not in allowed_fields:
+            cs_bgs = [bg for bg, flds in eligibility_rules.items() if "Computer Science & Technology" in flds]
             background_notice = (
                 f"You rated Technical & Digital Skills high ({ratings['Technical & Digital Skills']}/5), "
-                f"but Computer Science and Engineering degrees require an ICS, Pre-Engineering, or Pre-Medical background "
+                f"but Computer Science degrees require a {', '.join(cs_bgs)} background "
                 f"rather than {background}."
             )
 
@@ -3812,15 +3817,15 @@ def predict():
 
             if in_city_career:
                 visible_rows = list(in_city_career)
-                # For Medicine & Health Sciences with very few exact-career matches in-city (e.g. MBBS in Islamabad),
-                # include other Medicine & Health Sciences programs in the SAME city rather than leaving other cities out.
-                if predicted_field == "Medicine & Health Sciences" and len(visible_rows) < 3:
+                exact_count = len(visible_rows)
+                if exact_count < 4:
                     in_city_field = [it for it in field_items if it[2] <= 1]
                     visible_rows.extend(in_city_field)
-                elif len(visible_rows) < 6:
+                if exact_count < 6:
                     city_notice = (
-                        f"Showing {len(visible_rows)} eligible {predicted_career} program(s) found in {city}. "
-                        f"Select 'All Cities (Nationwide)' to view programs in other cities."
+                        f"Showing {exact_count} exact {predicted_career} program(s) found in {city}"
+                        + (" along with broader related programs." if exact_count < 4 and len(visible_rows) > exact_count else ".")
+                        + " Select 'All Cities (Nationwide)' to view programs in other cities."
                     )
             elif nearby_career:
                 visible_rows = list(nearby_career)
@@ -3877,18 +3882,18 @@ def predict():
                 city_sub_rank if clean_city else 0,
                 str(row["university"]),
             )
-            ranked_rows.append((sort_key, city_tier, sc, why, row))
+            ranked_rows.append((sort_key, city_tier, is_fallback, sc, why, row))
         ranked_rows.sort(key=lambda x: x[0])
         top_ranked = ranked_rows[:6]
 
-        ranked_rows = [(sc, why, row) for _, _, sc, why, row in top_ranked]
+        ranked_rows = [(is_fallback, sc, why, row) for _, _, is_fallback, sc, why, row in top_ranked]
 
         universities_list = []
-        for uni_score, uni_why, row in ranked_rows:
+        for is_fallback, uni_score, uni_why, row in ranked_rows:
             merit = row["eligibility_pct"] if pd.notna(row["eligibility_pct"]) else None
             if merit is None:
-                eligibility = "Merit not specified"
-                requirements = "Merit criteria not listed — check with the university"
+                eligibility = "Merit not confirmed"
+                requirements = "Merit not confirmed, check the university website"
             elif marks >= merit:
                 eligibility = "Eligible"
                 requirements = f"Minimum {merit:.0f}% merit required"
@@ -3904,6 +3909,9 @@ def predict():
                 "your_marks": marks,
                 "eligibility": eligibility,
                 "requirements": requirements,
+                "is_broader_match": bool(is_fallback),
+                "match_type": "broader" if is_fallback else "exact",
+                "match_label": f"Broader {predicted_field} match" if is_fallback else f"Exact {predicted_career} match",
                 "match_score": uni_score,
                 "why": uni_why,
                 "link": (
@@ -3973,6 +3981,11 @@ def predict():
             "marks_notice": marks_notice,
             "reasons": reasons,
             "explanation": explanation,
+            "report_notes": [
+                "Marks do not change your recommended career or field; marks are used only for the university and scholarship 'Eligible' check.",
+                "The training data is synthetic, so career recommendations follow the system's domain and eligibility rules rather than real historical student results.",
+                "Universities change their admission merit cutoffs every year, so students must check the official university website before applying.",
+            ],
             "field_scores": field_scores,
             "top_careers": top_careers,
             "universities": universities_list,

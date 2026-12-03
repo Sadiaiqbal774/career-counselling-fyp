@@ -196,6 +196,14 @@ def main():
         f"  - Saved Pipeline:        {model_output_path}",
         f"  - Model Classes ({len(final_pipeline.classes_)}):     {', '.join(final_pipeline.classes_)}",
         "  - LabelEncoders:         None needed (classes are native strings in the Pipeline).",
+        "",
+        "7. IMPORTANT NOTES & LIMITATIONS",
+        "  - Marks & Field Prediction: Marks are NOT used to predict the career or academic field;",
+        "    marks are used only for the university and scholarship 'Eligible' check.",
+        "  - Synthetic Training Data: The training data is synthetic, so the results follow",
+        "    the configured eligibility and skill-profile rules, not real student results.",
+        "  - Annual Merit Changes: Universities change their merit cutoffs every year,",
+        "    so students must always check the official university website before applying.",
         "=" * 70,
     ])
 
