@@ -3613,6 +3613,83 @@ def score_scholarship(row, marks, city, field):
     return round(min(max(score, 0), 100), 1), "; ".join(why)
 
 
+# Short names used in scholarship titles -> a word that appears in the university's full name.
+SCHOLARSHIP_UNI_ALIASES = [
+    (r"\bcomsats\b", "comsats university"),
+    (r"\bfast\b|\bnuces\b", "national university of computer and emerging sciences"),
+    (r"\bnust\b", "national university of sciences and technology"),
+    (r"\blums\b", "lahore university of management sciences"),
+    (r"\bsukkur iba\b|\biba sukkur\b|\biba sindh\b", "sukkur iba university"),
+    (r"\biba\b(?! sukkur| sindh)|institute of business administration", "institute of business administration, karachi"),
+    (r"\bgiki\b|\bgik institute\b|ghulam ishaq", "ghulam ishaq khan institute"),
+    (r"\baku\b|aga khan university", "aga khan university"),
+    (r"\bhabib university\b|\bhu\b", "habib university"),
+    (r"\bfccu\b|forman christian", "forman christian college university"),
+    (r"\biobm\b", "institute of business management"),
+    (r"\bszabist\b", "shaheed zulfikar ali bhutto institute of science and technology"),
+    (r"\bqau\b|quaid-e-azam university|quaid-i-azam university", "quaid-i-azam university"),
+    (r"\buaf\b|university of agriculture faisalabad", "university of agriculture faisalabad"),
+    (r"\bumt\b", "university of management and technology"),
+    (r"\bbnu\b|beaconhouse", "beaconhouse national university"),
+    (r"\buet lahore\b|\(uet\) lahore", "university of engineering and technology lahore"),
+    (r"\buet taxila\b", "university of engineering and technology taxila"),
+    (r"\bzu\b|ziauddin", "ziauddin university"),
+    (r"\bnuml\b", "national university of modern languages"),
+    (r"\bcust\b", "capital university of science"),
+    (r"\bfui\b", "foundation university"),
+    (r"\bist\b|institute of space technology", "institute of space technology"),
+    (r"\bntu\b|national textile university", "national textile university"),
+    (r"\bkemu\b", "king edward medical university"),
+    (r"\bduhs\b", "dow university of health sciences"),
+    (r"\bkmu\b", "khyber medical university"),
+    (r"\buhs\b", "university of health sciences lahore"),
+    (r"\bnmu\b|nishtar medical", "nishtar medical university"),
+    (r"\bsmiu\b", "sindh madressatul islam university"),
+    (r"\bmuet\b", "mehran university of engineering"),
+    (r"\bduet\b", "dawood university of engineering"),
+    (r"\bssuet\b", "sir syed university of engineering"),
+    (r"\bgcu\b.*\blahore\b|government college university \(gcu\) lahore", "government college university lahore"),
+    (r"\bgcu\b.*\bfaisalabad\b|government college university \(gcu\) faisalabad", "government college university faisalabad"),
+]
+
+
+def _norm_text(value):
+    text = str(value or "").lower().replace("&", "and")
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+# A provider like "X University (own funds)" or "UET ..." names one university. If that
+# university is not in our programs data we cannot check its degrees, so it is not shown.
+_UNI_PROVIDER_HINT = re.compile(r"\b(university|institute)\b.*\(own|\buet\b", re.IGNORECASE)
+
+
+def scholarship_university(row, university_names):
+    """Return the lower-case university a scholarship belongs to, '' if it is not tied to one,
+    or None if it is tied to a university we have no program data for."""
+    text = f"{row.get('name', '')} | {row.get('provider', '')}"
+    lower = text.lower()
+    for pattern, uni_key in SCHOLARSHIP_UNI_ALIASES:
+        if re.search(pattern, lower):
+            for uni in university_names:
+                if uni_key in uni:
+                    return uni
+    norm = f" {_norm_text(text)} "
+    best = ""
+    for uni in university_names:
+        base = _norm_text(re.sub(r"\(.*?\)", "", uni))
+        if base and f" {base} " in norm and len(base) > len(best):
+            best = uni
+    if best:
+        return best
+    name = str(row.get("name", ""))
+    if _UNI_PROVIDER_HINT.search(text) or (
+        re.search(r"\b(university|institute)\b", name, re.IGNORECASE)
+        and not re.search(r"\b(hec|foundation|fund|endowment|government|govt|ministry|board|programme|program|scholarship)\b", name, re.IGNORECASE)
+    ):
+        return None
+    return ""
+
+
 def eligibility_overrides():
     criteria = load_json_records("eligibility") or []
     return {
@@ -3928,6 +4005,24 @@ def predict():
             scholarship_df["min_merit_pct"].isna()
             | (scholarship_df["min_merit_pct"] <= marks)
         ]
+
+        # A university's own scholarship is only useful if that university offers the
+        # recommended degree (or a program in the same field), in the chosen city if any.
+        all_uni_names = sorted({str(u).strip().lower() for u in uni_df["university"].dropna()})
+        offering_unis = set()
+        for pool in (career_progs, field_progs):
+            for _, prow in pool.iterrows():
+                if clean_city and get_city_proximity(prow["city_norm"], city)[0] > 1:
+                    continue
+                offering_unis.add(str(prow["university"]).strip().lower())
+
+        def scholarship_fits_degree(srow):
+            owner = scholarship_university(srow, all_uni_names)
+            if owner == "":
+                return True
+            return owner is not None and owner in offering_unis
+
+        eligible_scholarships = eligible_scholarships[eligible_scholarships.apply(scholarship_fits_degree, axis=1)]
 
         def build_scholarship_entry(row):
             merit = row["min_merit_pct"] if pd.notna(row["min_merit_pct"]) else None

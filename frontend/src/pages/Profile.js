@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import supabase from '../lib/supabase';
+import { validateFullName } from '../lib/nameValidation';
 import { readThemeSettings, saveThemeSettings, applyTheme } from '../lib/theme';
 import interestExamples from '../data/interestExamples.json';
 import { getProfileCompletion, saveUserProfile, readUserProfile } from '../data/userData';
@@ -218,6 +219,12 @@ function Profile() {
     }
 
     if (stepNumber === 1) {
+      const nameError = validateFullName(profile.fullName);
+      if (nameError) {
+        setErrorMessage(nameError);
+        toast.error(nameError);
+        return false;
+      }
       const cleanPhone = profile.phone.replace(/[\s-]/g, '');
       if (!/^(?:\+92|0)?3\d{9}$/.test(cleanPhone)) {
         const msg = 'Please enter a valid Pakistani mobile number (e.g., 03001234567 or +923001234567).';

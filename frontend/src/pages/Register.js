@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast';
 
 import { useAuth } from '../context/AuthContext';
 import PasswordField from '../components/PasswordField';
+import { validateFullName } from '../lib/nameValidation';
 import './Auth.css';
 
 function Register() {
@@ -42,6 +43,12 @@ function Register() {
     setErrorMessage('');
     setResendNotice('');
 
+    const nameError = validateFullName(name);
+    if (nameError) {
+      setErrorMessage(nameError);
+      return;
+    }
+
     if (password !== confirmPassword) {
       setErrorMessage('Passwords do not match.');
       return;
@@ -50,7 +57,7 @@ function Register() {
     setIsSubmitting(true);
 
     try {
-      const result = await register({ name, email, password });
+      const result = await register({ name: name.trim().replace(/\s+/g, ' '), email, password });
       toast.success(result?.message || 'Registration Successful');
       setVerificationEmail(email);
       setVerificationStep(true);
@@ -224,8 +231,11 @@ function Register() {
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Your name"
+                    maxLength={60}
+                    aria-invalid={/\d/.test(name) ? 'true' : 'false'}
                     required
                   />
+                  {/\d/.test(name) ? <small className="auth-error">Name cannot contain numbers.</small> : null}
                 </label>
 
                 <label className="auth-field">
