@@ -510,6 +510,21 @@ globalStyle.textContent = `
   .career-note.warn { color: #854d0e; background: #fef9c3; border: 1px solid #fde047; }
   .career-note.info { color: var(--accent-dk); background: var(--accent-lt); border: 1px solid var(--border); }
 
+  /* Dark mode: a global ":root[data-theme=dark] span { color: inherit }" rule would otherwise
+     give these light-background chips light text, so set readable dark-mode colours here. */
+  html.dark-mode .career-chip.strength,
+  :root[data-theme="dark"] .career-chip.strength { background: rgba(52, 168, 105, 0.18); border-color: rgba(52, 168, 105, 0.45); color: #9be3b9; }
+  html.dark-mode .career-chip,
+  :root[data-theme="dark"] .career-chip { color: var(--text); }
+  html.dark-mode .career-field-chip,
+  :root[data-theme="dark"] .career-field-chip { color: var(--accent-dk); }
+  html.dark-mode .career-chip-label,
+  :root[data-theme="dark"] .career-chip-label { color: var(--text-muted); }
+  html.dark-mode .career-note.warn,
+  :root[data-theme="dark"] .career-note.warn { background: rgba(234, 179, 8, 0.14); border-color: rgba(234, 179, 8, 0.45); color: #fde68a; }
+  html.dark-mode .error-box,
+  :root[data-theme="dark"] .error-box { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
   /* empty state */
   .empty-state {
     display: flex; flex-direction: column; align-items: center; justify-content: center;

@@ -3455,6 +3455,59 @@ def display_city(raw_city):
 
 MAX_UNIVERSITY_RESULTS = 15
 
+# Other campuses of major universities. The university data stores one main city per
+# university, so without this list a student choosing Lahore would never see FAST or
+# COMSATS. Keys are matched against the lower-case university name.
+UNIVERSITY_CAMPUSES = {
+    "national university of computer and emerging sciences": ["lahore", "karachi", "peshawar", "faisalabad"],
+    "comsats university": ["lahore", "abbottabad", "wah cantt", "attock", "sahiwal", "vehari"],
+    "national university of sciences and technology": ["rawalpindi", "karachi", "risalpur"],
+    "bahria university": ["karachi", "lahore"],
+    "air university": ["multan", "kamra"],
+    "national university of modern languages": ["lahore", "karachi", "peshawar", "multan", "faisalabad", "quetta", "hyderabad", "rawalpindi"],
+    "riphah international university": ["rawalpindi", "lahore", "faisalabad"],
+    "shaheed zulfikar ali bhutto institute of science and technology": ["islamabad", "hyderabad", "larkana"],
+    "university of engineering and technology lahore": ["faisalabad", "narowal"],
+    "university of the punjab": ["gujranwala", "jhelum"],
+    "iqra university": ["islamabad"],
+    "foundation university": ["rawalpindi"],
+}
+
+
+def campus_cities(university_name):
+    name = str(university_name or "").strip().lower()
+    for key, cities in UNIVERSITY_CAMPUSES.items():
+        if key in name:
+            return cities
+    return []
+
+
+def apply_campus_city(uni_df, city):
+    """For a chosen city, re-point programs of universities that have a campus there.
+
+    The stored merit belongs to the main campus, so it is cleared for the campus row and
+    shown as "Not confirmed" instead of a number that may be wrong for that campus.
+    """
+    uni_df = uni_df.copy()
+    uni_df["is_campus"] = False
+    target = str(city or "").strip().lower()
+    if not target:
+        return uni_df
+    for idx, row in uni_df.iterrows():
+        raw = str(row["city_norm"] or "").lower()
+        if target in raw.split("(also")[0]:
+            continue
+        if target in raw:
+            # Listed as e.g. "Karachi (also Islamabad)": show it as the campus in the chosen city.
+            uni_df.at[idx, "city_norm"] = target.title()
+            uni_df.at[idx, "is_campus"] = True
+            continue
+        if target in campus_cities(row["university"]):
+            uni_df.at[idx, "city_norm"] = target.title()
+            uni_df.at[idx, "eligibility_pct"] = None
+            uni_df.at[idx, "is_campus"] = True
+    return uni_df
+
 
 def score_university(row, marks, city, quiz_fields, field):
     score, why = 50.0, []
@@ -3691,7 +3744,7 @@ def predict():
         explanation = build_career_explanation(predicted_career, predicted_field, confidence, ratings, marks, background)
 
         # 7. University Programs matching
-        uni_df = load_university_programs_df()
+        uni_df = apply_campus_city(load_university_programs_df(), city)
         career_keywords = BACKGROUND_ELIGIBILITY.get("career_program_keywords", {}).get(predicted_career, [])
 
         def matches_career(prog):
@@ -3754,43 +3807,37 @@ def predict():
         city_notice = None
         if clean_city:
             in_city_career = [it for it in career_items if it[2] <= 1]
-            nearby_career = [it for it in career_items if it[2] == 2]
 
             def uni_count(items):
                 return len({str(it[0]["university"]).strip().lower() for it in items})
 
+            # A chosen city is a strict filter: only universities located in that city or
+            # with a campus there. Other cities are never mixed in.
+            in_city_field = [it for it in field_items if it[2] <= 1]
             if in_city_career:
                 visible_rows = list(in_city_career)
                 exact_count = uni_count(visible_rows)
                 if exact_count < 4:
-                    in_city_field = [it for it in field_items if it[2] <= 1]
                     visible_rows.extend(in_city_field)
                 if exact_count < 6:
                     noun = "university" if exact_count == 1 else "universities"
                     city_notice = (
                         f"{exact_count} {noun} in {city} offer{'s' if exact_count == 1 else ''} {predicted_career}"
                         + (", plus related programs." if exact_count < 4 and len(visible_rows) > len(in_city_career) else ".")
-                        + " Choose All Cities to see more."
+                        + " Choose All Cities to see other cities."
                     )
-            elif nearby_career:
-                visible_rows = list(nearby_career)
-                city_notice = f"No {predicted_career} program found in {city} for your marks. Showing nearby cities."
-            elif career_items:
-                visible_rows = list(career_items)
-                city_notice = f"No {predicted_career} program found in or near {city} for your marks. Showing all of Pakistan."
+            elif in_city_field:
+                visible_rows = list(in_city_field)
+                city_notice = (
+                    f"No {predicted_career} program in {city} matches your marks. "
+                    f"Showing related {predicted_field} programs in {city}. Choose All Cities to see other cities."
+                )
             else:
-                in_city_field = [it for it in field_items if it[2] <= 1]
-                nearby_field = [it for it in field_items if it[2] == 2]
-                if in_city_field:
-                    visible_rows = list(in_city_field)
-                    city_notice = f"No {predicted_career} program found in {city}. Showing related {predicted_field} programs there."
-                elif nearby_field:
-                    visible_rows = list(nearby_field)
-                    city_notice = f"No {predicted_career} program found in {city}. Showing related programs in nearby cities."
-                else:
-                    visible_rows = list(field_items)
-                    if visible_rows:
-                        city_notice = f"No {predicted_career} program found in or near {city}. Showing related programs across Pakistan."
+                visible_rows = []
+                city_notice = (
+                    f"No {predicted_career} or related program in {city} matches your marks. "
+                    f"Choose All Cities to see other cities."
+                )
         else:
             visible_rows = list(career_items)
             if len(visible_rows) < 4:
@@ -3853,7 +3900,7 @@ def predict():
                 "University": row["university"],
                 "Program": row["program"],
                 "other_programs": other_programs.get(str(row["university"]).strip().lower(), []),
-                "City": display_city(row["city_norm"]),
+                "City": display_city(row["city_norm"]) + (" campus" if bool(row.get("is_campus", False)) else ""),
                 "Merit": merit,
                 "your_marks": marks,
                 "eligibility": eligibility,

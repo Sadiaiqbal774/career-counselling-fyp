@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { readUserQuizData } from '../data/userData';
 import './ModernLanding.css';
 
 function ModernLanding() {
@@ -18,19 +17,6 @@ function ModernLanding() {
       navigate('/quiz');
     } else {
       navigate('/register');
-    }
-  };
-
-  const handleViewResults = () => {
-    if (!currentUser) {
-      navigate('/login');
-      return;
-    }
-    const { scores } = readUserQuizData(currentUser?.id);
-    if (scores) {
-      navigate('/result');
-    } else {
-      navigate('/quiz');
     }
   };
 
@@ -155,34 +141,16 @@ function ModernLanding() {
               universities, and eligible scholarships.
             </p>
 
-            <div className="landing-hero__actions">
-              {currentUser ? (
-                <>
-                  <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
-                    Take Career Assessment →
-                  </button>
-                  <button type="button" className="landing-btn landing-btn--secondary" onClick={handleViewResults}>
-                    View My Results
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
-                    Start Free Assessment →
-                  </button>
-                  <button type="button" className="landing-btn landing-btn--secondary" onClick={() => navigate('/login')}>
-                    Sign In
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className="landing-btn landing-btn--ghost"
-                onClick={() => navigate(currentUser ? '/university-recommender' : '/login')}
-              >
-                Explore Universities 🏛️
-              </button>
-            </div>
+            {!currentUser && (
+              <div className="landing-hero__actions">
+                <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
+                  Start Free Assessment →
+                </button>
+                <button type="button" className="landing-btn landing-btn--secondary" onClick={() => navigate('/login')}>
+                  Sign In
+                </button>
+              </div>
+            )}
 
             <div className="landing-hero__trust-strip">
               <span className="trust-item">✓ 100% Free & Instant</span>
