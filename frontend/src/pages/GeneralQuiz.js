@@ -85,6 +85,7 @@ function GeneralQuiz() {
       const topCategories = getTopTiedCategories(updatedScores);
       localStorage.setItem(userStorageKey(storageKeys.scores, currentUser?.id), JSON.stringify(updatedScores));
       localStorage.setItem(userStorageKey(storageKeys.topCategories, currentUser?.id), JSON.stringify(topCategories));
+      localStorage.setItem(userStorageKey(storageKeys.stage, currentUser?.id), 'general');
       // Save to Supabase first (await so data is committed before navigation)
       // Only save columns that exist in the quiz_scores table
       if (currentUser?.id) {

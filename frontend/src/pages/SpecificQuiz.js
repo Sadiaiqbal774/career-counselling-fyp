@@ -4,9 +4,12 @@ import { useAuth } from '../context/AuthContext';
 import useQuizQuestions from '../hooks/useQuizQuestions';
 import { useNavigate } from 'react-router-dom';
 import {
+  breakTieByStrongAnswers,
   calculateQuizScores,
+  careerRecommendations,
   getEmptyScores,
   getQuestionOptions,
+  getTopTiedCategories,
   storageKeys,
   userStorageKey,
 } from '../data/quizData';
@@ -24,9 +27,24 @@ function SpecificQuiz() {
     JSON.parse(localStorage.getItem(userStorageKey(storageKeys.topCategories, currentUser?.id)) || 'null')
   );
   const [loadingFromSupabase, setLoadingFromSupabase] = useState(false);
+  // The Specific Quiz adds its points on top of the General Quiz points, so it may only
+  // run right after the General Quiz. Running it again would add the same points twice.
+  const [quizStage] = useState(() =>
+    localStorage.getItem(userStorageKey(storageKeys.stage, currentUser?.id))
+  );
+  const alreadyCompleted = quizStage !== 'general';
+  // Fields still tied after the Specific Quiz and the strong-answer check: the student picks.
+  const [tieChoices, setTieChoices] = useState(null);
+  const [pendingScores, setPendingScores] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (alreadyCompleted) navigate('/result', { replace: true });
+  }, [alreadyCompleted, navigate]);
 
   useEffect(() => {
     if (!currentUser?.id) return;
+    if (alreadyCompleted) return;
     if (storedScores && storedTopCategories) return;
 
     setLoadingFromSupabase(true);
@@ -79,10 +97,12 @@ function SpecificQuiz() {
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    if (!loadingQuestions && !loadingFromSupabase && storedScores && storedTopCategories && allQuestions.length === 0) {
+    if (!alreadyCompleted && !loadingQuestions && !loadingFromSupabase && storedScores && storedTopCategories && allQuestions.length === 0) {
+      // No specific questions for these fields: the General Quiz result is final.
+      localStorage.setItem(userStorageKey(storageKeys.stage, currentUser?.id), 'complete');
       navigate('/result', { replace: true });
     }
-  }, [loadingQuestions, loadingFromSupabase, storedScores, storedTopCategories, allQuestions.length, navigate]);
+  }, [alreadyCompleted, loadingQuestions, loadingFromSupabase, storedScores, storedTopCategories, allQuestions.length, navigate, currentUser?.id]);
 
   const baseScores = useMemo(
     () => ({ ...getEmptyScores(), ...(storedScores || {}) }),
@@ -103,6 +123,8 @@ function SpecificQuiz() {
   );
 
   // ── Loading / gate states ──────────────────────────────────────────────────
+  if (alreadyCompleted) return null;
+
   if (loadingFromSupabase || loadingQuestions) {
     return (
       <main className="page-shell">
@@ -126,6 +148,60 @@ function SpecificQuiz() {
     );
   }
 
+  // ── Finish: save final scores and the decided top field(s) ──────────────────
+  const finishQuiz = async (finalScores, finalTopCategories) => {
+    setSaving(true);
+    localStorage.setItem(userStorageKey(storageKeys.scores, currentUser?.id), JSON.stringify(finalScores));
+    localStorage.setItem(userStorageKey(storageKeys.topCategories, currentUser?.id), JSON.stringify(finalTopCategories));
+    localStorage.setItem(userStorageKey(storageKeys.stage, currentUser?.id), 'complete');
+
+    if (currentUser?.id) {
+      try {
+        await supabase.from('quiz_scores').upsert({
+          user_id: currentUser.id,
+          scores: finalScores,
+          top_categories: finalTopCategories,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'user_id' });
+      } catch (_) {}
+    }
+    navigate('/result');
+  };
+
+  // ── Tie-breaker screen: the student picks one of the still-tied fields ───────
+  if (tieChoices && pendingScores) {
+    return (
+      <main className="page-shell">
+        <section className="card quiz-card">
+          <div className="quiz-header">
+            <p className="eyebrow">Tie-breaker</p>
+            <span className="progress-pill">Last question</span>
+          </div>
+          <p style={{ fontSize: '0.9rem', color: 'var(--muted)', margin: '0 0 6px 0' }}>
+            Your answers scored {tieChoices.join(' and ')} exactly the same.
+          </p>
+          <h2>If you could study only one of these, which would you choose?</h2>
+          <div className="option-grid">
+            {tieChoices.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className="option-button"
+                disabled={saving}
+                onClick={() => finishQuiz(pendingScores, [cat])}
+              >
+                <strong>{cat}</strong>
+                <span style={{ display: 'block', fontSize: '0.82rem', fontWeight: 400, marginTop: '4px' }}>
+                  {careerRecommendations[cat]}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   if (!currentQuestion) return null;
 
   // ── Handlers ───────────────────────────────────────────────────────────────
@@ -143,23 +219,23 @@ function SpecificQuiz() {
     const nextAnswers = { ...answers, [currentQuestion.id]: currentAnswer };
 
     if (isLastQuestion) {
-      // Build final scores from all specific-quiz answers
+      // Final scores = General Quiz points + Specific Quiz points
       const finalScores = calculateQuizScores(allQuestions, nextAnswers, baseScores);
-
-      localStorage.setItem(userStorageKey(storageKeys.scores, currentUser?.id), JSON.stringify(finalScores));
-      localStorage.setItem(userStorageKey(storageKeys.topCategories, currentUser?.id), JSON.stringify(storedTopCategories));
-
-      if (currentUser?.id) {
-        try {
-          await supabase.from('quiz_scores').upsert({
-            user_id: currentUser.id,
-            scores: finalScores,
-            top_categories: storedTopCategories,
-            updated_at: new Date().toISOString(),
-          }, { onConflict: 'user_id' });
-        } catch (_) {}
+      const tied = getTopTiedCategories(finalScores);
+      if (tied.length === 1) {
+        await finishQuiz(finalScores, tied);
+        return;
       }
-      navigate('/result');
+      // Still tied: step 1, more "Strongly Agree" answers in that field's questions wins.
+      const leaders = breakTieByStrongAnswers(tied, allQuestions, nextAnswers);
+      if (leaders.length === 1) {
+        await finishQuiz(finalScores, leaders);
+        return;
+      }
+      // Step 2: ask the student directly.
+      setAnswers(nextAnswers);
+      setPendingScores(finalScores);
+      setTieChoices(leaders);
       return;
     }
 

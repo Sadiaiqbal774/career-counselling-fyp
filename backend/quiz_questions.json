@@ -87,7 +87,7 @@
     "id": "gen_4",
     "quizType": "general",
     "category": "Arts",
-    "text": "I enjoy drawing, music, writing, or other creative activities.",
+    "text": "I enjoy writing, public speaking, or creating content for media and social platforms.",
     "options": [
       {
         "label": "Strongly Agree",
@@ -199,7 +199,7 @@
     "id": "gen_8",
     "quizType": "general",
     "category": "Arts",
-    "text": "I enjoy expressing ideas through design, performance, or storytelling.",
+    "text": "I like understanding people, teaching others, or standing up for what is fair.",
     "options": [
       {
         "label": "Strongly Agree",
@@ -563,7 +563,7 @@
     "id": "spec_arts_1",
     "quizType": "specific",
     "category": "Arts",
-    "text": "I enjoy creating artwork, music, or visual designs.",
+    "text": "I would enjoy working in journalism, TV, advertising, or digital media.",
     "options": [
       {
         "label": "Strongly Agree",
@@ -591,7 +591,7 @@
     "id": "spec_arts_2",
     "quizType": "specific",
     "category": "Arts",
-    "text": "I like expressing feelings or stories through creative work.",
+    "text": "I am curious about why people think, feel, and behave the way they do.",
     "options": [
       {
         "label": "Strongly Agree",
@@ -619,7 +619,7 @@
     "id": "spec_arts_3",
     "quizType": "specific",
     "category": "Arts",
-    "text": "I am interested in media, animation, theatre, or content creation.",
+    "text": "I would enjoy teaching, guiding, or helping others learn new things.",
     "options": [
       {
         "label": "Strongly Agree",
@@ -647,7 +647,7 @@
     "id": "spec_arts_4",
     "quizType": "specific",
     "category": "Arts",
-    "text": "I enjoy thinking creatively and trying original ideas.",
+    "text": "I am interested in laws and rights, and in debating to defend what is fair.",
     "options": [
       {
         "label": "Strongly Agree",

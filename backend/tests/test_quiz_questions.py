@@ -148,5 +148,25 @@ class QuizQuestionsAdminTests(unittest.TestCase):
             self.assertEqual(del_resp.status_code, 400)
 
 
+class ArtsQuestionUpdateTests(unittest.TestCase):
+    def test_old_arts_wording_is_replaced_but_admin_edits_are_kept(self):
+        stored = [
+            {"id": "gen_4", "category": "Arts", "text": "I enjoy drawing, music, writing, or other creative activities."},
+            {"id": "spec_arts_4", "category": "Arts", "text": "An admin-written question."},
+            {"id": "gen_1", "category": "Technology", "text": "I enjoy solving problems with computers, apps, or digital tools."},
+        ]
+        with patch.object(app, "_load_json_records", return_value=stored):
+            response = app.app.test_client().get("/api/quiz/questions")
+        texts = [q["text"] for q in response.get_json()["questions"]]
+        self.assertEqual(texts[0], "I enjoy writing, public speaking, or creating content for media and social platforms.")
+        self.assertEqual(texts[1], "An admin-written question.")
+        self.assertEqual(texts[2], stored[2]["text"])
+
+    def test_local_questions_file_has_no_old_arts_wording(self):
+        records = json.loads((BACKEND_DIR / "quiz_questions.json").read_text(encoding="utf-8"))
+        old = set(app.ARTS_QUESTION_UPDATES)
+        self.assertFalse([r for r in records if r.get("text") in old])
+
+
 if __name__ == "__main__":
     unittest.main()

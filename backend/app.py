@@ -871,6 +871,13 @@ def save_universities(records):
 
 
 def load_json_records(resource):
+    records = _load_json_records(resource)
+    if resource == "quiz-questions" and isinstance(records, list):
+        records = update_old_arts_questions(records)
+    return records
+
+
+def _load_json_records(resource):
     resource_file = admin_json_resources.get(resource)
     if resource_file is None:
         return None
@@ -3180,6 +3187,36 @@ def ai_chat_query():
 def chatbot_responses():
     records = load_json_records("chatbot-responses") or []
     return jsonify({"responses": records}), 200
+
+
+# The Arts quiz questions used to ask about drawing, music and animation, but the Arts
+# field now leads to Media Studies, Psychology, Education and Law. The live questions are
+# kept in Supabase storage, so the old wording is swapped here. A question the admin has
+# re-worded is left exactly as the admin wrote it.
+ARTS_QUESTION_UPDATES = {
+    "I enjoy drawing, music, writing, or other creative activities.":
+        "I enjoy writing, public speaking, or creating content for media and social platforms.",
+    "I enjoy expressing ideas through design, performance, or storytelling.":
+        "I like understanding people, teaching others, or standing up for what is fair.",
+    "I enjoy creating artwork, music, or visual designs.":
+        "I would enjoy working in journalism, TV, advertising, or digital media.",
+    "I like expressing feelings or stories through creative work.":
+        "I am curious about why people think, feel, and behave the way they do.",
+    "I am interested in media, animation, theatre, or content creation.":
+        "I would enjoy teaching, guiding, or helping others learn new things.",
+    "I enjoy thinking creatively and trying original ideas.":
+        "I am interested in laws and rights, and in debating to defend what is fair.",
+}
+
+
+def update_old_arts_questions(records):
+    updated = []
+    for record in records:
+        text = str(record.get("text") or "").strip()
+        if text in ARTS_QUESTION_UPDATES:
+            record = {**record, "text": ARTS_QUESTION_UPDATES[text]}
+        updated.append(record)
+    return updated
 
 
 @app.route("/api/quiz/questions", methods=["GET"])

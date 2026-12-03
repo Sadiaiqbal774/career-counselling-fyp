@@ -86,6 +86,9 @@ export const storageKeys = {
   scores: 'careerQuizScores',
   topCategories: 'careerQuizTopCategories',
   profile: 'careerUserProfile',
+  // 'general' = only the General Quiz is done (Specific Quiz still to take);
+  // 'complete' = Specific Quiz done. Missing = treat as complete (never add points twice).
+  stage: 'careerQuizStage',
 };
 
 export const userStorageKey = (key, userId) => `${key}:${userId || 'guest'}`;
@@ -109,7 +112,7 @@ export const generalQuestions = [
   {
     id: 4,
     category: 'Arts',
-    text: 'I enjoy drawing, music, writing, or other creative activities.',
+    text: 'I enjoy writing, public speaking, or creating content for media and social platforms.',
   },
   {
     id: 5,
@@ -129,7 +132,7 @@ export const generalQuestions = [
   {
     id: 8,
     category: 'Arts',
-    text: 'I enjoy expressing ideas through design, performance, or storytelling.',
+    text: 'I like understanding people, teaching others, or standing up for what is fair.',
   },
   {
     id: 9,
@@ -236,22 +239,22 @@ export const specificQuestionsByCategory = {
     {
       id: 1,
       category: 'Arts',
-      text: 'I enjoy creating artwork, music, or visual designs.',
+      text: 'I would enjoy working in journalism, TV, advertising, or digital media.',
     },
     {
       id: 2,
       category: 'Arts',
-      text: 'I like expressing feelings or stories through creative work.',
+      text: 'I am curious about why people think, feel, and behave the way they do.',
     },
     {
       id: 3,
       category: 'Arts',
-      text: 'I am interested in media, animation, theatre, or content creation.',
+      text: 'I would enjoy teaching, guiding, or helping others learn new things.',
     },
     {
       id: 4,
       category: 'Arts',
-      text: 'I enjoy thinking creatively and trying original ideas.',
+      text: 'I am interested in laws and rights, and in debating to defend what is fair.',
     },
   ],
 };
@@ -306,18 +309,52 @@ export function getTopCategories(scores, amount = 2) {
  * Order is preserved by categoryOrder.
  */
 export function getTopTiedCategories(scores) {
-  const entries = Object.entries(scores);
-  if (!entries.length) return ['Technology'];
-  const maxScore = Math.max(...entries.map(([, v]) => v));
+  if (!scores || !Object.keys(scores).length) return ['Technology'];
+  const maxScore = Math.max(...categoryOrder.map((cat) => Number(scores[cat]) || 0));
   // Keep stable ordering consistent with categoryOrder
-  return categoryOrder.filter((cat) => (scores[cat] ?? 0) === maxScore);
+  return categoryOrder.filter((cat) => (Number(scores[cat]) || 0) === maxScore);
 }
 
 export function getHighestCategory(scores) {
   if (!scores || !Object.keys(scores).length) return 'Technology';
-  const maxScore = Math.max(...Object.values(scores));
-  // When tied, pick the first category by categoryOrder (Technology → Medical → Business → Arts)
-  // This prevents an unstable sort from randomly picking Arts or any other trailing category
-  return categoryOrder.find((cat) => (scores[cat] ?? 0) === maxScore) ?? 'Technology';
+  return getTopTiedCategories(scores)[0] ?? 'Technology';
+}
+
+/**
+ * Tie-breaker, step 1, used when fields are still tied after the Specific Quiz.
+ * Tied fields always had equal General Quiz points and so equal Specific Quiz points,
+ * so the points alone cannot separate them. Instead, the field with more
+ * top-level answers ("Strongly Agree") in its Specific Quiz questions wins.
+ * Returns the fields still tied after this step (one field = tie broken).
+ */
+export function breakTieByStrongAnswers(tiedCategories, questions, answers) {
+  const strongCount = Object.fromEntries(tiedCategories.map((cat) => [cat, 0]));
+  (questions || []).forEach((question) => {
+    const category = normalizeQuizCategory(question.category);
+    if (!(category in strongCount)) return;
+    const answer = answers?.[question.id];
+    if (answer && resolveOptionPoints(question, answer) === getQuestionMaxPoints(question)) {
+      strongCount[category] += 1;
+    }
+  });
+  const best = Math.max(...Object.values(strongCount));
+  return tiedCategories.filter((cat) => strongCount[cat] === best);
+}
+
+/**
+ * The student's top field. When points are tied but the saved topCategories holds a
+ * single field from that tie (decided by the tie-breaker), that field wins.
+ */
+export function resolveTopCategory(scores, topCategories) {
+  const tied = getTopTiedCategories(scores);
+  if (
+    tied.length > 1
+    && Array.isArray(topCategories)
+    && topCategories.length === 1
+    && tied.includes(topCategories[0])
+  ) {
+    return { winner: topCategories[0], tied: [topCategories[0]], tieBroken: true };
+  }
+  return { winner: tied[0] ?? 'Technology', tied, tieBroken: false };
 }
 

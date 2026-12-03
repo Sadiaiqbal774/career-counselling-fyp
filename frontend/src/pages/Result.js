@@ -9,8 +9,7 @@ import {
   careerRecommendations,
   careerSuggestionsByCategory,
   categoryOrder,
-  getHighestCategory,
-  getTopTiedCategories,
+  resolveTopCategory,
   storageKeys,
   userStorageKey,
 } from '../data/quizData';
@@ -52,7 +51,9 @@ function Result() {
   const [isExporting, setIsExporting] = useState(false);
 
   // Start with whatever is in localStorage (works for same device) or Supabase via hook
-  const { scores: storedScores, loading: loadingScores } = useQuizScores(currentUser);
+  const { scores: storedScores, topCategories: storedTopCategories, loading: loadingScores } = useQuizScores(currentUser);
+  // The Specific Quiz can be taken only once, right after the General Quiz.
+  const canTakeSpecificQuiz = localStorage.getItem(userStorageKey(storageKeys.stage, currentUser?.id)) === 'general';
 
   if (loadingScores) {
     return (
@@ -93,8 +94,12 @@ function Result() {
     );
   }
 
-  const highestCategory = getHighestCategory(storedScores);
-  const tiedTopCategories = getTopTiedCategories(storedScores);
+  const {
+    winner: highestCategory,
+    tied: tiedTopCategories,
+    tieBroken,
+  } = resolveTopCategory(storedScores, storedTopCategories);
+  const tieNextStep = canTakeSpecificQuiz ? 'Take the Specific Quiz' : 'Retake the quiz';
   const categoryKeys = categoryOrder;
   const isFullTie = tiedTopCategories.length === categoryKeys.length;
   const isPartialTie = tiedTopCategories.length > 1 && !isFullTie;
@@ -109,10 +114,11 @@ function Result() {
   const heroLabel = isFullTie || isPartialTie ? "It's a Tie!" : 'Your top match';
 
   const heroDescription = isFullTie
-    ? 'Your scores are equal across all fields. Take the Specific Quiz to discover where your deeper interest truly lies!'
+    ? `Your scores are equal across all fields. ${tieNextStep} to discover where your deeper interest truly lies!`
     : isPartialTie
-    ? `${tiedTopCategories.join(' and ')} are equally matched. Take the Specific Quiz to find your best fit!`
-    : careerDescriptions[highestCategory] || `Your answers show strong alignment with the ${highestCategory} field.`;
+    ? `${tiedTopCategories.join(' and ')} are equally matched. ${tieNextStep} to find your best fit!`
+    : (careerDescriptions[highestCategory] || `Your answers show strong alignment with the ${highestCategory} field.`)
+      + (tieBroken ? ' Your points were tied with another field, so the tie-breaker decided this match.' : '');
 
   // Dynamic user name, initial, and date
   const userName = currentUser?.name || currentUser?.full_name || 'Student';
@@ -183,11 +189,13 @@ function Result() {
     if (currentUser?.id) {
       localStorage.removeItem(userStorageKey(storageKeys.scores, currentUser.id));
       localStorage.removeItem(userStorageKey(storageKeys.topCategories, currentUser.id));
+      localStorage.removeItem(userStorageKey(storageKeys.stage, currentUser.id));
       localStorage.removeItem(`career-guide-scores-${currentUser.id}`);
       localStorage.removeItem(`career-guide-top-categories-${currentUser.id}`);
     }
     localStorage.removeItem(userStorageKey(storageKeys.scores, 'guest'));
     localStorage.removeItem(userStorageKey(storageKeys.topCategories, 'guest'));
+    localStorage.removeItem(userStorageKey(storageKeys.stage, 'guest'));
     navigate('/general-quiz');
   };
 
@@ -400,7 +408,7 @@ function Result() {
                 <h2 className="result-actions-heading">Take Action on Your Results</h2>
                 <p className="result-actions-desc">
                   {isFullTie || isPartialTie
-                    ? 'Your scores are equally distributed. Take the Specific Quiz to pinpoint your strongest career direction.'
+                    ? `Your scores are equally distributed. ${tieNextStep} to pinpoint your strongest career direction.`
                     : `Based on your strong compatibility with ${topMatchTitle}, explore programs, estimate merit eligibility, and secure financial aid.`}
                 </p>
               </div>
@@ -418,9 +426,9 @@ function Result() {
                 </div>
                 <p className="result-recommended-detail">
                   {isFullTie
-                    ? 'All fields scored equally. Your interests are broad — the Specific Quiz will reveal your strongest passion.'
+                    ? `All fields scored equally. Your interests are broad. ${tieNextStep} to reveal your strongest passion.`
                     : isPartialTie
-                    ? `${tiedTopCategories.join(' and ')} scored equally. The Specific Quiz will help identify your best fit.`
+                    ? `${tiedTopCategories.join(' and ')} scored equally. ${tieNextStep} to identify your best fit.`
                     : `Your assessment reflects aptitude for structured problem solving, strategic thinking, and applied expertise in ${topMatchTitle.toLowerCase()}.`}
                 </p>
                 {suggestedCareerRoles.length > 0 && (
@@ -439,6 +447,7 @@ function Result() {
 
               {/* Action Buttons */}
               <div className="result-actions-group">
+                {canTakeSpecificQuiz && (
                 <button
                   type="button"
                   className="result-btn-solid"
@@ -461,6 +470,7 @@ function Result() {
                   </svg>
                   <span>Take Specific Quiz</span>
                 </button>
+                )}
 
                 <button
                   type="button"
