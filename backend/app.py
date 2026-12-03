@@ -1466,8 +1466,14 @@ CATEGORY_KEYWORDS = {
 }
 
 
+def _normalize_program_for_engineering(program_lower):
+    return program_lower.replace("software engineering", "").replace("financial engineering", "")
+
+
 def field_matches_program(program, field):
     program_lower = program.lower()
+    if field == "Engineering":
+        program_lower = _normalize_program_for_engineering(program_lower)
     return any(
         keyword in program_lower
         for keyword in CATEGORY_KEYWORDS.get(field, [])
@@ -3405,10 +3411,20 @@ SKILL_COLUMNS = [
 
 def generate_career_reasons(data, career, field, background):
     dominant = BACKGROUND_ELIGIBILITY.get("career_interest_labels", {}).get(career, [])
+    present = [(s, data[s]) for s in dominant if s in data]
+    present.sort(key=lambda item: -item[1])
+
     reasons = []
-    for s in dominant:
-        if s in data:
-            reasons.append(f"Strong rating in {s} ({data[s]}/5)")
+    for skill, val in present:
+        if val >= 4:
+            reasons.append(f"Strong rating in {skill} ({val}/5)")
+        elif val == 3:
+            reasons.append(f"Solid alignment in {skill} ({val}/5)")
+
+    if not reasons:
+        for skill, val in present:
+            reasons.append(f"Relevant focus area: {skill} ({val}/5)")
+
     reasons.append(f"Eligible for {field} through your {background} background")
     return reasons
 
@@ -3716,6 +3732,8 @@ def predict():
 
         def matches_career(prog):
             p_lower = str(prog).lower()
+            if predicted_career == "Engineering":
+                p_lower = _normalize_program_for_engineering(p_lower)
             return any(kw in p_lower for kw in career_keywords)
 
         def matches_field(prog):
