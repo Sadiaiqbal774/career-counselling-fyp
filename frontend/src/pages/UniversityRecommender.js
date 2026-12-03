@@ -786,7 +786,6 @@ function UniversityRecommender() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
-  const [resultCityFilter, setResultCityFilter] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [bookmarkTick, setBookmarkTick] = useState(0);
   const resultRef = useRef(null);
@@ -1302,41 +1301,14 @@ function UniversityRecommender() {
             {(activeTab === 'all' || activeTab === 'universities') && result.universities && result.universities.length > 0 && (() => {
               // eslint-disable-next-line no-unused-expressions
               bookmarkTick;
-              const allCities = [...new Set(result.universities.map((u) => u.City).filter(Boolean))];
-              const displayed = result.universities.filter((uni) => {
-                if (!resultCityFilter) return true;
-                return String(uni.City || "").toLowerCase().includes(resultCityFilter.toLowerCase());
-              });
+              const displayed = result.universities;
               return (
                 <div style={{ marginBottom: "28px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "16px 0 10px", flexWrap: "wrap", gap: "8px" }}>
                     <p style={{ fontSize: "13px", color: "var(--text-muted)", margin: 0 }}>
-                      <strong style={{ color: "var(--text)" }}>{displayed.length}</strong> of {result.universities.length} matched universities
+                      <strong style={{ color: "var(--text)" }}>{displayed.length}</strong> matched {displayed.length === 1 ? "university" : "universities"}
+                      {formData.City && formData.City !== "All" ? ` (Preferred city: ${formData.City})` : ""}
                     </p>
-                    {allCities.length > 1 && (
-                      <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        <label htmlFor="filter-uni-city" style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-muted)" }}>Filter by City:</label>
-                        <select
-                          id="filter-uni-city"
-                          value={resultCityFilter}
-                          onChange={(e) => setResultCityFilter(e.target.value)}
-                          style={{
-                            padding: "4px 8px",
-                            borderRadius: "6px",
-                            border: "1px solid var(--border)",
-                            background: "var(--bg-card)",
-                            color: "var(--text)",
-                            fontSize: "12px",
-                            fontWeight: 500,
-                          }}
-                        >
-                          <option value="">All Cities</option>
-                          {allCities.map((c) => (
-                            <option key={c} value={c}>{c}</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
                   </div>
 
                   {displayed.map((uni, i) => {
