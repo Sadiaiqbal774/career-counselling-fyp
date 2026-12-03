@@ -34,6 +34,7 @@
   "career_to_field": {
     "MBBS": "Medicine & Health Sciences",
     "Pharmacy": "Medicine & Health Sciences",
+    "Allied Health Sciences": "Medicine & Health Sciences",
     "Biotechnology": "Natural & Applied Sciences",
     "Psychology": "Social Sciences & Humanities",
     "Media Studies": "Social Sciences & Humanities",
@@ -50,6 +51,7 @@
   "career_program_keywords": {
     "MBBS": ["mbbs"],
     "Pharmacy": ["pharm"],
+    "Allied Health Sciences": ["dpt", "physical therapy", "allied health", "nursing", "bscn", "medical lab", "mlt", "nutrition", "dietetics", "radiology", "optometry", "pathology", "bds"],
     "Biotechnology": ["biotechnology", "biosciences", "microbiology"],
     "Psychology": ["psychology"],
     "Media Studies": ["media", "journalism", "mass communication"],
@@ -64,8 +66,9 @@
     "Economics": ["economics"]
   },
   "career_interest_labels": {
-    "MBBS": ["Research & Investigation", "Decision-Making & Critical Thinking", "Communication & Presentation"],
-    "Pharmacy": ["Research & Investigation", "Analytical Thinking", "Problem-Solving"],
+    "MBBS": ["Medical & Healthcare Interest", "Research & Investigation", "Decision-Making & Critical Thinking"],
+    "Pharmacy": ["Medical & Healthcare Interest", "Research & Investigation", "Analytical Thinking"],
+    "Allied Health Sciences": ["Medical & Healthcare Interest", "Communication & Presentation", "Problem-Solving"],
     "Biotechnology": ["Research & Investigation", "Analytical Thinking", "Technical & Digital Skills"],
     "Psychology": ["Communication & Presentation", "Research & Investigation", "Decision-Making & Critical Thinking"],
     "Law": ["Decision-Making & Critical Thinking", "Communication & Presentation", "Research & Investigation"],

@@ -27,6 +27,7 @@ FEATURE_COLS = [
     "Decision-Making & Critical Thinking",
     "Creativity & Design",
     "Leadership & Organization",
+    "Medical & Healthcare Interest",
     "Background",
 ]
 TARGET_COL = "Career"

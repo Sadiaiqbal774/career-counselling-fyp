@@ -734,7 +734,12 @@ const SKILL_FIELDS = [
   "Decision-Making & Critical Thinking",
   "Creativity & Design",
   "Leadership & Organization",
+  "Medical & Healthcare Interest",
 ];
+
+const SKILL_HELPERS = {
+  "Medical & Healthcare Interest": "Interest in MBBS, Pharmacy, Nursing & Allied Health Sciences — Scale 1 to 5",
+};
 
 const INITIAL_SKILL_STATE = Object.fromEntries(SKILL_FIELDS.map(skill => [skill, ""]));
 const EMPTY_FORM_STATE = { ...INITIAL_SKILL_STATE, Matric: "", Inter: "", Background: "", City: "" };
@@ -888,9 +893,9 @@ function UniversityRecommender() {
   const validateForm = () => {
     const { Matric, Inter, Background, City } = formData;
 
-    // Check all 8 skill ratings are chosen
+    // Check all 9 skill ratings are chosen
     if (!allSkillsSelected) {
-      return "Please select your rating (1 to 5) for all eight skill areas before submitting.";
+      return "Please select your rating (1 to 5) for all nine skill areas before submitting.";
     }
 
     // Check academic and location fields are filled
@@ -1053,7 +1058,7 @@ function UniversityRecommender() {
             <div className="field-group" key={skill}>
               <span className="field-label">{skill}</span>
               <p className="field-desc" style={{ margin: "2px 0 6px", fontSize: "12px", color: "var(--text-muted)" }}>
-                Scale 1 to 5 (1 = beginner / low skill, 5 = expert / high skill)
+                {SKILL_HELPERS[skill] || "Scale 1 to 5 (1 = beginner / low skill, 5 = expert / high skill)"}
               </p>
               <RadioPills
                 name={skill}
@@ -1133,7 +1138,7 @@ function UniversityRecommender() {
 
           {!allSkillsSelected && (
             <p style={{ fontSize: "12px", color: "var(--text-muted)", marginTop: "6px", textAlign: "center" }}>
-              Please select all 8 skill ratings above to submit.
+              Please select all 9 skill ratings above to submit.
             </p>
           )}
 
