@@ -551,35 +551,6 @@ function Result() {
 
           </div>
 
-          <section
-            className="result-disclaimer-box"
-            style={{
-              marginTop: '18px',
-              padding: '14px 18px',
-              borderRadius: '12px',
-              background: '#FDF9F5',
-              border: '1px solid #E0D0BF',
-              fontSize: '0.86rem',
-              color: '#5C4B3B',
-              lineHeight: 1.55,
-            }}
-          >
-            <strong style={{ display: 'block', marginBottom: '6px', color: '#2C2016' }}>
-              Important Notes &amp; Disclaimers
-            </strong>
-            <ul style={{ margin: 0, paddingLeft: '18px' }}>
-              <li>
-                Marks do not change the recommended career field; academic marks are used only for the university and scholarship &ldquo;Eligible&rdquo; check.
-              </li>
-              <li>
-                The training data is synthetic, so the results follow our eligibility and interest rules, not real student results.
-              </li>
-              <li>
-                Universities change their merit every year, so students must check the official site before applying.
-              </li>
-            </ul>
-          </section>
-
         </div>
 
         {/* FOOTER */}
