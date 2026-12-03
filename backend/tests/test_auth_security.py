@@ -83,11 +83,26 @@ class AuthenticationSecurityTests(unittest.TestCase):
             with self.assertRaises(SupabaseAuthError):
                 require_verified_email({"email_verified": False}, "token")
 
-    def test_legacy_auth_and_admin_login_are_disabled(self):
+    def test_legacy_auth_is_disabled(self):
         client = app.app.test_client()
         self.assertEqual(client.post("/api/auth/login").status_code, 410)
-        self.assertEqual(client.post("/api/auth/google-auth").status_code, 410)
-        self.assertEqual(client.post("/api/admin/login").status_code, 410)
+        self.assertEqual(
+            client.post("/api/auth/google-auth", json={"email": "victim@example.com", "googleId": "x"}).status_code,
+            410,
+        )
+
+    def test_admin_login_rejects_wrong_credentials(self):
+        # The admin console still signs in through /api/admin/login, so it stays enabled,
+        # but it must never hand out a session for a wrong or missing password.
+        client = app.app.test_client()
+        with patch.object(app, "ADMIN_PASSWORD", "correct-admin-password-123"), patch.object(
+            app, "ADMIN_USERNAME", "admin"
+        ):
+            for body in ({}, {"username": "admin", "password": "wrong-password-0000"},
+                         {"username": "someone", "password": "correct-admin-password-123"}):
+                response = client.post("/api/admin/login", json=body)
+                self.assertIn(response.status_code, (401, 503), body)
+                self.assertNotIn("access_token", response.get_json() or {})
 
     def test_admin_requires_a_verified_supabase_token(self):
         client = app.app.test_client()

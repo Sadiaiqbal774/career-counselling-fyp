@@ -619,24 +619,20 @@ def get_bearer_token():
 
 
 def get_authenticated_user():
-    token = get_bearer_token()
+    """Return (claims, token) for a valid Supabase access token, else (None, None).
 
+    Identity comes only from the signed token, never from fields in the request body.
+    """
+    token = get_bearer_token()
     if not token:
         return None, None
-
-    user_id = active_sessions.get(token)
-
-    if not user_id:
+    try:
+        claims = verify_access_token(token)
+    except SupabaseAuthError:
         return None, None
-
-    users = load_users()
-
-    user = next(
-        (entry for entry in users if entry["id"] == user_id),
-        None
-    )
-
-    return user, token
+    if not claims or not claims.get("sub"):
+        return None, None
+    return claims, token
 
 
 def get_authenticated_admin():
@@ -1992,119 +1988,23 @@ def send_password_reset_link():
         return jsonify({"message": f"Unable to deliver password reset email: {str(error)}"}), 500
 
 
+def _legacy_auth_disabled():
+    return jsonify({
+        "message": "This sign-in method has been removed. Please sign in with your email through the website."
+    }), 410
+
+
+# Legacy local-session sign-in. Accounts now sign in through Supabase Auth, so these
+# endpoints only tell old clients they are gone. The Google endpoint used to trust an
+# email and Google ID sent by the browser without checking them with Google.
 @app.route("/api/auth/login", methods=["POST"])
 def login():
-    payload = request.get_json(silent=True) or {}
-
-    email = (payload.get("email") or "").strip().lower()
-    password = payload.get("password") or ""
-
-    if not email or not password:
-        return jsonify({
-            "message":
-            "Email and password are required."
-        }), 400
-
-    users = load_users()
-
-    user = next(
-        (entry for entry in users if entry["email"] == email),
-        None
-    )
-
-    if not user:
-        return jsonify({
-            "message":
-            "No account found."
-        }), 404
-
-    if user.get("blocked"):
-        return jsonify({"message": "This account has been blocked by an administrator."}), 403
-
-    if user.get("authProvider") != "google":
-
-        if user.get("passwordHash") != hash_text(password):
-            return jsonify({
-                "message":
-                "Incorrect password."
-            }), 401
-
-    token = secrets.token_urlsafe(24)
-    active_sessions[token] = user["id"]
-    _record_user_active(user["id"], user["email"])
-    unrecord_deleted_user(user.get("id"), user.get("email"))
-    invalidate_known_users_cache()
-
-    return jsonify({
-        "user": sanitize_user(user),
-        "token": token
-    }), 200
+    return _legacy_auth_disabled()
 
 
 @app.route("/api/auth/google-auth", methods=["POST"])
 def google_auth():
-    payload = request.get_json(silent=True) or {}
-
-    name = (
-        payload.get("name") or ""
-    ).strip() or "Google User"
-
-    email = (
-        payload.get("email") or ""
-    ).strip().lower()
-
-    google_id = (
-        payload.get("googleId") or ""
-    ).strip()
-
-    if not email or not google_id:
-        return jsonify({
-            "message":
-            "Google account data is incomplete."
-        }), 400
-
-    users = load_users()
-
-    user = next(
-        (entry for entry in users if entry["email"] == email),
-        None
-    )
-
-    if not user:
-
-        user = {
-            "id": secrets.token_hex(12),
-            "name": name,
-            "email": email,
-            "googleId": google_id,
-            "authProvider": "google",
-            "securityQuestion": "",
-            "securityAnswerHash": "",
-        }
-
-        users.append(user)
-
-    else:
-        # Block check: prevent blocked users from logging in via Google
-        if user.get("blocked"):
-            return jsonify({"message": "This account has been blocked by an administrator."}), 403
-
-        user["name"] = name
-        user["googleId"] = google_id
-        user["authProvider"] = "google"
-
-    save_users(users)
-
-    token = secrets.token_urlsafe(24)
-    active_sessions[token] = user["id"]
-    _record_user_active(user["id"], user["email"])
-    unrecord_deleted_user(user.get("id"), user.get("email"))
-    invalidate_known_users_cache()
-
-    return jsonify({
-        "user": sanitize_user(user),
-        "token": token
-    }), 200
+    return _legacy_auth_disabled()
 
 
 @app.route("/api/auth/security-question", methods=["POST"])
@@ -2259,26 +2159,7 @@ def delete_account():
         except Exception as error:
             return jsonify({"message": str(error)}), 500
 
-    user, token = get_authenticated_user()
-    if not user:
-        return jsonify({"message": "Unauthorized."}), 401
-
-    users = load_users()
-
-    remaining_users = [
-        entry for entry in users
-        if entry["id"] != user["id"]
-    ]
-
-    save_users(remaining_users)
-
-    if token in active_sessions:
-        del active_sessions[token]
-
-    return jsonify({
-        "message":
-        "Account deleted successfully."
-    }), 200
+    return jsonify({"message": "Unauthorized."}), 401
 
 
 @app.route("/api/admin/login", methods=["POST"])
@@ -3307,38 +3188,18 @@ def quiz_questions():
 @app.route("/api/chatbot/interactions", methods=["POST"])
 def chatbot_interaction():
     payload = request.get_json(silent=True) or {}
-    user_id = payload.get("userId")
-    user_name = payload.get("userName")
-    user_email = payload.get("userEmail")
 
-    # If user identity is missing or generic, attempt to resolve from bearer token
-    if not user_id or not user_email or not user_name or user_name in ("Visitor", "Student"):
-        token = get_bearer_token()
-        if token:
-            try:
-                claims = verify_access_token(token)
-                if claims:
-                    if not user_id:
-                        user_id = claims.get("sub")
-                    if not user_email:
-                        user_email = claims.get("email")
-                    meta = claims.get("user_metadata") or {}
-                    if not user_name or user_name in ("Visitor", "Student"):
-                        user_name = meta.get("full_name") or meta.get("name") or (user_email.split("@")[0] if user_email else None)
-            except Exception:
-                pass
-
-    if user_id and (not user_name or is_hash_like(user_name) or user_name in ("Visitor", "Student")):
-        user_name = resolve_user_display_name(
-            user_id,
-            fallback="Visitor" if not user_id else "Student",
-            explicit_name=user_name,
-            email=user_email
-        )
-
-    if not user_name and user_email:
-        local_part = user_email.split("@")[0].replace(".", " ")
-        user_name = " ".join(part.capitalize() for part in local_part.split())
+    # Identity comes only from a verified Supabase token. userId / userEmail / userName in
+    # the request body are ignored, so nobody can log messages under another user's name.
+    user_id = None
+    user_email = None
+    user_name = None
+    claims, _token = get_authenticated_user()
+    if claims:
+        user_id = claims.get("sub")
+        user_email = claims.get("email")
+        meta = claims.get("user_metadata") or {}
+        user_name = meta.get("full_name") or meta.get("name") or (user_email.split("@")[0] if user_email else None)
 
     final_name = user_name or ("Visitor" if not user_id else "Student")
 
