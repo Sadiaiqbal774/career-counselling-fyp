@@ -64,10 +64,10 @@ describe('Dynamic Quiz MCQs & Category Scoring', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'Engineering' })).toBeInTheDocument();
-    expect(screen.getAllByText(/Civil, Mechanical, Electrical, or Chemical Engineer/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('Civil Engineer')).toBeInTheDocument();
-    expect(screen.getByText('Mechanical Engineer')).toBeInTheDocument();
-    expect(screen.getByText('Electrical Engineer')).toBeInTheDocument();
+    expect(screen.getAllByText(/Engineering \(Electrical, Mechanical, Civil, Chemical or Computer\)/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('Civil Engineering')).toBeInTheDocument();
+    expect(screen.getByText('Mechanical Engineering')).toBeInTheDocument();
+    expect(screen.getByText('Electrical Engineering')).toBeInTheDocument();
   });
 
   test('calculateQuizScores includes newly added MCQ points in Technology total and changes winner', () => {

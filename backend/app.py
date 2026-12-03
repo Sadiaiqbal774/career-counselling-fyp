@@ -120,6 +120,15 @@ QUIZ_CATEGORY_ALIASES = {
     "arts": "Arts",
     "creative arts": "Arts",
 }
+# Quiz category -> careers, named as the University Recommender names them
+# (same text as careerRecommendations in frontend/src/data/quizData.js).
+QUIZ_CATEGORY_CAREERS = {
+    "Technology": "Computer Science, Software Engineering or Data Science",
+    "Engineering": "Engineering (Electrical, Mechanical, Civil, Chemical or Computer)",
+    "Medical": "MBBS, Pharmacy, Allied Health Sciences or Biotechnology",
+    "Business": "BBA, Accounting or Economics",
+    "Arts": "Media Studies, Psychology, Education or Law",
+}
 DEFAULT_QUIZ_OPTIONS = [
     {"label": "Strongly Agree", "points": 5},
     {"label": "Agree", "points": 4},
@@ -1159,11 +1168,7 @@ def load_supabase_quiz_scores(force_refresh=False):
                     pass
         if not _recommendation and _highest_cat:
             _career_map = {
-                "Technology": "Software Developer or IT Specialist",
-                "Engineering": "Civil, Mechanical, Electrical, or Chemical Engineer",
-                "Medical": "Doctor, Nurse, or Healthcare Professional",
-                "Business": "Business Analyst, Marketer, or Entrepreneur",
-                "Arts": "Graphic Designer, Artist, or Creative Professional",
+                **QUIZ_CATEGORY_CAREERS,
                 "Computer Science & Technology": "Computer Science & Technology",
                 "Medicine & Health Sciences": "Medicine & Health Sciences",
                 "Business & Commerce": "Business & Commerce",
@@ -2714,14 +2719,7 @@ def admin_resource(resource):
                         if raw_scores:
                             highest_cat = max(raw_scores, key=lambda k: raw_scores[k]) if raw_scores else None
                     if not recommendation and highest_cat:
-                        career_map = {
-                            "Technology": "Software Developer or IT Specialist",
-                            "Engineering": "Civil, Mechanical, Electrical, or Chemical Engineer",
-                            "Medical": "Doctor, Nurse, or Healthcare Professional",
-                            "Business": "Business Analyst, Marketer, or Entrepreneur",
-                            "Arts": "Graphic Designer, Artist, or Creative Professional",
-                        }
-                        recommendation = career_map.get(highest_cat, highest_cat)
+                        recommendation = QUIZ_CATEGORY_CAREERS.get(highest_cat, highest_cat)
                     if event_id not in existing_act_ids:
                         activity_list.append({
                             "id": event_id,

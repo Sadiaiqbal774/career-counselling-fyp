@@ -21,15 +21,15 @@ const careerFieldTitleMap = {
   Technology: 'Technology',
   Engineering: 'Engineering',
   Business: 'Business',
-  Arts: 'Creative Arts',
+  Arts: 'Arts & Humanities',
 };
 
 const careerDescriptions = {
-  Medical: 'Doctor, nurse or healthcare professional. Your answers leaned toward medicine and helping people.',
-  Technology: 'Software developer, engineer or IT specialist. Your answers leaned toward computing and problem solving.',
-  Engineering: 'Civil, mechanical, electrical, or chemical engineer. Your answers leaned toward designing systems, structures, and applied problem solving.',
-  Business: 'Business analyst, marketer or entrepreneur. Your answers leaned toward leadership, strategy and management.',
-  Arts: 'Graphic designer, artist or creative professional. Your answers leaned toward creative expression and visual design.',
+  Medical: 'MBBS, Pharmacy, Allied Health Sciences or Biotechnology. Your answers leaned toward medicine and helping people.',
+  Technology: 'Computer Science, Software Engineering or Data Science. Your answers leaned toward computing and problem solving.',
+  Engineering: 'Electrical, mechanical, civil, chemical or computer engineering. Your answers leaned toward designing systems, structures and applied problem solving.',
+  Business: 'BBA, Accounting or Economics. Your answers leaned toward leadership, strategy and management.',
+  Arts: 'Media Studies, Psychology, Education or Law. Your answers leaned toward expression, people and communication.',
 };
 
 // Existing brown and tan tokens mapped to descending point tiers

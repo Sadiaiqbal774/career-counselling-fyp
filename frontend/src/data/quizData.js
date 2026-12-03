@@ -256,50 +256,28 @@ export const specificQuestionsByCategory = {
   ],
 };
 
+// These use the same career names as the University Recommender, so a student who
+// sees a career here can find it (and its universities) there.
 export const careerRecommendations = {
-  Technology: 'Software Developer or IT Specialist',
-  Engineering: 'Civil, Mechanical, Electrical, or Chemical Engineer',
-  Medical: 'Doctor, Nurse, or Healthcare Professional',
-  Business: 'Business Analyst, Marketer, or Entrepreneur',
-  Arts: 'Graphic Designer, Artist, or Creative Professional',
+  Technology: 'Computer Science, Software Engineering or Data Science',
+  Engineering: 'Engineering (Electrical, Mechanical, Civil, Chemical or Computer)',
+  Medical: 'MBBS, Pharmacy, Allied Health Sciences or Biotechnology',
+  Business: 'BBA, Accounting or Economics',
+  Arts: 'Media Studies, Psychology, Education or Law',
 };
 
 export const careerSuggestionsByCategory = {
-  Technology: [
-    'Software Developer',
-    'AI / Machine Learning Engineer',
-    'Data Scientist',
-    'Cybersecurity Analyst',
-    'Cloud & DevOps Engineer',
-  ],
+  Technology: ['BSCS', 'Software Engineering', 'Data Science'],
   Engineering: [
-    'Civil Engineer',
-    'Mechanical Engineer',
-    'Electrical Engineer',
-    'Chemical Engineer',
-    'Mechatronics & Robotics Engineer',
+    'Electrical Engineering',
+    'Mechanical Engineering',
+    'Civil Engineering',
+    'Chemical Engineering',
+    'Computer Engineering',
   ],
-  Medical: [
-    'Doctor (MBBS / BDS)',
-    'Registered Nurse',
-    'Pharmacist (Pharm-D)',
-    'Physiotherapist (DPT)',
-    'Biomedical & Allied Health Specialist',
-  ],
-  Business: [
-    'Business Analyst',
-    'Digital Marketing Manager',
-    'Financial / Investment Analyst',
-    'Entrepreneur / Product Manager',
-    'Supply Chain Specialist',
-  ],
-  Arts: [
-    'Graphic & Brand Designer',
-    'UI / UX Product Designer',
-    'Animator & Media Producer',
-    'Content Strategist & Writer',
-    'Creative Director',
-  ],
+  Medical: ['MBBS', 'Pharmacy', 'Allied Health Sciences', 'Biotechnology'],
+  Business: ['BBA', 'Accounting', 'Economics'],
+  Arts: ['Media Studies', 'Psychology', 'Education', 'Law'],
 };
 
 export function getEmptyScores() {
