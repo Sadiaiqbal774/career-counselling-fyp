@@ -41,6 +41,11 @@ TEST_CASES = [
     ("Pre-Engineering", [5, 4, 2, 5, 4, 4, 2, 3, 1], "Economics"),
     ("Pre-Medical", [3, 3, 2, 3, 5, 3, 3, 4, 2], "Education"),
     ("Arts", [5, 4, 2, 5, 4, 4, 2, 3, 1], "Economics"),
+    # BBA vs Education and Engineering vs Economics boundary cases
+    ("Commerce", [4, 3, 3, 2, 4, 5, 2, 5, 1], "BBA"),
+    ("Arts", [2, 3, 2, 3, 5, 3, 4, 3, 2], "Education"),
+    ("Pre-Engineering", [5, 5, 4, 3, 2, 4, 4, 3, 1], "Engineering"),
+    ("Pre-Engineering", [5, 3, 2, 5, 3, 4, 1, 2, 1], "Economics"),
 ]
 
 

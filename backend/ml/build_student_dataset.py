@@ -99,9 +99,9 @@ CAREER_PROFILES = {
         "Medical & Healthcare Interest": 1.1,
     },
     "Engineering": {
-        "Analytical Thinking": 4.6, "Problem-Solving": 4.8, "Technical & Digital Skills": 3.1,
-        "Research & Investigation": 3.4, "Communication & Presentation": 2.5,
-        "Decision-Making & Critical Thinking": 4.5, "Creativity & Design": 4.2, "Leadership & Organization": 4.5,
+        "Analytical Thinking": 4.6, "Problem-Solving": 4.9, "Technical & Digital Skills": 3.6,
+        "Research & Investigation": 2.8, "Communication & Presentation": 1.8,
+        "Decision-Making & Critical Thinking": 4.2, "Creativity & Design": 4.4, "Leadership & Organization": 3.4,
         "Medical & Healthcare Interest": 1.3,
     },
     "BSCS": {
@@ -123,9 +123,9 @@ CAREER_PROFILES = {
         "Medical & Healthcare Interest": 1.4,
     },
     "BBA": {
-        "Analytical Thinking": 3.2, "Problem-Solving": 3.3, "Technical & Digital Skills": 2.2,
-        "Research & Investigation": 2.0, "Communication & Presentation": 4.3,
-        "Decision-Making & Critical Thinking": 4.6, "Creativity & Design": 3.0, "Leadership & Organization": 5.0,
+        "Analytical Thinking": 3.6, "Problem-Solving": 3.4, "Technical & Digital Skills": 2.6,
+        "Research & Investigation": 1.8, "Communication & Presentation": 4.0,
+        "Decision-Making & Critical Thinking": 4.7, "Creativity & Design": 2.4, "Leadership & Organization": 5.0,
         "Medical & Healthcare Interest": 1.2,
     },
     "Accounting": {
@@ -135,9 +135,9 @@ CAREER_PROFILES = {
         "Medical & Healthcare Interest": 1.1,
     },
     "Economics": {
-        "Analytical Thinking": 4.7, "Problem-Solving": 3.6, "Technical & Digital Skills": 2.1,
-        "Research & Investigation": 4.7, "Communication & Presentation": 3.8,
-        "Decision-Making & Critical Thinking": 4.4, "Creativity & Design": 1.7, "Leadership & Organization": 2.8,
+        "Analytical Thinking": 4.7, "Problem-Solving": 3.3, "Technical & Digital Skills": 1.8,
+        "Research & Investigation": 4.8, "Communication & Presentation": 3.4,
+        "Decision-Making & Critical Thinking": 4.4, "Creativity & Design": 1.4, "Leadership & Organization": 2.4,
         "Medical & Healthcare Interest": 1.3,
     },
     "Media Studies": {
@@ -147,10 +147,10 @@ CAREER_PROFILES = {
         "Medical & Healthcare Interest": 1.2,
     },
     "Education": {
-        "Analytical Thinking": 2.6, "Problem-Solving": 3.1, "Technical & Digital Skills": 1.8,
-        "Research & Investigation": 3.0, "Communication & Presentation": 4.8,
-        "Decision-Making & Critical Thinking": 3.4, "Creativity & Design": 3.2, "Leadership & Organization": 4.0,
-        "Medical & Healthcare Interest": 2.0,
+        "Analytical Thinking": 2.3, "Problem-Solving": 3.1, "Technical & Digital Skills": 1.8,
+        "Research & Investigation": 2.7, "Communication & Presentation": 4.9,
+        "Decision-Making & Critical Thinking": 2.8, "Creativity & Design": 4.0, "Leadership & Organization": 3.4,
+        "Medical & Healthcare Interest": 1.8,
     },
 }
 

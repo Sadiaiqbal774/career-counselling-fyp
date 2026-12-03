@@ -6,8 +6,8 @@ MODEL TRAINING & EVALUATION REPORT
 1. DATASET SUMMARY
   - Dataset file:          student_dataset_v2.csv
   - Initial rows read:     1760
-  - Duplicate rows dropped:20
-  - Final training rows:   1740
+  - Duplicate rows dropped:22
+  - Final training rows:   1738
   - Features used:         Analytical Thinking, Problem-Solving, Technical & Digital Skills, Research & Investigation, Communication & Presentation, Decision-Making & Critical Thinking, Creativity & Design, Leadership & Organization, Medical & Healthcare Interest, Background
   - Target column:         Career (15 classes)
   - Note:                  Marks column was NOT included.
@@ -15,51 +15,51 @@ MODEL TRAINING & EVALUATION REPORT
 2. 5-FOLD STRATIFIED CROSS-VALIDATION COMPARISON (random_state=42)
 ----------------------------------------------------------------------
   Setting 1: RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42):
-    - Accuracy (Top-1):                0.8690 (86.90%)
-    - Top-3 Accuracy:                  0.9534 (95.34%)
-    - Log Loss:                        1.4564
-    - Average Confidence:              0.7143 (71.43%)
+    - Accuracy (Top-1):                0.8711 (87.11%)
+    - Top-3 Accuracy:                  0.9499 (94.99%)
+    - Log Loss:                        1.4275
+    - Average Confidence:              0.7253 (72.53%)
     - Share with Confidence >= 99%:    0.0276 (2.76%)
 
   Setting 2: RandomForestClassifier(n_estimators=300, min_samples_leaf=3, class_weight='balanced', random_state=42):
-    - Accuracy (Top-1):                0.8695 (86.95%)
-    - Top-3 Accuracy:                  0.9534 (95.34%)
-    - Log Loss:                        0.8810
-    - Average Confidence:              0.6450 (64.50%)
+    - Accuracy (Top-1):                0.8763 (87.63%)
+    - Top-3 Accuracy:                  0.9528 (95.28%)
+    - Log Loss:                        0.8207
+    - Average Confidence:              0.6556 (65.56%)
     - Share with Confidence >= 99%:    0.0000 (0.00%)
 
 3. MODEL SELECTION
   - Chosen Setting:        Setting 2: RandomForestClassifier(n_estimators=300, min_samples_leaf=3, class_weight='balanced', random_state=42)
-  - Selection Criterion:   Lower log_loss (difference of 0.5754)
+  - Selection Criterion:   Lower log_loss (difference of 0.6068)
 
 4. STRATIFIED 80/20 HOLD-OUT EVALUATION
-  - Train samples:         1392 (80%)
+  - Train samples:         1390 (80%)
   - Test samples:          348 (20%)
-  - Hold-out Accuracy (Top-1):         0.8678 (86.78%)
-  - Hold-out Top-3 Accuracy:           0.9483 (94.83%)
+  - Hold-out Accuracy (Top-1):         0.8908 (89.08%)
+  - Hold-out Top-3 Accuracy:           0.9511 (95.11%)
 
 5. CONFUSION MATRIX (Hold-out Test Set):
 ----------------------------------------------------------------------
                         Accounting  Allied Health Sciences  BBA  BSCS  Biotechnology  Data Science  Economics  Education  Engineering  Law  MBBS  Media Studies  Pharmacy  Psychology  Software Engineering
-Accounting                      35                       0    0     0              0             1          1          0            0    1     0              0         0           0                     0
+Accounting                      37                       0    0     0              0             1          0          0            0    1     0              0         0           0                     0
 Allied Health Sciences           0                       7    0     0              0             0          0          0            0    0     0              0         0           0                     0
-BBA                              0                       0   32     0              0             0          2          5            0    0     0              0         0           0                     0
-BSCS                             0                       0    1    20              0             1          0          0            0    0     0              0         1           0                     1
-Biotechnology                    1                       0    0     0             20             1          0          0            0    0     0              0         1           0                     0
+BBA                              0                       0   36     0              1             0          1          1            0    0     0              0         0           0                     0
+BSCS                             0                       0    1    21              0             1          0          0            0    0     0              0         1           0                     0
+Biotechnology                    1                       0    0     0             19             1          0          0            0    0     0              0         2           0                     0
 Data Science                     0                       0    0     0              0            22          1          0            0    0     0              0         0           0                     0
-Economics                        0                       0    1     0              2             1         34          0            0    1     0              0         0           0                     1
-Education                        0                       1    3     0              1             0          0         18            0    0     0              0         0           2                     0
-Engineering                      0                       0    0     0              0             0          3          0           13    0     0              0         0           0                     0
+Economics                        1                       0    1     0              2             0         33          0            0    2     0              0         0           1                     0
+Education                        0                       0    0     0              1             0          0         22            0    0     0              0         0           0                     1
+Engineering                      1                       0    0     0              1             0          1          0           13    0     0              0         0           0                     0
 Law                              0                       0    1     0              1             0          1          0            0   21     0              0         0           0                     0
 MBBS                             0                       1    0     0              0             0          0          0            0    0     7              0         0           0                     0
-Media Studies                    1                       0    0     0              0             0          0          0            0    1     0             22         0           1                     0
+Media Studies                    1                       0    0     0              0             0          0          1            0    1     0             21         0           1                     0
 Pharmacy                         0                       0    0     0              0             0          0          0            0    1     0              1         6           0                     0
-Psychology                       0                       0    0     0              1             0          0          0            0    1     0              0         0          22                     0
-Software Engineering             0                       0    0     0              0             0          0          0            1    0     0              0         0           0                    23
+Psychology                       0                       0    1     0              0             0          0          0            0    0     0              0         0          23                     0
+Software Engineering             0                       0    0     0              0             0          0          0            2    0     0              0         0           0                    22
 ----------------------------------------------------------------------
 
 6. ARTIFACT PERSISTENCE
-  - Saved Pipeline:        C:\Users\hp\Downloads\career-counselling-fyp-main\fyp-fast\backend\career_model.pkl
+  - Saved Pipeline:        C:\Users\hp\Downloads\updated\career-counselling-fyp-main\backend\career_model.pkl
   - Model Classes (15):     Accounting, Allied Health Sciences, BBA, BSCS, Biotechnology, Data Science, Economics, Education, Engineering, Law, MBBS, Media Studies, Pharmacy, Psychology, Software Engineering
   - LabelEncoders:         None needed (classes are native strings in the Pipeline).
 
