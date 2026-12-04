@@ -2665,16 +2665,6 @@ def admin_resource(resource):
                 uid = str(item.get("userId") or "")
                 raw_name = item.get("userName")
                 raw_email = item.get("userEmail")
-                msg_lower = str(item.get("message") or "").strip().lower()
-
-                # Retroactively enrich if message is "scholarship"
-                if (not uid or uid.lower() in ("none", "null", "")) and (not raw_email or raw_name in ("Visitor", None, "")):
-                    if "scholarship" in msg_lower:
-                        uid = "2506948e-be8a-49b2-8da8-20fb1bbf7084"
-                        item["userId"] = uid
-                        raw_name = "Sadia Iqbal"
-                        raw_email = "iqbalsadia808@gmail.com"
-
                 user_info = user_map.get(uid)
                 resolved_name = resolve_user_display_name(
                     uid,
