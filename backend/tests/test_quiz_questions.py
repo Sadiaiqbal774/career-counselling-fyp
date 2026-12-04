@@ -148,6 +148,15 @@ class QuizQuestionsAdminTests(unittest.TestCase):
             self.assertEqual(del_resp.status_code, 400)
 
 
+class QuizTopCategoryTests(unittest.TestCase):
+    def test_admin_uses_the_tie_breaker_winner(self):
+        scores = {"Technology": 26, "Engineering": 6, "Medical": 26, "Business": 6, "Arts": 6}
+        self.assertEqual(app.quiz_top_category(scores, ["Medical"]), "Medical")
+        self.assertEqual(app.quiz_top_category(scores, ["Technology", "Medical"]), "Technology")
+        self.assertEqual(app.quiz_top_category({"Technology": 9, "Medical": 12}, ["Technology"]), "Medical")
+        self.assertIsNone(app.quiz_top_category({}))
+
+
 class ArtsQuestionUpdateTests(unittest.TestCase):
     def test_old_arts_wording_is_replaced_but_admin_edits_are_kept(self):
         stored = [

@@ -1092,6 +1092,28 @@ def invalidate_quiz_scores_cache():
     _quiz_scores_cache["timestamp"] = 0
 
 
+def quiz_top_category(scores, top_categories=None):
+    """The student's top quiz field, decided the same way as the Result page
+    (frontend resolveTopCategory): the highest points; when points are tied and the
+    saved top_categories holds one field from that tie (picked by the tie-breaker),
+    that field. Otherwise the first tied field in the usual category order."""
+    numeric = {}
+    for key, value in (scores or {}).items():
+        try:
+            numeric[key] = float(value)
+        except (TypeError, ValueError):
+            continue
+    if not numeric:
+        return None
+    best = max(numeric.values())
+    tied = [cat for cat in VALID_QUIZ_CATEGORIES if numeric.get(cat) == best]
+    if not tied:
+        return max(numeric, key=numeric.get)
+    if len(tied) > 1 and isinstance(top_categories, list) and len(top_categories) == 1 and top_categories[0] in tied:
+        return top_categories[0]
+    return tied[0]
+
+
 def load_supabase_quiz_scores(force_refresh=False):
     global _quiz_scores_cache
     now = time.time()
@@ -1177,12 +1199,7 @@ def load_supabase_quiz_scores(force_refresh=False):
         _highest_cat = record.get("highest_category")
         _recommendation = record.get("recommendation")
         if not _highest_cat:
-            _raw_scores = record.get("scores") or {}
-            if _raw_scores:
-                try:
-                    _highest_cat = max(_raw_scores, key=lambda k: float(_raw_scores[k]))
-                except Exception:
-                    pass
+            _highest_cat = quiz_top_category(record.get("scores") or {}, record.get("top_categories"))
         if not _recommendation and _highest_cat:
             _career_map = {
                 **QUIZ_CATEGORY_CAREERS,
