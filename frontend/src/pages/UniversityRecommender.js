@@ -1050,9 +1050,6 @@ function UniversityRecommender() {
       }}>
         {/* Navigation Toolbar */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "18px" }}>
-          <button type="button" onClick={() => navigate('/result')} style={{ padding: "7px 13px", border: "1px solid var(--border)", borderRadius: "8px", background: "var(--bg-card)", color: "var(--text)", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>
-            ← Back to results
-          </button>
           <button type="button" onClick={() => navigate('/scholarships')} style={{ padding: "7px 13px", border: "1px solid var(--border)", borderRadius: "8px", background: "var(--bg-card)", color: "var(--text)", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>
             Scholarship Finder
           </button>

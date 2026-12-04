@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import supabase from "../lib/supabase";
 import { readUserProfile, readUserQuizData } from "../data/userData";
@@ -110,7 +109,6 @@ function getRelevantFields(profile, quizScores) {
 }
 
 function ScholarshipFinder() {
-  const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [scholarships, setScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -342,20 +340,6 @@ function ScholarshipFinder() {
   return (
     <div className="scholarship-page">
       <div className="scholarship-header">
-        <button
-          type="button"
-          className="scholarship-back-btn"
-          aria-label="Go back"
-          title="Back"
-          // Opened directly (no history) → go to the results page.
-          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/result"))}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back</span>
-        </button>
         <h1 className="scholarship-title"><span style={{ fontSize: "44px" }}>🎓</span>Scholarship Finder</h1>
         <p className="scholarship-subtitle">Find scholarships based on your academic background, marks, and interests.</p>
       </div>
