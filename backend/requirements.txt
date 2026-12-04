@@ -10,3 +10,5 @@ PyJWT[crypto]>=2.8.0
 cryptography>=42.0.0
 requests>=2.31.0
 urllib3>=2.0.0
+anthropic>=2.17.0
+google-genai>=3.7.0

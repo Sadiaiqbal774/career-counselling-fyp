@@ -26,6 +26,10 @@ try:
     from chatbot_engine import chatbot_engine
 except Exception:
     chatbot_engine = None
+try:
+    import chat_llm
+except Exception:
+    chat_llm = None
 
 from cleaned_universities import cleaned_program_rows, program_key
 from university_websites import is_official_link, official_domain, official_university_website
@@ -3110,10 +3114,169 @@ def admin_program(university_id, program_id):
     return jsonify({"program": programs[program_index]}), 200
 
 
+# ---- Chatbot search tools: the LLM (Gemini or Claude) answers from the same data the recommender uses ----
+CHAT_PROGRAM_ALIASES = {
+    "cs": "computer science", "se": "software engineering", "ai": "artificial intelligence",
+    "it": "information technology", "ee": "electrical engineering", "me": "mechanical engineering",
+    "doctor": "mbbs", "medical": "mbbs", "dentist": "bds", "pharmacy": "pharm",
+}
+CHAT_STOP_WORDS = {"bs", "b", "in", "of", "and", "the", "degree", "program", "programs", "&"}
+
+
+def _chat_terms(text):
+    text = str(text or "").lower().strip()
+    text = CHAT_PROGRAM_ALIASES.get(text, text)
+    words = re.findall(r"[a-z0-9]+", text)
+    return [CHAT_PROGRAM_ALIASES.get(w, w) for w in words if w not in CHAT_STOP_WORDS]
+
+
+def _chat_marks(value):
+    try:
+        marks = float(value)
+    except (TypeError, ValueError):
+        return None
+    return marks if 0 <= marks <= 100 else None
+
+
+def chat_search_universities(args):
+    df = load_university_programs_df()
+    city = str(args.get("city") or "").strip()
+    if city:
+        df = apply_campus_city(df, city)
+        df = df[df["city_norm"].astype(str).str.lower().str.contains(city.lower(), regex=False)]
+
+    program_terms = _chat_terms(args.get("program"))
+    if program_terms:
+        program_text = df["program"].astype(str).str.lower()
+        mask = pd.Series(True, index=df.index)
+        for term in program_terms:
+            mask &= program_text.str.contains(term, regex=False)
+        df = df[mask]
+
+    university = str(args.get("university") or "").strip().lower()
+    if university:
+        names = df["university"].astype(str).str.lower()
+        keys = [key for pattern, key in SCHOLARSHIP_UNI_ALIASES if re.search(pattern, university)]
+        mask = names.str.contains(university, regex=False)
+        for key in keys:
+            mask |= names.str.contains(key, regex=False)
+        df = df[mask]
+
+    marks = _chat_marks(args.get("marks"))
+    if marks is not None:
+        df = df[df["eligibility_pct"].isna() | (df["eligibility_pct"] <= marks)]
+    # Highest listed merit first: with marks given, these are the strongest options in reach.
+    df = df.sort_values("eligibility_pct", ascending=False, na_position="last")
+
+    total = int(len(df))
+    rows, links, linked = [], [], set()
+    for record in df.head(15).to_dict("records"):
+        name = record.get("university", "")
+        merit = record.get("eligibility_pct")
+        website = university_link(name, record.get("url", ""))
+        rows.append({
+            "university": name,
+            "program": record.get("program", ""),
+            "city": record.get("city_norm", ""),
+            "minimum_marks_pct": None if merit is None or pd.isna(merit) else round(float(merit), 1),
+            "official_website": website,
+        })
+        if name not in linked and len(linked) < 3 and website:
+            linked.add(name)
+            links.append({"label": f"{name} website", "link": website})
+    if total:
+        links.append({"label": "University Recommender", "link": "/university-recommender"})
+    return {"total_matches": total, "shown": rows}, links
+
+
+def chat_search_scholarships(args):
+    df = load_scholarships_df()
+    text = (df["name"].astype(str) + " " + df["provider"].astype(str) + " " + df["basis"].astype(str)
+            + " " + df["eligibility_raw"].astype(str) + " " + df["coverage"].astype(str)).str.lower()
+    terms = _chat_terms(args.get("keywords"))
+    if terms:
+        mask = pd.Series(True, index=df.index)
+        for term in terms:
+            mask &= text.str.contains(term, regex=False)
+        if not mask.any():  # no scholarship has every word: fall back to any of them
+            mask = pd.Series(False, index=df.index)
+            for term in terms:
+                mask |= text.str.contains(term, regex=False)
+        df = df[mask]
+
+    place = str(args.get("province_or_city") or "").strip()
+    if place:
+        province = CITY_PROVINCE.get(place.lower(), place)
+        provinces = df["provinces"].astype(str).str.lower()
+        df = df[provinces.str.contains(province.lower(), regex=False)
+                | provinces.str.contains("federal|national|all|pakistan", regex=True)
+                | (provinces.str.strip() == "")]
+
+    marks = _chat_marks(args.get("marks"))
+    if marks is not None:
+        df = df[df["min_merit_pct"].isna() | (df["min_merit_pct"] <= marks)]
+
+    total = int(len(df))
+    rows, links = [], []
+    for record in df.head(10).to_dict("records"):
+        merit = record.get("min_merit_pct")
+        apply_link = normalize_scholarship_url(record.get("source_url"), record.get("name"), record.get("provider"))
+        rows.append({
+            "name": record.get("name", ""),
+            "provider": record.get("provider", ""),
+            "provinces": record.get("provinces", ""),
+            "basis": record.get("basis", ""),
+            "minimum_marks_pct": None if merit is None or pd.isna(merit) else round(float(merit), 1),
+            "coverage": str(record.get("coverage", ""))[:300],
+            "eligibility": str(record.get("eligibility_raw", ""))[:400],
+            "apply_link": apply_link,
+        })
+        if len(links) < 2 and apply_link and "google.com/search" not in apply_link:
+            links.append({"label": f"Apply: {record.get('name', '')}"[:60], "link": apply_link})
+    if total:
+        links.append({"label": "Scholarship Finder", "link": "/scholarships"})
+    return {"total_matches": total, "shown": rows}, links
+
+
+def chat_student_context(user_id, payload_context):
+    """One line about the student for the LLM: saved recommender inputs and the quiz field."""
+    parts = []
+    if user_id:
+        saved = (load_user_data(user_id) or {}).get("recommender") or {}
+        form = saved.get("form") if isinstance(saved.get("form"), dict) else {}
+        result = saved.get("result") if isinstance(saved.get("result"), dict) else {}
+        for label, key in (("background", "Background"), ("intermediate marks %", "Marks"), ("city", "City")):
+            value = str(form.get(key) or "").strip()
+            if value:
+                parts.append(f"{label}: {value[:60]}")
+        career = str(result.get("predicted_career") or "").strip()
+        field = str(result.get("predicted_field") or "").strip()
+        if career or field:
+            parts.append(f"University Recommender suggested: {career or field}{f' ({field})' if career and field else ''}")
+    if isinstance(payload_context, dict):
+        fields = payload_context.get("quizTopFields")
+        if isinstance(fields, list):
+            names = [str(f)[:40] for f in fields if str(f).strip()][:3]
+            if names:
+                parts.append("career quiz top field: " + ", ".join(names))
+    return "; ".join(parts)
+
+
+def chat_admin_notes(records):
+    notes = []
+    for record in records or []:
+        keyword = str(record.get("keyword") or "").strip()
+        response = str(record.get("response") or "").strip()
+        if keyword and response:
+            notes.append({"keyword": keyword[:200], "response": response[:600]})
+    return notes[:30]
+
+
 @app.route("/api/chat", methods=["POST"])
+@limiter.limit("20 per minute")
 def ai_chat_query():
     payload = request.get_json(silent=True) or {}
-    message = str(payload.get("message", "")).strip()
+    message = str(payload.get("message", "")).strip()[:2000]
     user_id = payload.get("userId")
     user_name = payload.get("userName")
     user_email = payload.get("userEmail")
@@ -3125,15 +3288,20 @@ def ai_chat_query():
     records = load_json_records("chatbot-responses") or []
     norm = message.lower().strip()
     clean_norm = re.sub(r"[^\w\s]", " ", norm)
+    use_llm = chat_llm is not None and chat_llm.is_enabled()
     matched_admin = None
     for r in records:
         raw_kws = [k.strip().lower() for k in (r.get("keyword") or "").split(",") if k.strip()]
         for kw in raw_kws:
             if not kw:
                 continue
-            if kw == norm:
+            if kw == norm or kw == clean_norm.strip():
                 matched_admin = r
                 break
+            # With the LLM on, a keyword inside a longer question ("which universities for CS
+            # in Lahore?") goes to the LLM; the admin's answer is still given to it as a note.
+            if use_llm:
+                continue
             pattern = r"\b" + re.escape(kw) + r"\b"
             if re.search(pattern, norm) or re.search(pattern, clean_norm):
                 matched_admin = r
@@ -3141,7 +3309,27 @@ def ai_chat_query():
         if matched_admin:
             break
 
-    if matched_admin and matched_admin.get("response"):
+    llm_result = None
+    if use_llm and not (matched_admin and matched_admin.get("response")):
+        claims, _token = get_authenticated_user()
+        signed_in_id = claims.get("sub") if claims else None
+        try:
+            llm_result = chat_llm.answer(
+                message,
+                payload.get("history"),
+                chat_student_context(signed_in_id, payload.get("context")),
+                chat_search_universities,
+                chat_search_scholarships,
+                admin_notes=chat_admin_notes(records),
+            )
+            llm_result.update({"confidence": 1.0, "matchedTopic": chat_llm.provider() or "llm"})
+        except Exception as exc:
+            print(f"LLM chat failed, using the rule-based engine: {type(exc).__name__}: {exc}")
+            llm_result = None
+
+    if llm_result:
+        result = llm_result
+    elif matched_admin and matched_admin.get("response"):
         reply = matched_admin.get("response")
         links = []
         if matched_admin.get("link"):

@@ -264,13 +264,6 @@ function getUserDisplayName(record, users = []) {
   return 'Registered Student';
 }
 
-function scholarshipSummary(record) {
-  const details = [];
-  if (record.min_merit_pct !== null && record.min_merit_pct !== undefined && record.min_merit_pct !== '') details.push(`Min merit: ${record.min_merit_pct}%`);
-  if (record.income_cap_pkr !== null && record.income_cap_pkr !== undefined && record.income_cap_pkr !== '') details.push(`Income cap: PKR ${record.income_cap_pkr}`);
-  return details.join(' · ') || record.eligibility_raw || record.coverage || '';
-}
-
 function scholarshipBasisLabel(basis) {
   const normalized = String(basis || '').trim().toLowerCase().replace(/\s+/g, ' ');
   if (normalized === 'merit-based' || normalized === 'merit') return 'Merit';
@@ -4891,19 +4884,9 @@ function AdminDashboard() {
                       <div className="admin-grid-card__header admin-university-card__header">
                         <UniversityLogo name={displayName(record)} src={record.logo_url} size={52} />
                         <div className="admin-university-card__heading">
-                        <div className="admin-grid-card__badge-row">
-                          <span className="admin-card-chip admin-card-chip--location">
-                            📍 {record.City || record.city || 'City N/A'}{record.Province || record.province ? `, ${record.Province || record.province}` : ''}
-                          </span>
-                          {(record.Sector || record.sector) && (
-                            <StatusPill tone={sectorTone(record.Sector || record.sector)}>
-                              {record.Sector || record.sector}
-                            </StatusPill>
-                          )}
-                        </div>
-                        <h3 className="admin-grid-card__title" title={displayName(record)}>
-                          <Link to={`/admin/universities/${record.id}`}>{displayName(record)}</Link>
-                        </h3>
+                          <h3 className="admin-grid-card__title" title={displayName(record)}>
+                            <Link to={`/admin/universities/${record.id}`}>{displayName(record)}</Link>
+                          </h3>
                         </div>
                       </div>
 
@@ -4932,6 +4915,18 @@ function AdminDashboard() {
                           </div>
                         ) : (
                           <p className="admin-grid-card__empty-programs">No degree programs recorded</p>
+                        )}
+                      </div>
+
+                      {/* Location sits at the bottom so a long address never pushes the name down. */}
+                      <div className="admin-university-card__meta">
+                        <span className="admin-card-chip admin-card-chip--location" title={`${record.City || record.city || ''}${record.Province || record.province ? `, ${record.Province || record.province}` : ''}`}>
+                          📍 {record.City || record.city || 'City N/A'}{record.Province || record.province ? `, ${record.Province || record.province}` : ''}
+                        </span>
+                        {(record.Sector || record.sector) && (
+                          <StatusPill tone={sectorTone(record.Sector || record.sector)}>
+                            {record.Sector || record.sector}
+                          </StatusPill>
                         )}
                       </div>
 
@@ -4970,58 +4965,52 @@ function AdminDashboard() {
                   ))}
                 </div>
               ) : activeResource === 'scholarships' ? (
-                <div className="admin-cards-grid">
+                <div className="admin-cards-grid admin-cards-grid--equal">
                   {pagedRecords.map((record) => (
-                    <div className="admin-grid-card admin-scholarship-card" key={record.id}>
-                      <div className="admin-grid-card__header">
-                        <div className="admin-grid-card__badge-row">
-                          <span className="admin-card-chip admin-card-chip--provider">
-                            {record.provider_type || 'Scholarship'}
-                          </span>
-                          {record.basis && (
-                            <StatusPill tone={basisTone(record.basis)}>
-                              {scholarshipBasisLabel(record.basis)}
-                            </StatusPill>
-                          )}
+                    <div className="admin-grid-card admin-university-card admin-scholarship-card" key={record.id}>
+                      <div className="admin-grid-card__header admin-university-card__header">
+                        <span className="admin-scholarship-card__icon" aria-hidden="true">🎓</span>
+                        <div className="admin-university-card__heading">
+                          <h3 className="admin-grid-card__title admin-scholarship-card__title">{displayName(record)}</h3>
+                          <p className="admin-scholarship-card__provider">{record.provider || 'Provider not specified'}</p>
                         </div>
-                        <h3 className="admin-grid-card__title" title={displayName(record)}>
-                          {displayName(record)}
-                        </h3>
-                        <p className="admin-grid-card__provider">
-                          🏢 {record.provider || 'Provider not specified'}
-                        </p>
                       </div>
 
                       <div className="admin-grid-card__body">
-                        <div className="admin-grid-card__meta-list">
-                          {record.min_merit_pct && (
-                            <div className="admin-grid-card__meta-item">
-                              <span className="admin-grid-card__meta-label">🎓 Min Merit:</span>
-                              <span className="admin-grid-card__meta-val">{record.min_merit_pct}%</span>
-                            </div>
-                          )}
-                          {record.income_cap_pkr && (
-                            <div className="admin-grid-card__meta-item">
-                              <span className="admin-grid-card__meta-label">💰 Income Cap:</span>
-                              <span className="admin-grid-card__meta-val">PKR {Number(record.income_cap_pkr).toLocaleString()}</span>
-                            </div>
-                          )}
-                          {record.provinces && (
-                            <div className="admin-grid-card__meta-item">
-                              <span className="admin-grid-card__meta-label">📍 Provinces:</span>
-                              <span className="admin-grid-card__meta-val">{record.provinces}</span>
-                            </div>
-                          )}
+                        <dl className="admin-scholarship-card__facts">
+                          <div>
+                            <dt>Min. merit</dt>
+                            <dd>{record.min_merit_pct ? `${record.min_merit_pct}%` : 'Not set'}</dd>
+                          </div>
+                          <div>
+                            <dt>Income cap</dt>
+                            <dd>{record.income_cap_pkr ? `PKR ${Number(record.income_cap_pkr).toLocaleString()}` : 'None'}</dd>
+                          </div>
                           {record.coverage && (
-                            <div className="admin-grid-card__meta-item">
-                              <span className="admin-grid-card__meta-label">🎁 Coverage:</span>
-                              <span className="admin-grid-card__meta-val">{record.coverage}</span>
+                            <div className="admin-scholarship-card__fact--wide">
+                              <dt>Coverage</dt>
+                              <dd>{record.coverage}</dd>
                             </div>
                           )}
                           {record.eligibility_raw && !record.min_merit_pct && (
-                            <p className="admin-grid-card__eligibility">📋 {record.eligibility_raw}</p>
+                            <div className="admin-scholarship-card__fact--wide">
+                              <dt>Eligibility</dt>
+                              <dd>{record.eligibility_raw}</dd>
+                            </div>
                           )}
-                        </div>
+                        </dl>
+                      </div>
+
+                      <div className="admin-university-card__meta">
+                        <span className="admin-card-chip admin-card-chip--location">
+                          📍 {record.provinces || 'All provinces'}
+                        </span>
+                        <span className="admin-card-chip admin-card-chip--provider">{record.provider_type || 'Scholarship'}</span>
+                        {record.basis && (
+                          <StatusPill tone={basisTone(record.basis)}>
+                            {scholarshipBasisLabel(record.basis)}
+                          </StatusPill>
+                        )}
                       </div>
 
                       <div className="admin-grid-card__footer">
@@ -5032,7 +5021,7 @@ function AdminDashboard() {
                             rel="noopener noreferrer"
                             className="admin-card-link"
                           >
-                            Apply Link ↗
+                            Apply link ↗
                           </a>
                         ) : <span />}
                         <div className="admin-grid-card__actions">
@@ -5059,27 +5048,34 @@ function AdminDashboard() {
                 pagedRecords.map((record) => (
                   <div className="admin-record" key={record.id} style={{ alignItems: 'center', padding: '16px 12px' }}>
                     <div className="admin-record__content" style={{ flex: '1 1 auto' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                      <div
+                        className={activeResource === 'quiz-questions' ? 'admin-quiz-row' : undefined}
+                        style={activeResource === 'quiz-questions' ? undefined : { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}
+                      >
                         {activeResource === 'quiz-questions' && (
                           <>
-                            <StatusPill tone={record.quizType === 'general' ? 'public' : 'private'}>
-                              {record.quizType === 'general' ? 'General Quiz' : 'Specific Quiz'}
-                            </StatusPill>
-                            <span className="admin-card-chip">{record.category}</span>
+                            <span className="admin-quiz-row__type">
+                              <StatusPill tone={record.quizType === 'general' ? 'public' : 'private'}>
+                                {record.quizType === 'general' ? 'General Quiz' : 'Specific Quiz'}
+                              </StatusPill>
+                            </span>
+                            <span className="admin-quiz-row__category">
+                              <span className="admin-card-chip">{record.category}</span>
+                            </span>
                           </>
                         )}
                         <p className="admin-record__title" style={{ margin: 0, fontWeight: 700 }}>{displayName(record)}</p>
+                        {activeResource === 'quiz-questions' && Array.isArray(record.options) && (
+                          <p className="admin-record__meta admin-quiz-row__options">
+                            {record.options.map((o) => `${o.label} (${o.points} pts)`).join(' · ')}
+                          </p>
+                        )}
                       </div>
                       {activeResource === 'eligibility' && record.description && (
                         <p className="admin-record__meta" style={{ marginTop: '6px', color: 'var(--ink-muted)' }}>{record.description}</p>
                       )}
                       {activeResource === 'chatbot-responses' && record.response && (
                         <p className="admin-record__meta" style={{ marginTop: '6px', whiteSpace: 'pre-wrap' }}>{record.response}</p>
-                      )}
-                      {activeResource === 'quiz-questions' && Array.isArray(record.options) && (
-                        <p className="admin-record__meta" style={{ marginTop: '6px', color: 'var(--ink-muted)' }}>
-                          {record.options.map((o) => `${o.label} (${o.points} pts)`).join(' · ')}
-                        </p>
                       )}
                     </div>
                     <div className="admin-record__actions" style={{ display: 'flex', gap: '8px' }}>

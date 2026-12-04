@@ -11,6 +11,7 @@ import {
   useUserCloudData,
 } from "../data/bookmarkData";
 import { formatApplyUrl } from "./ScholarshipFinder";
+import UniversityLogo from "../components/UniversityLogo";
 
 // Known official homepages for Pakistani universities to prevent 404 / Document not found errors
 const KNOWN_UNIVERSITY_DOMAINS = {
@@ -388,7 +389,24 @@ globalStyle.textContent = `
   }
   .uni-card:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(100,60,20,.10); }
   .uni-card .uni-links { margin-top: auto; }
-  .uni-card h4 { font-family: var(--font-head); font-size: 16px; color: var(--accent-dk); margin-bottom: 10px; margin-right: 45px; }
+  .uni-card h4 { font-family: var(--font-head); font-size: 16.5px; line-height: 1.3; color: var(--accent-dk); margin: 0; }
+  .uni-card { border-top: 4px solid var(--accent); gap: 10px; }
+  .uni-card-head { display: flex; align-items: center; gap: 14px; }
+  .uni-card-title { flex: 1; min-width: 0; }
+  .uni-card-sub { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+  .uni-card .rank-badge { position: static; flex-shrink: 0; align-self: flex-start; }
+  .uni-tag--program { background: #f3ece4; color: var(--text); font-weight: 600; }
+  .uni-tag--exact { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; font-weight: 600; }
+  .uni-tag--broader { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
+  .uni-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .uni-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .uni-stat-box span { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+  .uni-stat-box strong { font-size: 16px; color: var(--text); }
+  .uni-also { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+  .uni-also strong { color: var(--text); }
+  .uni-link--main { flex: 1; text-align: center; padding: 9px 14px; background: linear-gradient(135deg, #8c6020 0%, #674718 100%) !important; color: #fff !important; }
+  .uni-save-btn { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text); }
+  .uni-save-btn.is-saved { border-color: var(--accent); background: var(--accent-lt); color: var(--accent-dk); }
   
   .rank-badge {
     position: absolute;
@@ -580,10 +598,16 @@ globalStyle.textContent = `
   .recommender-tabs {
     display: flex;
     gap: 8px;
-    margin: 14px 0 16px;
-    background: rgba(0,0,0,0.04);
+    margin: 0 0 16px;
+    background: var(--bg-card, #fff);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(62,39,35,.06);
     padding: 4px;
     border-radius: 10px;
+    /* The filter stays on top while the results scroll. */
+    position: sticky;
+    top: 0;
+    z-index: 5;
   }
   .recommender-tab-btn {
     flex: 1;
@@ -1221,6 +1245,37 @@ function UniversityRecommender() {
         {/* Results */}
         {result && (
           <div>
+            {/* Filter first: All matches / Universities / Scholarships */}
+            {(() => {
+              const uniCount = result.universities ? result.universities.length : 0;
+              const schCount = (result.pakistan_scholarships?.length || 0) + (result.international_scholarships?.length || 0);
+              return (
+                <div className="recommender-tabs">
+                  <button
+                    type="button"
+                    className={`recommender-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('all')}
+                  >
+                    ✨ All Matches ({uniCount + schCount})
+                  </button>
+                  <button
+                    type="button"
+                    className={`recommender-tab-btn ${activeTab === 'universities' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('universities')}
+                  >
+                    🏛️ Universities ({uniCount})
+                  </button>
+                  <button
+                    type="button"
+                    className={`recommender-tab-btn ${activeTab === 'scholarships' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('scholarships')}
+                  >
+                    🎓 Scholarships ({schCount})
+                  </button>
+                </div>
+              );
+            })()}
+
             {/* Career Card */}
             <div className="career-header">
               {(() => {
@@ -1266,37 +1321,6 @@ function UniversityRecommender() {
               })()}
             </div>
 
-            {/* Recommendation Type Tabs */}
-            {(() => {
-              const uniCount = result.universities ? result.universities.length : 0;
-              const schCount = (result.pakistan_scholarships?.length || 0) + (result.international_scholarships?.length || 0);
-              return (
-                <div className="recommender-tabs">
-                  <button
-                    type="button"
-                    className={`recommender-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('all')}
-                  >
-                    ✨ All Matches ({uniCount + schCount})
-                  </button>
-                  <button
-                    type="button"
-                    className={`recommender-tab-btn ${activeTab === 'universities' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('universities')}
-                  >
-                    🏛️ Universities ({uniCount})
-                  </button>
-                  <button
-                    type="button"
-                    className={`recommender-tab-btn ${activeTab === 'scholarships' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('scholarships')}
-                  >
-                    🎓 Scholarships ({schCount})
-                  </button>
-                </div>
-              );
-            })()}
-
             {/* Universities Section */}
             {(activeTab === 'all' || activeTab === 'universities') && result.universities && result.universities.length > 0 && (() => {
               // eslint-disable-next-line no-unused-expressions
@@ -1315,136 +1339,85 @@ function UniversityRecommender() {
                     const isSaved = isUniSaved(uni);
                     return (
                       <div className="uni-card" key={i}>
-                        <div className="rank-badge">#{i + 1}</div>
-
-                        <h4>{uni.University}</h4>
-
-                        <div className="uni-meta">
-                          <span className="uni-tag">{uni.Program}</span>
-                          <span className="uni-tag">{uni.City}</span>
-                          <span
-                            className="uni-tag"
-                            style={{
-                              background: uni.is_broader_match ? "#fef3c7" : "#e0f2fe",
-                              color: uni.is_broader_match ? "#92400e" : "#075985",
-                              border: uni.is_broader_match ? "1px solid #fcd34d" : "1px solid #bae6fd",
-                              fontWeight: 600,
-                            }}
-                          >
-                            {uni.match_label || (uni.is_broader_match ? "Broader field match" : "Exact career match")}
-                          </span>
-
-                          <span
-                            className={`eligible-badge ${uni.eligibility === "Eligible"
-                                ? "yes"
-                                : uni.eligibility === "Not Eligible"
-                                  ? "no"
-                                  : "unknown"
-                              }`}
-                          >
-                            {uni.eligibility === "Eligible"
-                              ? "✓ Eligible"
-                              : uni.eligibility === "Not Eligible"
-                                ? "✗ Not Eligible"
-                                : "Merit not confirmed"}
-                          </span>
-                        </div>
-
-                        <div className="marks-row">
-                          <span>
-                            <strong>Your Marks:</strong>{" "}
-                            {uni.your_marks}%
-                          </span>
-
-                          <span>•</span>
-
-                          <span>
-                            <strong>Required Merit:</strong>{" "}
-                            {uni.Merit ? `${uni.Merit}%` : "Not confirmed"}
-                          </span>
-                        </div>
-
-                        {/* Eligibility Progress Bar */}
-                        {uni.your_marks && uni.Merit && (
-                          <>
-                            <div className="merit-meter">
-                              <div
-                                className="merit-fill"
-                                style={{
-                                  width: `${Math.min(
-                                    (uni.your_marks / uni.Merit) * 100,
-                                    100
-                                  )}%`,
-                                }}
-                              />
-                            </div>
-
-                            <p className="merit-label">
-                              {uni.your_marks >= uni.Merit
-                                ? "✓ Above merit requirement"
-                                : `${Math.round(
-                                  uni.Merit - uni.your_marks
-                                )} points needed`}
-                            </p>
-                          </>
-                        )}
-
-                        {uni.other_programs && uni.other_programs.length > 0 && (
-                          <p style={{ fontSize: "13px", color: "var(--text-muted)", marginTop: "6px" }}>
-                            <strong style={{ color: "var(--text)" }}>Also offers:</strong>{" "}
-                            {uni.other_programs.join(", ")}
-                          </p>
-                        )}
-
                         {(() => {
-                          const { websiteUrl, applyUrl } = formatUniversityLinks(
-                            uni.link,
-                            uni.University || uni.university || uni.name,
-                            uni.Program || uni.program || uni.degree_name
-                          );
+                          const name = uni.University || uni.university || uni.name;
+                          const { websiteUrl } = formatUniversityLinks(uni.link, name, uni.Program || uni.program || uni.degree_name);
+                          const isSearch = websiteUrl.includes("google.com/search");
+                          let logo = uni.logo || "";
+                          if (!logo && !isSearch) {
+                            try { logo = `https://www.google.com/s2/favicons?sz=128&domain=${new URL(websiteUrl).hostname}`; } catch { logo = ""; }
+                          }
+                          const eligibilityClass = uni.eligibility === "Eligible" ? "yes" : uni.eligibility === "Not Eligible" ? "no" : "unknown";
+                          const meritPct = uni.your_marks && uni.Merit ? Math.min((uni.your_marks / uni.Merit) * 100, 100) : null;
                           return (
-                            <div className="uni-links">
-                              <a
-                                href={websiteUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="uni-link primary"
-                              >
-                                Official Website
-                              </a>
+                            <>
+                              <div className="uni-card-head">
+                                <UniversityLogo name={name} src={logo} size={56} />
+                                <div className="uni-card-title">
+                                  <h4>{name}</h4>
+                                  <p className="uni-card-sub">📍 {uni.City}</p>
+                                </div>
+                                <div className="rank-badge" title={`Rank ${i + 1}`}>#{i + 1}</div>
+                              </div>
 
-                              <a
-                                href={applyUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="uni-link primary"
-                              >
-                                Apply Now →
-                              </a>
+                              <div className="uni-meta">
+                                <span className="uni-tag uni-tag--program">🎓 {uni.Program}</span>
+                                <span className={`uni-tag ${uni.is_broader_match ? "uni-tag--broader" : "uni-tag--exact"}`}>
+                                  {uni.match_label || (uni.is_broader_match ? "Broader field match" : "Exact career match")}
+                                </span>
+                                <span className={`eligible-badge ${eligibilityClass}`}>
+                                  {eligibilityClass === "yes" ? "✓ Eligible" : eligibilityClass === "no" ? "✗ Not Eligible" : "Merit not confirmed"}
+                                </span>
+                              </div>
 
-                              <button
-                                type="button"
-                                onClick={() => handleToggleUniBookmark(uni)}
-                                className="uni-link"
-                                style={{
-                                  border: isSaved ? "1.5px solid var(--accent)" : "1.5px solid var(--border)",
-                                  background: isSaved ? "var(--accent-lt)" : "var(--bg-card)",
-                                  color: isSaved ? "var(--accent-dk)" : "var(--text)",
-                                  fontWeight: 600,
-                                  cursor: "pointer",
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                  gap: "5px"
-                                }}
-                                title={isSaved ? "Remove from saved opportunities in profile" : "Save university to Profile"}
-                              >
-                                <span>{isSaved ? "★" : "☆"}</span>
-                                <span>{isSaved ? "Saved" : "Save"}</span>
-                              </button>
-                            </div>
+                              <div className="uni-stats">
+                                <div className="uni-stat-box">
+                                  <span>Your marks</span>
+                                  <strong>{uni.your_marks}%</strong>
+                                </div>
+                                <div className="uni-stat-box">
+                                  <span>Required merit</span>
+                                  <strong>{uni.Merit ? `${uni.Merit}%` : "Not confirmed"}</strong>
+                                </div>
+                              </div>
+
+                              {meritPct != null && (
+                                <>
+                                  <div className="merit-meter">
+                                    <div className="merit-fill" style={{ width: `${meritPct}%` }} />
+                                  </div>
+                                  <p className="merit-label">
+                                    {uni.your_marks >= uni.Merit
+                                      ? "✓ Above merit requirement"
+                                      : `${Math.round(uni.Merit - uni.your_marks)} points needed`}
+                                  </p>
+                                </>
+                              )}
+
+                              {uni.other_programs && uni.other_programs.length > 0 && (
+                                <p className="uni-also">
+                                  <strong>Also offers:</strong> {uni.other_programs.join(", ")}
+                                </p>
+                              )}
+
+                              <div className="uni-links">
+                                <a href={websiteUrl} target="_blank" rel="noreferrer" className="uni-link primary uni-link--main">
+                                  {isSearch ? "Find official website ↗" : "Official website & admissions ↗"}
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleUniBookmark(uni)}
+                                  className={`uni-link uni-save-btn${isSaved ? " is-saved" : ""}`}
+                                  aria-pressed={isSaved}
+                                  title={isSaved ? "Remove from saved opportunities" : "Save this university"}
+                                >
+                                  <span aria-hidden="true">{isSaved ? "★" : "☆"}</span>
+                                  {isSaved ? "Saved" : "Save"}
+                                </button>
+                              </div>
+                            </>
                           );
                         })()}
-
                       </div>
                     );
                   })}

@@ -92,6 +92,7 @@ function ChatbotWidget() {
   const listRef = useRef(null);
   const [draft, setDraft] = useState('');
   const [saveNotice, setSaveNotice] = useState('');
+  const [pending, setPending] = useState(false);
 
   const quizData = readUserQuizData(currentUser?.id);
   const hasCompletedQuiz = Boolean(quizData?.scores);
@@ -206,13 +207,14 @@ function ChatbotWidget() {
   const send = async (event) => {
     event.preventDefault();
     const text = draft.trim();
-    if (!text) return;
+    if (!text || pending) return;
 
     const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMsg = { sender: 'user', text, time: nowTime };
 
     setMessages((previous) => [...previous, userMsg]);
     setDraft('');
+    setPending(true);
 
     const token = await getAccessToken();
     const resolvedUserId = currentUser?.id || null;
@@ -238,6 +240,9 @@ function ChatbotWidget() {
         },
         body: JSON.stringify({
           message: text,
+          // Recent turns so the assistant can follow up on what was already said.
+          history: messages.slice(-12).map((m) => ({ sender: m.sender, text: m.text })),
+          context: { quizTopFields: quizData?.topCategories || [] },
           userId: resolvedUserId,
           userName: resolvedUserName || (resolvedUserId ? 'Student' : 'Visitor'),
           userEmail: resolvedUserEmail,
@@ -270,6 +275,7 @@ function ChatbotWidget() {
 
     const botMsg = { sender: 'bot', text: reply, links, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
     setMessages((previous) => [...previous, botMsg]);
+    setPending(false);
   };
 
   return (
@@ -317,20 +323,37 @@ function ChatbotWidget() {
                 {message.links && message.links.length > 0 && (
                   <div className="chatbot-message__links">
                     {message.links.map((item, i) => (
-                      <Link
-                        key={i}
-                        className="chatbot-message__link"
-                        to={item.link}
-                        onClick={() => setOpen(false)}
-                      >
-                        {item.label} →
-                      </Link>
+                      /^https?:\/\//i.test(item.link || '') ? (
+                        <a
+                          key={i}
+                          className="chatbot-message__link"
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.label} ↗
+                        </a>
+                      ) : (
+                        <Link
+                          key={i}
+                          className="chatbot-message__link"
+                          to={item.link}
+                          onClick={() => setOpen(false)}
+                        >
+                          {item.label} →
+                        </Link>
+                      )
                     ))}
                   </div>
                 )}
                 {message.time && <span className="chatbot-message__time">{message.time}</span>}
               </div>
             ))}
+            {pending && (
+              <div className="chatbot-message chatbot-message--bot chatbot-message--typing" aria-live="polite">
+                <div className="chatbot-message__text">Typing…</div>
+              </div>
+            )}
           </div>
           <form className="chatbot-panel__input" onSubmit={send}>
             <input
@@ -340,7 +363,7 @@ function ChatbotWidget() {
               placeholder="Type a message..."
               aria-label="Chat message"
             />
-            <button type="submit">Send</button>
+            <button type="submit" disabled={pending}>Send</button>
           </form>
         </div>
       )}

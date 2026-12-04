@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import useQuizQuestions from '../hooks/useQuizQuestions';
 import supabase from '../lib/supabase';
+import QuizStage from '../components/QuizStage';
 import {
   calculateQuizScores,
   getQuestionOptions,
@@ -11,6 +12,9 @@ import {
   userStorageKey,
 } from '../data/quizData';
 
+// Pause after an answer is picked, so the student sees it selected before the next MCQ.
+export const AUTO_NEXT_DELAY_MS = 350;
+
 function GeneralQuiz() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
@@ -18,6 +22,10 @@ function GeneralQuiz() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [errorMessage, setErrorMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const autoNextTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(autoNextTimer.current), []);
 
   useEffect(() => {
     if (generalQuestions.length > 0 && currentQuestionIndex >= generalQuestions.length) {
@@ -67,13 +75,23 @@ function GeneralQuiz() {
       [currentQuestion.id]: answer,
     }));
     setErrorMessage('');
+    clearTimeout(autoNextTimer.current);
+    // Picking an answer moves on by itself; the last question waits for the Finish arrow.
+    if (!isLastQuestion) {
+      const fromIndex = currentQuestionIndex;
+      autoNextTimer.current = setTimeout(() => {
+        setCurrentQuestionIndex((value) => (value === fromIndex ? value + 1 : value));
+      }, AUTO_NEXT_DELAY_MS);
+    }
   };
 
   const handleNext = async () => {
+    clearTimeout(autoNextTimer.current);
     if (!currentAnswer) {
       setErrorMessage('Please choose an answer before continuing.');
       return;
     }
+    if (submitting) return;
 
     const nextAnswers = {
       ...answers,
@@ -82,6 +100,7 @@ function GeneralQuiz() {
     const updatedScores = calculateQuizScores(generalQuestions, nextAnswers);
 
     if (isLastQuestion) {
+      setSubmitting(true);
       const topCategories = getTopTiedCategories(updatedScores);
       localStorage.setItem(userStorageKey(storageKeys.scores, currentUser?.id), JSON.stringify(updatedScores));
       localStorage.setItem(userStorageKey(storageKeys.topCategories, currentUser?.id), JSON.stringify(topCategories));
@@ -108,49 +127,51 @@ function GeneralQuiz() {
   };
 
   const handleBack = () => {
+    clearTimeout(autoNextTimer.current);
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex((value) => value - 1);
       setErrorMessage('');
-      return;
     }
-
-    navigate('/dashboard');
   };
 
   return (
     <main className="page-shell">
-      <section className="card quiz-card">
-        <div className="quiz-header">
-          <p className="eyebrow">General Interest Quiz</p>
-          <span className="progress-pill">{progressText}</span>
-        </div>
+      <QuizStage
+        onBack={handleBack}
+        onNext={handleNext}
+        backDisabled={currentQuestionIndex === 0}
+        nextDisabled={!currentAnswer || submitting}
+        nextLabel={isLastQuestion ? 'Finish Quiz' : 'Next Question'}
+        highlightNext={isLastQuestion}
+      >
+        <section className="card quiz-card">
+          <div className="quiz-header">
+            <p className="eyebrow">General Interest Quiz</p>
+            <span className="progress-pill">{progressText}</span>
+          </div>
 
-        <h2>{currentQuestion.text}</h2>
+          <h2>{currentQuestion.text}</h2>
 
-        <div className="option-grid">
-          {answerOptions.map((option) => (
-            <button
-              key={option.label}
-              type="button"
-              className={`option-button ${currentAnswer === option.label ? 'selected' : ''}`}
-              onClick={() => handleAnswerSelect(option.label)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
+          <div className="option-grid">
+            {answerOptions.map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                className={`option-button ${currentAnswer === option.label ? 'selected' : ''}`}
+                aria-pressed={currentAnswer === option.label}
+                onClick={() => handleAnswerSelect(option.label)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
 
-        {errorMessage ? <p className="error-text">{errorMessage}</p> : null}
-
-        <div className="button-row">
-          <button type="button" className="secondary-button" onClick={handleBack}>
-            Back
-          </button>
-          <button type="button" className="primary-button" onClick={handleNext}>
-            {isLastQuestion ? 'Finish Quiz' : 'Next Question'}
-          </button>
-        </div>
-      </section>
+          {errorMessage ? <p className="error-text">{errorMessage}</p> : null}
+          {isLastQuestion && currentAnswer ? (
+            <p className="quiz-finish-hint">Last question: press the arrow on the right to finish.</p>
+          ) : null}
+        </section>
+      </QuizStage>
     </main>
   );
 }

@@ -1,5 +1,7 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import supabase from '../lib/supabase';
+import QuizStage from '../components/QuizStage';
+import { AUTO_NEXT_DELAY_MS } from './GeneralQuiz';
 import { useAuth } from '../context/AuthContext';
 import useQuizQuestions from '../hooks/useQuizQuestions';
 import { useNavigate } from 'react-router-dom';
@@ -37,6 +39,9 @@ function SpecificQuiz() {
   const [tieChoices, setTieChoices] = useState(null);
   const [pendingScores, setPendingScores] = useState(null);
   const [saving, setSaving] = useState(false);
+  const autoNextTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(autoNextTimer.current), []);
 
   useEffect(() => {
     if (alreadyCompleted) navigate('/result', { replace: true });
@@ -208,13 +213,23 @@ function SpecificQuiz() {
   const handleAnswerSelect = (answer) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answer }));
     setErrorMessage('');
+    clearTimeout(autoNextTimer.current);
+    // Picking an answer moves on by itself; the last question waits for the See Result arrow.
+    if (!isLastQuestion) {
+      const fromIndex = currentQuestionIndex;
+      autoNextTimer.current = setTimeout(() => {
+        setCurrentQuestionIndex((v) => (v === fromIndex ? v + 1 : v));
+      }, AUTO_NEXT_DELAY_MS);
+    }
   };
 
   const handleNext = async () => {
+    clearTimeout(autoNextTimer.current);
     if (!currentAnswer) {
       setErrorMessage('Please choose an answer before continuing.');
       return;
     }
+    if (saving) return;
 
     const nextAnswers = { ...answers, [currentQuestion.id]: currentAnswer };
 
@@ -244,17 +259,25 @@ function SpecificQuiz() {
     setErrorMessage('');
   };
 
+  // The General Quiz is already scored and saved, so Back stops at the first Specific question.
   const handleBack = () => {
+    clearTimeout(autoNextTimer.current);
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex((v) => v - 1);
       setErrorMessage('');
-      return;
     }
-    navigate('/general-quiz');
   };
 
   return (
     <main className="page-shell">
+      <QuizStage
+        onBack={handleBack}
+        onNext={handleNext}
+        backDisabled={currentQuestionIndex === 0}
+        nextDisabled={!currentAnswer || saving}
+        nextLabel={isLastQuestion ? 'See Result' : 'Next Question'}
+        highlightNext={isLastQuestion}
+      >
       <section className="card quiz-card">
         <div className="quiz-header">
           <p className="eyebrow">Specific Quiz</p>
@@ -276,6 +299,7 @@ function SpecificQuiz() {
               key={option.label}
               type="button"
               className={`option-button ${currentAnswer === option.label ? 'selected' : ''}`}
+              aria-pressed={currentAnswer === option.label}
               onClick={() => handleAnswerSelect(option.label)}
             >
               {option.label}
@@ -284,16 +308,11 @@ function SpecificQuiz() {
         </div>
 
         {errorMessage ? <p className="error-text">{errorMessage}</p> : null}
-
-        <div className="button-row">
-          <button type="button" className="secondary-button" onClick={handleBack}>
-            Back
-          </button>
-          <button type="button" className="primary-button" onClick={handleNext}>
-            {isLastQuestion ? 'See Result' : 'Next Question'}
-          </button>
-        </div>
+        {isLastQuestion && currentAnswer ? (
+          <p className="quiz-finish-hint">Last question: press the arrow on the right to see your result.</p>
+        ) : null}
       </section>
+      </QuizStage>
     </main>
   );
 }

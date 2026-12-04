@@ -3967,3 +3967,139 @@ button.admin-program-chip--more:hover {
   min-width: 0;
   text-decoration: none;
 }
+
+/* Location / sector row at the bottom of university and scholarship cards. */
+.admin-university-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed #eadfd3;
+}
+
+.admin-university-card__meta .admin-card-chip--location {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+/* Scholarship cards: same look as university cards, full text, every card the same size. */
+.admin-cards-grid--equal {
+  grid-auto-rows: 1fr;
+}
+
+.admin-scholarship-card__icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #fdf1e2 0%, #f3dcc0 100%);
+  border: 1px solid #eadfd3;
+}
+
+.admin-scholarship-card .admin-grid-card__title.admin-scholarship-card__title {
+  display: block;
+  min-height: 0;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.admin-scholarship-card__provider {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #6b5a4d;
+  overflow-wrap: anywhere;
+}
+
+.admin-scholarship-card__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.admin-scholarship-card__facts > div {
+  background: #faf6f1;
+  border: 1px solid #efe4d8;
+  border-radius: 10px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.admin-scholarship-card__facts .admin-scholarship-card__fact--wide {
+  grid-column: 1 / -1;
+}
+
+.admin-scholarship-card__facts dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9a7b5f;
+  margin-bottom: 2px;
+}
+
+.admin-scholarship-card__facts dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #3e2723;
+  overflow-wrap: anywhere;
+}
+
+/* Quiz questions: type and category in fixed columns so every question starts at the same place. */
+.admin-quiz-row {
+  display: grid;
+  grid-template-columns: 118px 130px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: center;
+}
+
+.admin-quiz-row__type,
+.admin-quiz-row__category {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.admin-quiz-row__category .admin-card-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-quiz-row .admin-record__title {
+  grid-column: 3;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.admin-quiz-row__options {
+  grid-column: 3;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 720px) {
+  .admin-quiz-row {
+    grid-template-columns: auto auto 1fr;
+  }
+  .admin-quiz-row .admin-record__title,
+  .admin-quiz-row__options {
+    grid-column: 1 / -1;
+  }
+}
+
+html.dark-mode .admin-scholarship-card__facts > div { background: #2b221c; border-color: #3d2f26; }
+html.dark-mode .admin-scholarship-card__facts dd { color: #f7efe7; }
+html.dark-mode .admin-scholarship-card__provider { color: #cbb9a8; }
