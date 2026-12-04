@@ -3914,3 +3914,56 @@ button.admin-program-chip--more:hover {
     font-size: 0.68rem;
   }
 }
+
+/* University cards: logo beside the name, top accent, no forced empty space. */
+.admin-university-card {
+  min-height: 0;
+  border-top: 4px solid #c17b3f;
+  gap: 14px;
+}
+
+.admin-university-card .admin-grid-card__header.admin-university-card__header {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 0;
+}
+
+.admin-university-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-university-card .admin-grid-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.admin-university-card .admin-grid-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-university-card .admin-grid-card__title a:hover {
+  color: #8c6020;
+  text-decoration: underline;
+}
+
+.admin-university-card .admin-grid-card__body {
+  min-height: 0;
+  flex: 1;
+}
+
+.admin-university-card .admin-grid-card__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-university-card .admin-grid-card__actions .admin-action {
+  min-width: 0;
+  text-decoration: none;
+}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { exportElementToPdf } from '../utils/pdfExport';
 import { useNavigate } from 'react-router-dom';
 import { getAdminAccessToken, refreshAdminAccessToken, clearAdminSession } from '../lib/supabase';
+import UniversityLogo from '../components/UniversityLogo';
 import './AdminDashboard.css';
 
 const API_URL = (() => {
@@ -4887,7 +4888,9 @@ function AdminDashboard() {
                 <div className="admin-cards-grid">
                   {pagedRecords.map((record) => (
                     <div className="admin-grid-card admin-university-card" key={record.id}>
-                      <div className="admin-grid-card__header">
+                      <div className="admin-grid-card__header admin-university-card__header">
+                        <UniversityLogo name={displayName(record)} src={record.logo_url} size={52} />
+                        <div className="admin-university-card__heading">
                         <div className="admin-grid-card__badge-row">
                           <span className="admin-card-chip admin-card-chip--location">
                             📍 {record.City || record.city || 'City N/A'}{record.Province || record.province ? `, ${record.Province || record.province}` : ''}
@@ -4901,6 +4904,7 @@ function AdminDashboard() {
                         <h3 className="admin-grid-card__title" title={displayName(record)}>
                           <Link to={`/admin/universities/${record.id}`}>{displayName(record)}</Link>
                         </h3>
+                        </div>
                       </div>
 
                       <div className="admin-grid-card__body">
@@ -4932,17 +4936,20 @@ function AdminDashboard() {
                       </div>
 
                       <div className="admin-grid-card__footer">
-                        {(record.Website || record.website || record.website_url) ? (
+                        {(record.official_website || record.Website || record.website || record.website_url) ? (
                           <a
-                            href={normalizeUrl(record.Website || record.website || record.website_url)}
+                            href={record.official_website || normalizeUrl(record.Website || record.website || record.website_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="admin-card-link"
                           >
-                            Website ↗
+                            Official website ↗
                           </a>
                         ) : <span />}
                         <div className="admin-grid-card__actions">
+                          <Link className="admin-action" to={`/admin/universities/${record.id}`}>
+                            View
+                          </Link>
                           <button
                             className="admin-action admin-action--edit"
                             type="button"
@@ -4978,7 +4985,7 @@ function AdminDashboard() {
                           )}
                         </div>
                         <h3 className="admin-grid-card__title" title={displayName(record)}>
-                          <Link to={`/admin/universities/${record.id}`}>{displayName(record)}</Link>
+                          {displayName(record)}
                         </h3>
                         <p className="admin-grid-card__provider">
                           🏢 {record.provider || 'Provider not specified'}

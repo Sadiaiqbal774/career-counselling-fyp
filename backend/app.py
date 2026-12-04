@@ -18,7 +18,7 @@ import csv
 import smtplib
 from email.message import EmailMessage
 from email.utils import formataddr
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, quote_plus, urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from cryptography.fernet import Fernet, InvalidToken
@@ -28,6 +28,7 @@ except Exception:
     chatbot_engine = None
 
 from cleaned_universities import cleaned_program_rows, program_key
+from university_websites import is_official_link, official_domain, official_university_website
 from supabase_auth import (
     SupabaseAuthError,
     admin_email_allowlist,
@@ -780,6 +781,8 @@ def load_universities_with_programs():
     programs = load_admin_records("programs") or []
     for university in universities:
         uid = str(university.get("id"))
+        university["official_website"] = university_link(university.get("name"), university.get("website_url"))
+        university["logo_url"] = university_logo_url(university.get("name"))
         university["programs"] = [
             {
                 "id": str(program.get("id", "")),
@@ -1407,57 +1410,33 @@ def sanitize_supabase_user(user):
     }
 
 
-KNOWN_UNIVERSITY_DOMAINS = {
-    "aga khan": "https://www.aku.edu",
-    "air university": "https://www.au.edu.pk",
-    "fast": "https://nu.edu.pk",
-    "nuces": "https://nu.edu.pk",
-    "nust": "https://nust.edu.pk",
-    "lums": "https://lums.edu.pk",
-    "comsats": "https://www.comsats.edu.pk",
-    "quaid-i-azam": "https://qau.edu.pk",
-    "quaid-e-azam": "https://qau.edu.pk",
-    "punjab university": "https://pu.edu.pk",
-    "university of the punjab": "https://pu.edu.pk",
-    "uet": "https://uet.edu.pk",
-    "giki": "https://giki.edu.pk",
-    "pieas": "https://www.pieas.edu.pk",
-    "bahria": "https://bahria.edu.pk",
-    "iba": "https://www.iba.edu.pk",
-    "abbottabad university": "https://aust.edu.pk",
-    "abdul wali khan": "https://awkum.edu.pk",
-    "bahauddin zakariya": "https://www.bzu.edu.pk",
-    "buitems": "https://www.buitms.edu.pk",
-    "beaconhouse": "https://www.bnu.edu.pk",
-    "allama iqbal open": "https://www.aiou.edu.pk",
-    "gcu": "https://www.gcu.edu.pk",
-    "government college": "https://www.gcu.edu.pk",
-    "karachi": "https://uok.edu.pk",
-    "ned": "https://www.neduet.edu.pk",
-    "dow": "https://duhs.edu.pk",
-    "king edward": "https://kemu.edu.pk",
-    "riphah": "https://riphah.edu.pk",
-    "umt": "https://www.umt.edu.pk",
-    "ucp": "https://ucp.edu.pk",
-    "uol": "https://uol.edu.pk",
-    "superior": "https://superior.edu.pk",
-    "numl": "https://numl.edu.pk",
-    "ist": "https://www.ist.edu.pk",
-    "itu": "https://itu.edu.pk",
-    "habib": "https://habib.edu.pk",
-    "al-hamd": "https://aiu.edu.pk",
-    "bacha khan": "https://bkuc.edu.pk",
-    "balochistan university": "https://uob.edu.pk",
-}
-
 def get_university_link(name):
-    base = (name or "").lower()
-    for key, domain in KNOWN_UNIVERSITY_DOMAINS.items():
-        if key in base:
-            return domain
-    search_query = (name or "University").replace(" ", "+") + "+Pakistan+official+website"
+    """The university's own website; a search for it only when the site is not in our list.
+
+    Names are matched whole (see university_websites.py). The old version matched short
+    pieces such as "ist" or "karachi" anywhere in the name, which sent students to the
+    wrong university's website.
+    """
+    official = official_university_website(name)
+    if official:
+        return official
+    search_query = quote_plus(f"{name or 'University'} Pakistan official website")
     return f"https://www.google.com/search?q={search_query}"
 
+
+def university_link(name, url=""):
+    """Keep a data URL only when it is on the university's own site, else use the official one."""
+    if url and is_official_link(url, name):
+        return str(url)
+    return get_university_link(name)
+
+
+def university_logo_url(name):
+    """Small logo (the site's icon) for a university with a known official website."""
+    official = official_university_website(name)
+    if not official:
+        return ""
+    return f"https://www.google.com/s2/favicons?sz=128&domain={official_domain(official)}"
 # LOAD MODEL & ELIGIBILITY CONFIG
 career_model = joblib.load(backend_dir / "career_model.pkl")
 
@@ -2989,7 +2968,9 @@ def admin_update_resource(resource, record_id):
         fields = ["name", "city", "province", "sector", "website_url"]
         records[record_index] = {"id": record_id, **{field: str(payload.get(field, "Public" if field == "sector" else "")) for field in fields}}
         save_universities(records)
-        records[record_index]["programs"] = load_universities_with_programs()[record_index].get("programs", [])
+        refreshed = load_universities_with_programs()[record_index]
+        for key in ("programs", "official_website", "logo_url"):
+            records[record_index][key] = refreshed.get(key, [] if key == "programs" else "")
     elif resource == "scholarships":
         required_fields = [
             ("name", "Name"),
@@ -4071,11 +4052,8 @@ def predict():
                 "match_label": f"Broader {predicted_field} match" if is_fallback else f"Exact {predicted_career} match",
                 "match_score": uni_score,
                 "why": uni_why,
-                "link": (
-                    get_university_link(row["university"])
-                    if not pd.notna(row["url"]) or not row["url"] or any(agg in str(row["url"]).lower() for agg in ["result.pk", "jobz.pk", "ilmkidunya", "eduvision", "moawin", "pmdc", ".pdf", "admission-guide", "merit-list"])
-                    else str(row["url"])
-                ),
+                "link": university_link(row["university"], row["url"] if pd.notna(row["url"]) else ""),
+                "logo": university_logo_url(row["university"]),
                 "guidance": [
                     "Apply before deadline",
                     "Prepare required documents",
@@ -4219,6 +4197,113 @@ def predict():
         return jsonify({
             "error": str(e)
         }), 500
+
+
+# PER-STUDENT DATA (saved universities/scholarships, last recommender result)
+# Kept in Supabase Storage (admin_store/user_data/<user id>.json), not in the browser.
+USER_DATA_MAX_BYTES = 400_000
+USER_DATA_MAX_BOOKMARKS = 200
+_UUID_RE = re.compile(r"[0-9a-fA-F-]{8,64}")
+
+
+def _user_data_filename(user_id):
+    if not user_id or not _UUID_RE.fullmatch(str(user_id)):
+        return None
+    return f"user_data/{user_id}.json"
+
+
+def empty_user_data():
+    return {"bookmarks": {"universities": [], "scholarships": []}, "recommender": None}
+
+
+def load_user_data(user_id):
+    filename = _user_data_filename(user_id)
+    data = empty_user_data()
+    if not filename:
+        return data
+    raw = read_supabase_storage_object(filename, max_age_seconds=60)
+    if not raw:
+        return data
+    try:
+        stored = json.loads(raw)
+    except Exception:
+        return data
+    if isinstance(stored, dict):
+        bookmarks = stored.get("bookmarks") or {}
+        for kind in ("universities", "scholarships"):
+            items = bookmarks.get(kind)
+            if isinstance(items, list):
+                data["bookmarks"][kind] = [item for item in items if isinstance(item, dict)]
+        if isinstance(stored.get("recommender"), dict):
+            data["recommender"] = stored["recommender"]
+    return data
+
+
+def save_user_data(user_id, data):
+    filename = _user_data_filename(user_id)
+    if not filename:
+        return False
+    return write_supabase_storage_object(filename, json.dumps(data))
+
+
+def _signed_in_user_id():
+    claims, _token = get_authenticated_user()
+    return claims.get("sub") if claims else None
+
+
+@app.route("/api/me/data", methods=["GET"])
+def get_my_data():
+    user_id = _signed_in_user_id()
+    if not user_id:
+        return jsonify({"message": "Please sign in."}), 401
+    response = jsonify(load_user_data(user_id))
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.route("/api/me/bookmarks", methods=["PUT"])
+def put_my_bookmarks():
+    user_id = _signed_in_user_id()
+    if not user_id:
+        return jsonify({"message": "Please sign in."}), 401
+    if (request.content_length or 0) > USER_DATA_MAX_BYTES:
+        return jsonify({"message": "Too much data."}), 413
+    body = request.get_json(silent=True) or {}
+    bookmarks = {}
+    for kind in ("universities", "scholarships"):
+        items = body.get(kind, [])
+        if not isinstance(items, list):
+            return jsonify({"message": f"{kind} must be a list."}), 400
+        bookmarks[kind] = [item for item in items if isinstance(item, dict)][:USER_DATA_MAX_BOOKMARKS]
+    data = load_user_data(user_id)
+    data["bookmarks"] = bookmarks
+    saved = save_user_data(user_id, data)
+    return jsonify({"bookmarks": bookmarks, "saved": saved}), (200 if saved else 503)
+
+
+@app.route("/api/me/recommender", methods=["PUT", "DELETE"])
+def my_recommender():
+    user_id = _signed_in_user_id()
+    if not user_id:
+        return jsonify({"message": "Please sign in."}), 401
+    data = load_user_data(user_id)
+    if request.method == "DELETE":
+        data["recommender"] = None
+    else:
+        if (request.content_length or 0) > USER_DATA_MAX_BYTES:
+            return jsonify({"message": "Too much data."}), 413
+        body = request.get_json(silent=True) or {}
+        form = body.get("form")
+        result = body.get("result")
+        if not isinstance(form, dict) or not isinstance(result, dict):
+            return jsonify({"message": "form and result are required."}), 400
+        data["recommender"] = {
+            "form": form,
+            "result": result,
+            "savedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+    saved = save_user_data(user_id, data)
+    return jsonify({"recommender": data["recommender"], "saved": saved}), (200 if saved else 503)
 
 
 # SCHOLARSHIP API

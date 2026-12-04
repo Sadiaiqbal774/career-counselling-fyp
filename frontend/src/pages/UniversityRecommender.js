@@ -3,7 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import supabase from "../lib/supabase";
 import { readUserProfile, readUserQuizData } from "../data/userData";
-import { isItemBookmarked, toggleItemBookmark } from "../data/bookmarkData";
+import {
+  clearRecommenderResult,
+  isItemBookmarked,
+  saveRecommenderResult,
+  toggleItemBookmark,
+  useUserCloudData,
+} from "../data/bookmarkData";
 import { formatApplyUrl } from "./ScholarshipFinder";
 
 // Known official homepages for Pakistani universities to prevent 404 / Document not found errors
@@ -36,8 +42,8 @@ const KNOWN_UNIVERSITY_DOMAINS = {
   "buitems": "https://www.buitms.edu.pk",
   "beaconhouse national": "https://www.bnu.edu.pk",
   "allama iqbal open": "https://www.aiou.edu.pk",
-  "government college university": "https://www.gcu.edu.pk",
-  "gcu": "https://www.gcu.edu.pk",
+  "government college university lahore": "https://www.gcu.edu.pk",
+  "government college university faisalabad": "https://gcuf.edu.pk",
   "university of karachi": "https://uok.edu.pk",
   "ned university": "https://www.neduet.edu.pk",
   "dow university": "https://duhs.edu.pk",
@@ -79,15 +85,31 @@ const KNOWN_UNIVERSITY_DOMAINS = {
   "balochistan university": "https://uob.edu.pk",
 };
 
+// A key matches only as whole words at the start of the name ("ITU" must not match
+// "Institute", "University of the Punjab" must not match "Information Technology University
+// of the Punjab"). Short abbreviations may appear anywhere as a whole word.
+const nameMatchesKey = (lowerName, key) => {
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (key.length <= 7 && !key.includes(" ")) {
+    return new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`).test(lowerName);
+  }
+  return new RegExp(`^${escaped}([^a-z]|$)`).test(lowerName);
+};
+
 export function formatUniversityLinks(rawUrl, uniName = "", programName = "") {
   const cleanUni = String(uniName || "").trim();
   const cleanProg = String(programName || "").trim();
   const lowerUni = cleanUni.toLowerCase();
 
-  // 1. Check verified university official website dictionary
+  // 1. The backend already sends each university's official website (or a search for it).
+  if (rawUrl && /^https?:\/\/(www\.)?google\.[a-z.]+\/search/i.test(String(rawUrl))) {
+    return { websiteUrl: rawUrl, applyUrl: rawUrl };
+  }
+
+  // 2. Older saved items: look the name up in the verified list.
   let knownOfficialSite = null;
   for (const [key, domain] of Object.entries(KNOWN_UNIVERSITY_DOMAINS)) {
-    if (lowerUni.includes(key)) {
+    if (nameMatchesKey(lowerUni, key)) {
       knownOfficialSite = domain;
       break;
     }
@@ -123,30 +145,29 @@ export function formatUniversityLinks(rawUrl, uniName = "", programName = "") {
     }
   };
 
-  let websiteUrl = "";
-  if (knownOfficialSite) {
-    websiteUrl = knownOfficialSite;
-  } else if (rawUrl && !isAggregatorOrBroken(rawUrl)) {
-    const root = getDomainRoot(rawUrl);
-    if (root) {
-      websiteUrl = root;
-    }
+  // Only a university's own domain counts; third-party pages (blogs, Wikipedia, merit-list
+  // sites) are ignored.
+  const isUniversityDomain = (u) => {
+    const root = getDomainRoot(u);
+    return root && /\.(edu\.pk|edu|gov\.pk)$/i.test(new URL(root).hostname) ? root : "";
+  };
+
+  let websiteUrl = knownOfficialSite || "";
+  if (!websiteUrl && rawUrl && !isAggregatorOrBroken(rawUrl)) {
+    websiteUrl = isUniversityDomain(rawUrl);
   }
 
-  // Fallback to Google Search for Official Website if unknown or aggregator
-  if (!websiteUrl) {
-    websiteUrl = `https://www.google.com/search?q=${encodeURIComponent(
-      (cleanUni || "University") + " Pakistan official website"
-    )}`;
+  // The university's own site is both the website and the place to apply.
+  if (websiteUrl) {
+    return { websiteUrl, applyUrl: websiteUrl };
   }
 
-  // Direct admission application portal search query
-  const applyQuery = cleanProg
-    ? `${cleanUni} ${cleanProg} admissions apply online Pakistan`
-    : `${cleanUni} admissions apply online Pakistan`;
-  const applyUrl = `https://www.google.com/search?q=${encodeURIComponent(applyQuery)}`;
-
-  return { websiteUrl, applyUrl };
+  // Unknown university: search for its official site rather than guess a wrong one.
+  const searchQuery = cleanProg
+    ? `${cleanUni} ${cleanProg} admissions official website Pakistan`
+    : `${cleanUni} Pakistan official website`;
+  const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+  return { websiteUrl: searchUrl, applyUrl: searchUrl };
 }
 
 const API_URL = (() => {
@@ -764,18 +785,6 @@ const SKILL_FIELDS = [
 const INITIAL_SKILL_STATE = Object.fromEntries(SKILL_FIELDS.map(skill => [skill, ""]));
 const EMPTY_FORM_STATE = { ...INITIAL_SKILL_STATE, Matric: "", Inter: "", Background: "", City: "" };
 
-const getFormStorageKey = (uid) => `universityRecommenderForm:${uid || "guest"}`;
-const getResultStorageKey = (uid) => `universityRecommenderResult:${uid || "guest"}`;
-
-const readSavedJson = (key) => {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-};
-
 const INTEREST_OPTS = [
   { val: "1", label: "1" },
   { val: "2", label: "2" },
@@ -802,27 +811,37 @@ const CITY_OPTS = [
 function UniversityRecommender() {
   const { currentUser, getAccessToken } = useAuth();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState(() => {
-    const saved = readSavedJson(getFormStorageKey(currentUser?.id));
-    return saved ? { ...EMPTY_FORM_STATE, ...saved } : { ...EMPTY_FORM_STATE };
-  });
+  const cloud = useUserCloudData();
+  const [formData, setFormData] = useState({ ...EMPTY_FORM_STATE });
 
-  const [result, setResult] = useState(() => readSavedJson(getResultStorageKey(currentUser?.id)));
+  const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
   const [activeTab, setActiveTab] = useState("all");
-  const [bookmarkTick, setBookmarkTick] = useState(0);
+  const bookmarkTick = cloud.bookmarks;
   const resultRef = useRef(null);
+  const restoredRef = useRef(false);
+
+  // Bring back the last result (and the answers that produced it) from Supabase.
+  useEffect(() => {
+    if (restoredRef.current || !cloud.loaded) return;
+    restoredRef.current = true;
+    const saved = cloud.recommender;
+    if (saved?.result) setResult(saved.result);
+    if (saved?.form) setFormData((prev) => ({ ...prev, ...saved.form }));
+  }, [cloud.loaded, cloud.recommender]);
+
+  const showSaveError = (err) => {
+    setError(err?.message || "Could not save. Please try again.");
+  };
 
   const handleToggleUniBookmark = (uni) => {
-    toggleItemBookmark(currentUser?.id, "universities", uni);
-    setBookmarkTick((t) => t + 1);
+    toggleItemBookmark(currentUser?.id, "universities", uni).catch(showSaveError);
   };
 
   const handleToggleScholarshipBookmark = (scholarship) => {
-    toggleItemBookmark(currentUser?.id, "scholarships", scholarship);
-    setBookmarkTick((t) => t + 1);
+    toggleItemBookmark(currentUser?.id, "scholarships", scholarship).catch(showSaveError);
   };
 
   const isUniSaved = (uni) => isItemBookmarked(currentUser?.id, "universities", uni);
@@ -869,14 +888,8 @@ function UniversityRecommender() {
       const calcBackground = BG_OPTS.some((o) => o.val === rawBackground) ? rawBackground : '';
       const calcCity = (savedProfile.city && ["Lahore", "Islamabad"].includes(savedProfile.city)) ? savedProfile.city : (savedProfile.city || '');
 
-      const savedForm = readSavedJson(getFormStorageKey(currentUser?.id));
-      const savedResult = readSavedJson(getResultStorageKey(currentUser?.id));
-      if (savedResult) {
-        setResult(savedResult);
-      }
-
       setFormData((prev) => {
-        const base = savedForm ? { ...EMPTY_FORM_STATE, ...savedForm } : prev;
+        const base = prev;
         return {
           ...base,
           Matric: base.Matric || calcMatric,
@@ -899,15 +912,7 @@ function UniversityRecommender() {
   const handleChange = (e) => {
     const { name, value, type } = e.target;
     const nextValue = type === 'number' && value !== '' && Number(value) < 0 ? '0' : value;
-    setFormData((prev) => {
-      const next = { ...prev, [name]: nextValue };
-      try {
-        localStorage.setItem(getFormStorageKey(currentUser?.id), JSON.stringify(next));
-      } catch {
-        // ignore storage quota errors
-      }
-      return next;
-    });
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
   };
 
   const allSkillsSelected = SKILL_FIELDS.every(skill => Boolean(formData[skill]));
@@ -988,12 +993,9 @@ function UniversityRecommender() {
         return;
       }
       setResult(data);
-      try {
-        localStorage.setItem(getFormStorageKey(currentUser?.id), JSON.stringify(formData));
-        localStorage.setItem(getResultStorageKey(currentUser?.id), JSON.stringify(data));
-      } catch {
-        // ignore storage quota errors
-      }
+      saveRecommenderResult(formData, data).catch(() => {
+        // The result is still shown; it just will not be restored next time.
+      });
     } catch (err) {
       setError("Server not responding. Please make sure the backend is running.");
       setResult(null);
@@ -1006,12 +1008,7 @@ function UniversityRecommender() {
     setFormData({ ...EMPTY_FORM_STATE });
     setResult(null);
     setError("");
-    try {
-      localStorage.removeItem(getFormStorageKey(currentUser?.id));
-      localStorage.removeItem(getResultStorageKey(currentUser?.id));
-    } catch {
-      // ignore storage errors
-    }
+    clearRecommenderResult().catch(() => {});
   };
 
   return (

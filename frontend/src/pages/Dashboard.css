@@ -359,14 +359,24 @@
   box-shadow: 0 6px 16px rgba(140, 96, 32, 0.35);
 }
 
+.cg-highlight-btn-primary,
 .cg-highlight-btn-secondary {
-  padding: 9px 16px;
+  box-sizing: border-box;
+  min-width: 200px;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-highlight-btn-secondary {
+  padding: 10px 18px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid var(--cg-dash-line);
   color: var(--cg-dash-ink);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
@@ -545,21 +555,36 @@
   color: var(--cg-dash-ink-muted);
 }
 
+/* Every step card's buttons share one fixed width and height, so all buttons line up
+   in one column whatever their label. */
 .cg-step-buttons {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  flex: 0 0 230px;
+  width: 230px;
+}
+
+.cg-btn-step-primary,
+.cg-btn-step-secondary {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  justify-content: center;
+  text-align: center;
 }
 
 .cg-btn-step-primary {
-  padding: 9px 18px;
-  border-radius: 999px;
   background: linear-gradient(135deg, #8c6020 0%, #674718 100%);
   color: #FFFFFF;
-  border: none;
+  border: 1px solid transparent;
   font-weight: 700;
-  font-size: 0.88rem;
   cursor: pointer;
   box-shadow: 0 3px 8px rgba(140, 96, 32, 0.2);
   transition: all 0.15s ease;
@@ -572,13 +597,10 @@
 }
 
 .cg-btn-step-secondary {
-  padding: 8px 16px;
-  border-radius: 999px;
   background: #FAF8F5;
   border: 1px solid var(--cg-dash-line);
   color: var(--cg-dash-ink);
   font-weight: 600;
-  font-size: 0.86rem;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
@@ -625,12 +647,13 @@
 
   .cg-step-buttons {
     width: 100%;
+    flex-basis: auto;
+    flex-direction: row;
   }
 
   .cg-btn-step-primary,
   .cg-btn-step-secondary {
     flex: 1;
-    text-align: center;
   }
 
   .cg-metrics-grid {

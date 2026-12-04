@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { getBookmarks, toggleItemBookmark } from '../data/bookmarkData';
+import { toggleItemBookmark, useUserCloudData } from '../data/bookmarkData';
 import { formatApplyUrl } from './ScholarshipFinder';
 import { formatUniversityLinks } from './UniversityRecommender';
 import './SavedOpportunities.css';
@@ -10,21 +10,13 @@ import './SavedOpportunities.css';
 function SavedOpportunities() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const [bookmarks, setBookmarks] = useState({ universities: [], scholarships: [] });
+  const { bookmarks, loaded, error } = useUserCloudData();
   const [activeTab, setActiveTab] = useState('all');
 
-  const loadBookmarks = () => {
-    setBookmarks(getBookmarks(currentUser?.id));
-  };
-
-  useEffect(() => {
-    loadBookmarks();
-  }, [currentUser?.id]);
-
   const handleRemoveBookmark = (type, item) => {
-    toggleItemBookmark(currentUser?.id, type, item);
-    loadBookmarks();
-    toast.success('Removed from saved opportunities');
+    toggleItemBookmark(currentUser?.id, type, item)
+      .then(() => toast.success('Removed from saved opportunities'))
+      .catch((err) => toast.error(err.message || 'Could not remove. Please try again.'));
   };
 
   const uniCount = bookmarks.universities?.length || 0;
@@ -95,7 +87,10 @@ function SavedOpportunities() {
         </header>
 
         {/* Content Body */}
-        {totalCount === 0 ? (
+        {error && <p className="saved-card-no-link" role="alert">{error}</p>}
+        {!loaded ? (
+          <p className="saved-subtitle">Loading your saved opportunities…</p>
+        ) : totalCount === 0 ? (
           <div className="saved-empty-card">
             <div className="saved-empty-icon" aria-hidden="true">⭐</div>
             <h2>No saved opportunities yet</h2>

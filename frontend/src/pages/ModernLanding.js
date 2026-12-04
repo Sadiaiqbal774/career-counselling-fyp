@@ -23,7 +23,7 @@ function ModernLanding() {
   const stats = [
     { number: '50+', label: 'Pakistani Universities', desc: 'NUST, FAST, LUMS, COMSATS & more' },
     { number: '100+', label: 'Verified Scholarships', desc: 'HEC, PEEF, Ehsaas & Merit aid' },
-    { number: '4', label: 'Core Career Streams', desc: 'Technology, Medical, Business, Arts' },
+    { number: '5', label: 'Core Career Streams', desc: 'Technology, Engineering, Medical, Business, Arts' },
     { number: '5 min', label: 'Assessment Time', desc: 'Accurate AI aptitude matching' },
   ];
 

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import supabase from "../lib/supabase";
 import { readUserProfile, readUserQuizData } from "../data/userData";
-import { isItemBookmarked, toggleItemBookmark } from "../data/bookmarkData";
+import { toast } from "react-hot-toast";
+import { isItemBookmarked, toggleItemBookmark, useUserCloudData } from "../data/bookmarkData";
 
 const BACKEND_FALLBACK = "https://career-counselling-fyp.onrender.com";
 
@@ -105,7 +106,7 @@ function ScholarshipFinder() {
   const [onlyEligible, setOnlyEligible] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
   const [quizScores, setQuizScores] = useState({});
-  const [bookmarkTick, setBookmarkTick] = useState(0);
+  useUserCloudData(); // re-render when saved scholarships change
   const [visibleCount, setVisibleCount] = useState(12);
 
   useEffect(() => {
@@ -255,114 +256,69 @@ function ScholarshipFinder() {
   }, [scholarships, relevantFields]);
 
   const handleToggleBookmark = (scholarship) => {
-    toggleItemBookmark(currentUser?.id, "scholarships", scholarship);
-    setBookmarkTick((t) => t + 1);
+    toggleItemBookmark(currentUser?.id, "scholarships", scholarship)
+      .catch((err) => toast.error(err.message || "Could not save. Please try again."));
   };
 
   const renderCard = (scholarship, key) => {
     const eligibility = scholarshipEligibility(scholarship, marks);
     const isSaved = isItemBookmarked(currentUser?.id, "scholarships", scholarship);
-    const badgeStyle = {
-      eligible: { background: "#e3f3e8", color: "#28734a", border: "1px solid #b9dfc4" },
-      "not-eligible": { background: "#fbe6e3", color: "#a52b22", border: "1px solid #f2c0bc" },
-      unknown: { background: "#f3ede6", color: "#8a5f1c", border: "1px solid #e2d2c1" },
-    }[eligibility];
     const badgeLabel = {
       eligible: "You are eligible",
       "not-eligible": "Below required merit",
       unknown: "Merit not specified",
     }[eligibility];
+    const provider = scholarship.provider || "Government / Academic Organization";
+    const region = scholarship.provinces || "Federal / National";
+    const field = scholarship.field || "General / All Disciplines";
+    const minMarks = scholarship.min_percentage != null && scholarship.min_percentage !== ""
+      ? `${scholarship.min_percentage}%`
+      : "Not set";
 
     return (
-      <div key={key} className="scholarship-card">
-        {/* Uniform Title container */}
-        <div className="scholarship-card-title-wrap">
-          <h2 className="scholarship-card-title" title={scholarship.name}>
-            {scholarship.name}
-          </h2>
-        </div>
-
-        {/* Badge Row - Fixed uniform position across all cards */}
-        <div className="scholarship-card-badge-row">
-          <span
-            className="scholarship-card-badge"
-            style={{
-              ...badgeStyle,
-              padding: "4px 12px",
-              borderRadius: "999px",
-              fontSize: "12px",
-              fontWeight: 700,
-              lineHeight: 1.3,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              textAlign: "center",
-            }}
-          >
-            {badgeLabel}
-          </span>
-        </div>
-
-        {/* Uniform Meta information list */}
-        <div className="scholarship-card-meta-list">
-          <div className="scholarship-card-meta">
-            <strong>Provider:</strong> <span>{scholarship.provider || "Government / Academic Organization"}</span>
-          </div>
-          <div className="scholarship-card-meta">
-            <strong>Minimum Percentage:</strong> <span>{scholarship.min_percentage != null ? `${scholarship.min_percentage}%` : "N/A"}</span>
-          </div>
-          <div className="scholarship-card-meta">
-            <strong>Region:</strong> <span>{scholarship.provinces || "Federal / National"}</span>
-          </div>
-          <div className="scholarship-card-meta">
-            <strong>Field:</strong> <span>{scholarship.field || "General / All Disciplines"}</span>
-          </div>
-        </div>
-
-        {/* Card Actions pinned to bottom */}
-        <div className="scholarship-card-actions">
-          <a
-            href={formatApplyUrl(scholarship.link || scholarship.source_url, scholarship.name)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="scholarship-apply-btn"
-            style={{ flex: 1, marginTop: 0, textAlign: "center" }}
-          >
-            Apply Now →
-          </a>
+      <article key={key} className="scholarship-card">
+        <div className="scholarship-card-top">
+          <span className={`scholarship-card-badge scholarship-card-badge--${eligibility}`}>{badgeLabel}</span>
           <button
             type="button"
             onClick={() => handleToggleBookmark(scholarship)}
-            style={{
-              padding: "11px 16px",
-              borderRadius: "8px",
-              border: isSaved ? "1.5px solid var(--accent, #b8863a)" : "1.5px solid var(--border, #d7ccc8)",
-              background: isSaved ? "rgba(193, 123, 63, 0.15)" : "var(--surface, #ffffff)",
-              color: isSaved ? "var(--accent, #8a5f1c)" : "var(--text, #5d4037)",
-              fontWeight: 600,
-              fontSize: "14px",
-              cursor: "pointer",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              whiteSpace: "nowrap",
-              transition: "all 0.2s ease",
-            }}
-            title={isSaved ? "Remove from bookmarks" : "Save bookmark"}
+            className={`scholarship-save-btn${isSaved ? " is-saved" : ""}`}
+            aria-pressed={isSaved}
+            title={isSaved ? "Remove from saved" : "Save scholarship"}
           >
-            <span style={{ fontSize: "16px", color: isSaved ? "#b8863a" : "inherit" }}>{isSaved ? "★" : "☆"}</span>
-            <span>{isSaved ? "Saved" : "Save"}</span>
+            <span aria-hidden="true">{isSaved ? "★" : "☆"}</span>
+            {isSaved ? "Saved" : "Save"}
           </button>
         </div>
-      </div>
-    );
-  };
 
-  const gridStyle = {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-    gap: "25px",
-    alignItems: "stretch",
+        <h2 className="scholarship-card-title" title={scholarship.name}>{scholarship.name}</h2>
+        <p className="scholarship-card-provider" title={provider}>{provider}</p>
+
+        <dl className="scholarship-card-facts">
+          <div className="scholarship-card-fact">
+            <dt>Min. marks</dt>
+            <dd>{minMarks}</dd>
+          </div>
+          <div className="scholarship-card-fact">
+            <dt>Region</dt>
+            <dd title={region}>{region}</dd>
+          </div>
+          <div className="scholarship-card-fact scholarship-card-fact--wide">
+            <dt>Field</dt>
+            <dd title={field}>{field}</dd>
+          </div>
+        </dl>
+
+        <a
+          href={formatApplyUrl(scholarship.link || scholarship.source_url, scholarship.name)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="scholarship-apply-btn"
+        >
+          Apply Now →
+        </a>
+      </article>
+    );
   };
 
   return (
@@ -387,7 +343,7 @@ function ScholarshipFinder() {
           <p style={{ fontSize: "14px", color: "var(--muted, #6d4c41)", marginBottom: "18px" }}>
             Based on your {userProfile?.intermediateGroup ? `${userProfile.intermediateGroup} background` : "quiz results and interests"}.
           </p>
-          <div style={gridStyle}>{recommendedScholarships.map((s, i) => renderCard(s, `rec-${i}`))}</div>
+          <div className="scholarship-grid">{recommendedScholarships.map((s, i) => renderCard(s, `rec-${i}`))}</div>
           <hr style={{ margin: "36px 0", borderColor: "var(--border, #d7ccc8)" }} />
         </div>
       )}
@@ -491,7 +447,7 @@ function ScholarshipFinder() {
 
       {!loading && !fetchError && (
         <>
-          <div style={gridStyle}>
+          <div className="scholarship-grid">
             {filteredScholarships.slice(0, visibleCount).map((s, i) => renderCard(s, s.id || i))}
           </div>
           {filteredScholarships.length === 0 && <p style={{ marginTop: "24px" }}>No scholarships match your filter criteria.</p>}

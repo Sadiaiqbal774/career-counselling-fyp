@@ -1,13 +1,28 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { computeMaxQuizScore, getEmptyScores } from '../data/quizData';
-import { getProfileCompletion, readUserProfile } from '../data/userData';
-import { getBookmarks } from '../data/bookmarkData';
+import { useUserCloudData } from '../data/bookmarkData';
 import useQuizQuestions from '../hooks/useQuizQuestions';
 import useQuizScores from '../hooks/useQuizScores';
 import useUserProfile from '../hooks/useUserProfile';
 import './Dashboard.css';
+
+const API_URL = (process.env.REACT_APP_API_URL || '').trim().replace(/\/+$/, '')
+  || 'https://career-counselling-fyp.onrender.com';
+
+function useScholarshipCount() {
+  const [count, setCount] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/scholarships`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((list) => { if (!cancelled && Array.isArray(list)) setCount(list.length); })
+      .catch(() => { if (!cancelled) setCount('100+'); });
+    return () => { cancelled = true; };
+  }, []);
+  return count;
+}
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -16,8 +31,15 @@ function Dashboard() {
   const firstName = studentName.split(' ')[0];
   const profileEmail = currentUser?.email || 'No email available';
   const { profile, profileCompletion } = useUserProfile(currentUser);
-  const bookmarks = useMemo(() => getBookmarks(currentUser?.id), [currentUser?.id]);
+  const { bookmarks, recommender } = useUserCloudData();
   const savedCount = (bookmarks.universities?.length || 0) + (bookmarks.scholarships?.length || 0);
+  const scholarshipCount = useScholarshipCount();
+
+  // Real number of different universities in the student's last recommender result.
+  const recommendedUniversities = recommender?.result?.universities;
+  const recommendedUniversitiesCount = Array.isArray(recommendedUniversities)
+    ? new Set(recommendedUniversities.map((u) => u.University || u.university || u.name)).size
+    : null;
 
   const { scores: storedScores, topCategories: storedTopCategories } = useQuizScores(currentUser);
   const { generalQuestions, specificQuestionsByCategory } = useQuizQuestions();
@@ -29,8 +51,6 @@ function Dashboard() {
   const assessmentProgress = hasQuizResults
     ? Math.min(100, Math.round((totalScore / maxScore) * 100))
     : 0;
-  const savedPathsCount = hasQuizResults ? Math.max(1, storedTopCategories?.length || 0) : 0;
-  const recommendedUniversitiesCount = hasQuizResults ? Math.max(3, savedPathsCount * 4) : 0;
   const topMatchedCategory = storedTopCategories && storedTopCategories.length > 0 ? storedTopCategories[0] : null;
 
   const handleOpenChatbot = () => {
@@ -163,9 +183,11 @@ function Dashboard() {
               <span className="cg-metric-label">Recommended universities</span>
               <span className="cg-metric-icon">🏛️</span>
             </div>
-            <div className="cg-metric-value">{recommendedUniversitiesCount || '50+'}</div>
+            <div className="cg-metric-value">{recommendedUniversitiesCount ?? 0}</div>
             <div className="cg-metric-hint">
-              {hasQuizResults ? 'Universities aligned with your current performance.' : 'Complete the assessment to see recommendations.'}
+              {recommendedUniversitiesCount != null
+                ? 'Universities from your last University Recommender result.'
+                : 'Run the University Recommender to see matching universities.'}
             </div>
           </div>
 
@@ -174,8 +196,8 @@ function Dashboard() {
               <span className="cg-metric-label">Available scholarships</span>
               <span className="cg-metric-icon">💰</span>
             </div>
-            <div className="cg-metric-value">100+</div>
-            <div className="cg-metric-hint">Verified HEC, PEEF & Merit financial aid.</div>
+            <div className="cg-metric-value">{scholarshipCount ?? '…'}</div>
+            <div className="cg-metric-hint">HEC, PEEF, Ehsaas & merit scholarships in our list.</div>
           </div>
         </section>
 
