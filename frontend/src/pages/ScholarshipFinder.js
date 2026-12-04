@@ -118,7 +118,6 @@ function ScholarshipFinder() {
   const [search, setSearch] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
   const [marks, setMarks] = useState(null);
-  const [onlyEligible, setOnlyEligible] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
   const [quizScores, setQuizScores] = useState({});
   useUserCloudData(); // re-render when saved scholarships change
@@ -126,7 +125,7 @@ function ScholarshipFinder() {
 
   useEffect(() => {
     setVisibleCount(12);
-  }, [search, selectedRegion, marks, onlyEligible]);
+  }, [search, selectedRegion, marks]);
 
   const applyCustomOrdering = (items) => {
     const targetName = "HEC Learning Opportunities Abroad (Chinese Govt, Commonwealth, Hungarian etc.)";
@@ -253,12 +252,11 @@ function ScholarshipFinder() {
 
         return prov.includes(region) || name.includes(region);
       })
-      .filter((s) => !onlyEligible || scholarshipEligibility(s, marks) !== "not-eligible")
       .sort((a, b) => {
         const rank = { eligible: 0, unknown: 1, "not-eligible": 2 };
         return rank[scholarshipEligibility(a, marks)] - rank[scholarshipEligibility(b, marks)];
       });
-  }, [scholarships, search, selectedRegion, onlyEligible, marks]);
+  }, [scholarships, search, selectedRegion, marks]);
 
   const recommendedScholarships = useMemo(() => {
     if (relevantFields.size === 0) return [];
@@ -344,15 +342,20 @@ function ScholarshipFinder() {
   return (
     <div className="scholarship-page">
       <div className="scholarship-header">
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
-          
-          <button type="button" onClick={() => navigate("/result")} className="scholarship-nav-btn">Back to results</button>
-          <button type="button" onClick={() => navigate("/university-recommender")}
-            style={{ padding: "9px 16px", border: "1px solid #c17b3f", borderRadius: "8px", background: "#c17b3f", color: "#fff", fontWeight: "600", cursor: "pointer" }}>
-            University Recommender
-          </button>
-          <button type="button" onClick={() => navigate("/saved")} className="scholarship-nav-btn">⭐ Saved</button>
-        </div>
+        <button
+          type="button"
+          className="scholarship-back-btn"
+          aria-label="Go back"
+          title="Back"
+          // Opened directly (no history) → go to the results page.
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/result"))}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
         <h1 className="scholarship-title"><span style={{ fontSize: "44px" }}>🎓</span>Scholarship Finder</h1>
         <p className="scholarship-subtitle">Find scholarships based on your academic background, marks, and interests.</p>
       </div>
@@ -445,10 +448,6 @@ function ScholarshipFinder() {
           />
           <span style={{ fontSize: "14px", fontWeight: 600, color: "var(--text, #5d4037)" }}>%</span>
         </div>
-
-        <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "var(--text, #3e2723)", whiteSpace: "nowrap", cursor: "pointer", fontWeight: 500 }}>
-          <input type="checkbox" checked={onlyEligible} onChange={(e) => setOnlyEligible(e.target.checked)} /> Show only eligible
-        </label>
       </div>
 
       {loading && (

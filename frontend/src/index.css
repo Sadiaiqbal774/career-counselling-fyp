@@ -687,6 +687,51 @@ html.dark-mode .eyebrow {
   overflow-wrap: anywhere;
 }
 
+.scholarship-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 9px 18px 9px 14px;
+  border: 1px solid #e0d0bf;
+  border-radius: 999px;
+  background: #fff;
+  color: #3e2723;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(62, 39, 35, 0.06);
+  transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.scholarship-back-btn:hover {
+  border-color: #c17b3f;
+  color: #a5652f;
+  box-shadow: 0 4px 12px rgba(193, 123, 63, 0.18);
+}
+
+.scholarship-back-btn:focus-visible {
+  outline: 2px solid #c17b3f;
+  outline-offset: 2px;
+}
+
+.scholarship-back-btn svg {
+  transition: transform 0.15s ease;
+}
+
+.scholarship-back-btn:hover svg {
+  transform: translateX(-3px);
+}
+
+html.dark .scholarship-back-btn,
+html.dark-mode .scholarship-back-btn,
+:root[data-theme="dark"] .scholarship-back-btn {
+  background: #231b17;
+  color: #f7efe7;
+  border-color: #3d2f26;
+}
+
 .scholarship-nav-btn {
   padding: 9px 16px;
   border: 1px solid #d7ccc8;
