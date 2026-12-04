@@ -5,6 +5,7 @@ import supabase from "../lib/supabase";
 import { readUserProfile, readUserQuizData } from "../data/userData";
 import { toast } from "react-hot-toast";
 import { isItemBookmarked, toggleItemBookmark, useUserCloudData } from "../data/bookmarkData";
+import UniversityLogo from "../components/UniversityLogo";
 
 const BACKEND_FALLBACK = "https://career-counselling-fyp.onrender.com";
 
@@ -60,6 +61,20 @@ export function formatApplyUrl(url, scholarshipName = "") {
 
   // 4️⃣ Fallback – Google search using whichever text we have
   return `https://www.google.com/search?q=${encodeURIComponent((scholarshipName || trimmed) + " scholarship application")}`;
+}
+
+// The provider's site icon, taken from the apply link. The backend sends it as `logo`;
+// this covers items saved before it did. A search link has no provider site, so no icon.
+export function scholarshipLogo(scholarship) {
+  if (scholarship?.logo) return scholarship.logo;
+  const link = formatApplyUrl(scholarship?.link || scholarship?.source_url, scholarship?.name);
+  try {
+    const host = new URL(link).hostname.replace(/^www\./, "");
+    if (/(^|\.)google\./.test(host)) return "";
+    return `https://www.google.com/s2/favicons?sz=128&domain=${host}`;
+  } catch {
+    return "";
+  }
 }
 
 function scholarshipEligibility(scholarship, marks) {
@@ -291,8 +306,13 @@ function ScholarshipFinder() {
           </button>
         </div>
 
-        <h2 className="scholarship-card-title" title={scholarship.name}>{scholarship.name}</h2>
-        <p className="scholarship-card-provider" title={provider}>{provider}</p>
+        <div className="scholarship-card-head">
+          <UniversityLogo name={provider || scholarship.name} src={scholarshipLogo(scholarship)} size={48} />
+          <div className="scholarship-card-head__text">
+            <h2 className="scholarship-card-title" title={scholarship.name}>{scholarship.name}</h2>
+            <p className="scholarship-card-provider" title={provider}>{provider}</p>
+          </div>
+        </div>
 
         <dl className="scholarship-card-facts">
           <div className="scholarship-card-fact">

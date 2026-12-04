@@ -74,18 +74,35 @@ class UserDataEndpointTests(unittest.TestCase):
         self.store[name] = data
         return True
 
+    def test_old_saved_links_are_replaced_when_loaded(self):
+        # Saved before the name fix: the old code sent Al-Karam to ITU's website.
+        stale = {"University": "Al-Karam International Institute", "link": "https://itu.edu.pk",
+                 "logo": "https://www.google.com/s2/favicons?sz=128&domain=itu.edu.pk"}
+        self.client.put("/api/me/bookmarks", json={"universities": [stale], "scholarships": [
+            {"name": "NED", "provider": "NED", "link": "https://www.neduet.edu.pk/scholarships"}]})
+        self.client.put("/api/me/recommender", json={"form": {}, "result": {"universities": [stale]}})
+        data = self.client.get("/api/me/data").get_json()
+        for item in (data["bookmarks"]["universities"][0], data["recommender"]["result"]["universities"][0]):
+            self.assertEqual(item["link"], "https://akii.edu.pk")
+            self.assertIn("akii.edu.pk", item["logo"])
+        sch = data["bookmarks"]["scholarships"][0]
+        self.assertEqual(sch["link"], "https://www.neduet.edu.pk")
+        self.assertIn("neduet.edu.pk", sch["logo"])
+
     def test_bookmarks_and_recommender_are_saved_in_supabase_storage(self):
         empty = self.client.get("/api/me/data").get_json()
         self.assertEqual(empty["bookmarks"], {"universities": [], "scholarships": []})
         self.assertIsNone(empty["recommender"])
 
-        saved = self.client.put("/api/me/bookmarks", json={"universities": [{"University": "NUST"}], "scholarships": []})
+        uni = "National University of Sciences and Technology"
+        saved = self.client.put("/api/me/bookmarks", json={"universities": [{"University": uni}], "scholarships": []})
         self.assertEqual(saved.status_code, 200)
-        rec = self.client.put("/api/me/recommender", json={"form": {"City": "Lahore"}, "result": {"universities": [{"University": "NUST"}]}})
+        rec = self.client.put("/api/me/recommender", json={"form": {"City": "Lahore"}, "result": {"universities": [{"University": uni}]}})
         self.assertEqual(rec.status_code, 200)
 
         data = self.client.get("/api/me/data").get_json()
-        self.assertEqual(data["bookmarks"]["universities"], [{"University": "NUST"}])
+        self.assertEqual(data["bookmarks"]["universities"][0]["University"], uni)
+        self.assertEqual(data["bookmarks"]["universities"][0]["link"], "https://nust.edu.pk")
         self.assertEqual(data["recommender"]["form"], {"City": "Lahore"})
         self.assertIn("user_data/11111111-2222-3333-4444-555555555555.json", self.store)
 

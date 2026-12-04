@@ -104,7 +104,7 @@ OFFICIAL_UNIVERSITY_WEBSITES = {
     "Lasbela University of Agriculture Water and Marine Sciences": "https://luawms.edu.pk",
     "Liaquat University of Medical and Health Sciences": "https://lumhs.edu.pk",
     "Malir University of Science and Technology": "https://maliruniversity.edu.pk",
-    "Mehran University of Engineering and Technology": "https://muet.edu.pk",
+    "Mehran University of Engineering and Technology": "https://www.muet.edu.pk",
     "Millennium Institute of Technology and Entrepreneurship": "https://mite.edu.pk",
     "Mir Chakar Khan Rind University": "https://mckru.edu.pk",
     "Mirpur University of Science and Technology": "https://must.edu.pk",
@@ -219,6 +219,14 @@ OFFICIAL_UNIVERSITY_WEBSITES = {
     "COMSATS University Islamabad (Islamabad Campus)": "https://islamabad.comsats.edu.pk",
     "National University of Computer and Emerging Sciences (Islamabad Campus)": "https://isb.nu.edu.pk",
     "University of Engineering and Technology Peshawar": "https://uetpeshawar.edu.pk",
+    "Al-Karam International Institute": "https://akii.edu.pk",
+    "Multan University of Science and Technology": "https://multanust.edu.pk",
+    "Shaheed Benazir Bhutto Dewan University": "https://sbbdewanuniversity.edu.pk",
+    # TIMES Institute is now TIMES University; t.edu.pk redirects here.
+    "Times Institute": "https://www.tum.edu.pk",
+    # Did not answer from here on 2026-12-04, but HEC and search results list it and show
+    # the university's own pages on this domain.
+    "University of Engineering & Applied Sciences Swat": "https://ueas.edu.pk",
 }
 
 

@@ -17,7 +17,8 @@ describe('formatUniversityLinks', () => {
 
   test('the official link from the backend is used for website and apply', () => {
     const links = formatUniversityLinks('https://lahore.comsats.edu.pk', 'COMSATS University Islamabad (Lahore Campus)');
-    expect(links.websiteUrl).toBe('https://www.comsats.edu.pk');
+    // The campus's own site from the backend wins over the general COMSATS homepage.
+    expect(links.websiteUrl).toBe('https://lahore.comsats.edu.pk');
     expect(links.applyUrl).toBe(links.websiteUrl);
   });
 

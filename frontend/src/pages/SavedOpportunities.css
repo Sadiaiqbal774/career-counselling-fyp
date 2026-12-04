@@ -401,3 +401,15 @@ html.dark .saved-card-apply-btn--sch:hover,
 :root[data-theme="dark"] .saved-card-apply-btn--sch:hover {
   background: #2ea043 !important;
 }
+
+/* Logo beside the saved item's name. */
+.saved-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saved-card-head .saved-card-title {
+  margin: 0;
+  min-width: 0;
+}

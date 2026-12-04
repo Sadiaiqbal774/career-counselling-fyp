@@ -148,6 +148,30 @@ class ChatRouteTests(unittest.TestCase):
         self.assertNotEqual(res.get_json()["matchedTopic"], "claude")
         self.assertTrue(res.get_json()["response"])
 
+    def test_chat_history_is_not_open_to_everyone(self):
+        with patch.object(app, "get_authenticated_admin", return_value=None), \
+                patch.object(app, "get_authenticated_user", return_value=(None, None)):
+            res = self.client.get("/api/chatbot/history")
+        self.assertEqual(res.status_code, 401)
+
+    def test_student_sees_only_their_own_chats(self):
+        chats = [{"userId": "aaa", "message": "mine"}, {"userId": "bbb", "message": "theirs"}]
+        with patch.object(app, "get_authenticated_admin", return_value=None), \
+                patch.object(app, "get_authenticated_user", return_value=({"sub": "aaa"}, "t")), \
+                patch.object(app, "load_json_records", return_value=chats):
+            res = self.client.get("/api/chatbot/history?userId=bbb")
+        self.assertEqual([c["message"] for c in res.get_json()["history"]], ["mine"])
+
+    def test_chat_log_ignores_identity_in_the_body(self):
+        saved = []
+        with patch.object(app.chat_llm, "is_enabled", return_value=False), \
+                patch.object(app, "get_authenticated_user", return_value=(None, None)), \
+                patch.object(app, "save_json_records", side_effect=lambda _r, recs: saved.append(recs[-1])), \
+                patch.object(app, "log_activity"):
+            self.client.post("/api/chat", json={"message": "hello", "userId": "victim", "userEmail": "v@x.com"})
+        self.assertIsNone(saved[-1]["userId"])
+        self.assertIsNone(saved[-1]["userEmail"])
+
     def test_without_a_key_the_rule_based_engine_answers(self):
         with patch.object(app.chat_llm, "is_enabled", return_value=False), \
                 patch.object(app.chat_llm, "answer") as answer, \

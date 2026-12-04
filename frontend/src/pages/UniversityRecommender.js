@@ -10,7 +10,7 @@ import {
   toggleItemBookmark,
   useUserCloudData,
 } from "../data/bookmarkData";
-import { formatApplyUrl } from "./ScholarshipFinder";
+import { formatApplyUrl, scholarshipLogo } from "./ScholarshipFinder";
 import UniversityLogo from "../components/UniversityLogo";
 
 // Known official homepages for Pakistani universities to prevent 404 / Document not found errors
@@ -153,10 +153,13 @@ export function formatUniversityLinks(rawUrl, uniName = "", programName = "") {
     return root && /\.(edu\.pk|edu|gov\.pk)$/i.test(new URL(root).hostname) ? root : "";
   };
 
-  let websiteUrl = knownOfficialSite || "";
-  if (!websiteUrl && rawUrl && !isAggregatorOrBroken(rawUrl)) {
+  // The backend's link comes from its checked list of official sites, so it wins; the list
+  // above is only for items saved before the backend sent links.
+  let websiteUrl = "";
+  if (rawUrl && !isAggregatorOrBroken(rawUrl)) {
     websiteUrl = isUniversityDomain(rawUrl);
   }
+  if (!websiteUrl) websiteUrl = knownOfficialSite || "";
 
   // The university's own site is both the website and the place to apply.
   if (websiteUrl) {
@@ -604,10 +607,6 @@ globalStyle.textContent = `
     box-shadow: 0 2px 10px rgba(62,39,35,.06);
     padding: 4px;
     border-radius: 10px;
-    /* The filter stays on top while the results scroll. */
-    position: sticky;
-    top: 0;
-    z-index: 5;
   }
   .recommender-tab-btn {
     flex: 1;
@@ -664,17 +663,14 @@ function ScholarshipCard({ scholarship, index, yourMerit, isSaved, onToggleBookm
 
   return (
     <div className="uni-card" style={{ minHeight: "auto", height: "auto" }}>
-      <div className="rank-badge">#{index + 1}</div>
-
-      <h4 style={{ fontSize: "16px", fontWeight: 700, color: "var(--accent-dk)", margin: "0 40px 4px 0", lineHeight: 1.3 }}>
-        {scholarship.name}
-      </h4>
-
-      {scholarship.provider && (
-        <p style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--text-muted)", marginBottom: "8px" }}>
-          🏛️ {scholarship.provider}
-        </p>
-      )}
+      <div className="uni-card-head">
+        <UniversityLogo name={scholarship.provider || scholarship.name} src={scholarshipLogo(scholarship)} size={52} />
+        <div className="uni-card-title">
+          <h4>{scholarship.name}</h4>
+          {scholarship.provider && <p className="uni-card-sub">🏛️ {scholarship.provider}</p>}
+        </div>
+        <div className="rank-badge" title={`Rank ${index + 1}`}>#{index + 1}</div>
+      </div>
 
       <div className="uni-meta" style={{ margin: "6px 0 10px" }}>
         {scholarship.field && <span className="uni-tag">{scholarship.field}</span>}

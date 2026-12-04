@@ -3,9 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { toggleItemBookmark, useUserCloudData } from '../data/bookmarkData';
-import { formatApplyUrl } from './ScholarshipFinder';
+import { formatApplyUrl, scholarshipLogo } from './ScholarshipFinder';
+import UniversityLogo from '../components/UniversityLogo';
 import { formatUniversityLinks } from './UniversityRecommender';
 import './SavedOpportunities.css';
+
+// Logo from the backend, or the icon of the university's own website.
+function savedUniversityLogo(uni) {
+  if (uni.logo) return uni.logo;
+  const name = uni.University || uni.university || uni.name;
+  const { websiteUrl } = formatUniversityLinks(uni.link || uni.website_url || uni.website, name);
+  if (!websiteUrl || websiteUrl.includes('google.com/search')) return '';
+  try {
+    return `https://www.google.com/s2/favicons?sz=128&domain=${new URL(websiteUrl).hostname}`;
+  } catch {
+    return '';
+  }
+}
 
 function SavedOpportunities() {
   const navigate = useNavigate();
@@ -137,7 +151,10 @@ function SavedOpportunities() {
                     </button>
                   </div>
 
-                  <h3 className="saved-card-title">{uni.University || uni.name}</h3>
+                  <div className="saved-card-head">
+                    <UniversityLogo name={uni.University || uni.name} src={savedUniversityLogo(uni)} size={44} />
+                    <h3 className="saved-card-title">{uni.University || uni.name}</h3>
+                  </div>
 
                   <div className="saved-card-details">
                     {uni.Program && (
@@ -207,7 +224,10 @@ function SavedOpportunities() {
                     </button>
                   </div>
 
-                  <h3 className="saved-card-title">{sch.name}</h3>
+                  <div className="saved-card-head">
+                    <UniversityLogo name={sch.provider || sch.name} src={scholarshipLogo(sch)} size={44} />
+                    <h3 className="saved-card-title">{sch.name}</h3>
+                  </div>
 
                   <div className="saved-card-details">
                     {sch.provider && (

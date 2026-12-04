@@ -620,9 +620,23 @@ html.dark-mode .eyebrow {
   overflow-wrap: anywhere;
 }
 
+/* Provider logo beside the scholarship name and provider. */
+.scholarship-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.scholarship-card-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
 /* Full text is shown (nothing is cut); every card in the grid still has the same height. */
 .scholarship-card-provider {
-  margin: -4px 0 0;
+  margin: 0;
   padding-left: 10px;
   border-left: 3px solid #e8d5bf;
   color: var(--muted, #6d4c41);

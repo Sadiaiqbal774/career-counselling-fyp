@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './UniversityLogo.css';
 
 const initialsOf = (name = '') => {
@@ -12,6 +12,8 @@ const initialsOf = (name = '') => {
 /** University logo from its official website, or its initials when there is no logo. */
 export default function UniversityLogo({ name, src, size = 56, className = '' }) {
   const [failed, setFailed] = useState(false);
+  // Cards are reused when the list changes, so a new logo gets a fresh try.
+  useEffect(() => setFailed(false), [src]);
   const box = { width: size, height: size, flex: `0 0 ${size}px` };
 
   if (!src || failed) {

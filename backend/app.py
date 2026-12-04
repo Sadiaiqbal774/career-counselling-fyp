@@ -33,6 +33,7 @@ except Exception:
 
 from cleaned_universities import cleaned_program_rows, program_key
 from university_websites import is_official_link, official_domain, official_university_website
+from scholarship_links import fixed_link as fixed_scholarship_link, scholarship_logo_url
 from supabase_auth import (
     SupabaseAuthError,
     admin_email_allowlist,
@@ -804,6 +805,11 @@ def load_universities_with_programs():
 
 
 def normalize_scholarship_url(raw_url, name="", provider=""):
+    """A working apply link: the data URL cleaned up, with known dead links replaced."""
+    return fixed_scholarship_link(_clean_scholarship_url(raw_url, name, provider), name)
+
+
+def _clean_scholarship_url(raw_url, name="", provider=""):
     raw = str(raw_url or "").strip()
     raw = re.sub(r"\(.*?\)", "", raw).strip().strip("\"'")
     if ";" in raw:
@@ -2828,12 +2834,22 @@ def admin_resource(resource):
                 val = record.get("createdAt") or record.get("created_at") or record.get("date") or record.get("timestamp") or ""
                 return str(val)
             records = sorted(records, key=extract_sort_key, reverse=True)
+        if resource == "scholarships":
+            # Shown on the admin cards only; the stored source_url is left as the admin entered it.
+            records = [
+                {**r, "apply_link": link, "logo_url": scholarship_logo_url(link)}
+                for r in records
+                for link in [normalize_scholarship_url(r.get("source_url"), r.get("name", ""), r.get("provider", ""))]
+            ]
         return jsonify({"records": records}), 200
 
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return jsonify({"message": "A JSON object is required."}), 400
     payload.pop("id", None)
+    # Display-only fields the admin list adds; they are worked out again on every read.
+    for key in ("apply_link", "logo_url", "official_website", "programs"):
+        payload.pop(key, None)
     clamp_non_negative_numeric_fields(payload)
     if resource not in admin_json_resources and not records:
         return jsonify({"message": "Cannot add a record without CSV columns."}), 400
@@ -3277,9 +3293,13 @@ def chat_admin_notes(records):
 def ai_chat_query():
     payload = request.get_json(silent=True) or {}
     message = str(payload.get("message", "")).strip()[:2000]
-    user_id = payload.get("userId")
-    user_name = payload.get("userName")
-    user_email = payload.get("userEmail")
+    # Who is chatting comes from the verified sign-in token, not from the request body,
+    # so nobody can log messages under another student's name or email.
+    claims, _token = get_authenticated_user()
+    user_id = claims.get("sub") if claims else None
+    user_email = claims.get("email") if claims else None
+    meta = (claims or {}).get("user_metadata") or {}
+    user_name = meta.get("full_name") or meta.get("name") or (user_email.split("@")[0] if user_email else None)
 
     if not message:
         return jsonify({"error": "Message is required"}), 400
@@ -3311,8 +3331,7 @@ def ai_chat_query():
 
     llm_result = None
     if use_llm and not (matched_admin and matched_admin.get("response")):
-        claims, _token = get_authenticated_user()
-        signed_in_id = claims.get("sub") if claims else None
+        signed_in_id = user_id
         try:
             llm_result = chat_llm.answer(
                 message,
@@ -3477,7 +3496,13 @@ def chatbot_interaction():
 
 @app.route("/api/chatbot/history", methods=["GET"])
 def chatbot_history():
-    user_id = request.args.get("userId")
+    # Chats hold students' emails and questions: admins may read any, a student only their own.
+    if require_admin() is None:
+        user_id = request.args.get("userId")
+    else:
+        user_id = _signed_in_user_id()
+        if not user_id:
+            return jsonify({"message": "Please sign in."}), 401
     records = load_json_records("chatbot-interactions") or []
     if user_id:
         user_records = [r for r in records if r.get("userId") == user_id]
@@ -4291,6 +4316,7 @@ def predict():
                 "coverage": str(row.get("coverage") or "") if pd.notna(row.get("coverage")) else "",
                 "eligibility_raw": str(row.get("eligibility_raw") or "") if pd.notna(row.get("eligibility_raw")) else "",
                 "link": normalize_scholarship_url(row["source_url"], row["name"], row["provider"]),
+                "logo": scholarship_logo_url(normalize_scholarship_url(row["source_url"], row["name"], row["provider"])),
             }
 
         is_international = (
@@ -4439,12 +4465,44 @@ def _signed_in_user_id():
     return claims.get("sub") if claims else None
 
 
+def _refresh_university_item(item):
+    """Saved universities keep the link they had when saved. Older links could point to
+    the wrong university, so the link and logo are worked out again from the name."""
+    name = item.get("University") or item.get("university") or item.get("name") or ""
+    if not name:
+        return item
+    return {**item, "link": university_link(name, item.get("link") or ""), "logo": university_logo_url(name)}
+
+
+def _refresh_scholarship_item(item):
+    link = normalize_scholarship_url(item.get("link") or item.get("source_url"), item.get("name", ""), item.get("provider", ""))
+    fresh = {**item, "link": link, "logo": scholarship_logo_url(link)}
+    if "source_url" in item:
+        fresh["source_url"] = link
+    return fresh
+
+
+def refresh_user_data_links(data):
+    bookmarks = data.get("bookmarks") or {}
+    bookmarks["universities"] = [_refresh_university_item(i) for i in bookmarks.get("universities", []) if isinstance(i, dict)]
+    bookmarks["scholarships"] = [_refresh_scholarship_item(i) for i in bookmarks.get("scholarships", []) if isinstance(i, dict)]
+    recommender = data.get("recommender")
+    result = recommender.get("result") if isinstance(recommender, dict) else None
+    if isinstance(result, dict):
+        if isinstance(result.get("universities"), list):
+            result["universities"] = [_refresh_university_item(i) if isinstance(i, dict) else i for i in result["universities"]]
+        for key in ("pakistan_scholarships", "international_scholarships"):
+            if isinstance(result.get(key), list):
+                result[key] = [_refresh_scholarship_item(i) if isinstance(i, dict) else i for i in result[key]]
+    return data
+
+
 @app.route("/api/me/data", methods=["GET"])
 def get_my_data():
     user_id = _signed_in_user_id()
     if not user_id:
         return jsonify({"message": "Please sign in."}), 401
-    response = jsonify(load_user_data(user_id))
+    response = jsonify(refresh_user_data_links(load_user_data(user_id)))
     response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -4518,6 +4576,7 @@ def get_scholarships():
                 "eligibility_raw": record.get("eligibility_raw", ""),
                 "link": link,
                 "source_url": link,
+                "logo": scholarship_logo_url(link),
             })
 
         return jsonify(scholarships)

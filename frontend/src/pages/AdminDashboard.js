@@ -4,6 +4,7 @@ import { exportElementToPdf } from '../utils/pdfExport';
 import { useNavigate } from 'react-router-dom';
 import { getAdminAccessToken, refreshAdminAccessToken, clearAdminSession } from '../lib/supabase';
 import UniversityLogo from '../components/UniversityLogo';
+import { scholarshipLogo } from './ScholarshipFinder';
 import './AdminDashboard.css';
 
 const API_URL = (() => {
@@ -4969,7 +4970,11 @@ function AdminDashboard() {
                   {pagedRecords.map((record) => (
                     <div className="admin-grid-card admin-university-card admin-scholarship-card" key={record.id}>
                       <div className="admin-grid-card__header admin-university-card__header">
-                        <span className="admin-scholarship-card__icon" aria-hidden="true">🎓</span>
+                        <UniversityLogo
+                          name={record.provider || displayName(record)}
+                          src={record.logo_url || scholarshipLogo({ link: record.apply_link || record.source_url, name: displayName(record) })}
+                          size={48}
+                        />
                         <div className="admin-university-card__heading">
                           <h3 className="admin-grid-card__title admin-scholarship-card__title">{displayName(record)}</h3>
                           <p className="admin-scholarship-card__provider">{record.provider || 'Provider not specified'}</p>
@@ -5016,7 +5021,7 @@ function AdminDashboard() {
                       <div className="admin-grid-card__footer">
                         {record.source_url ? (
                           <a
-                            href={normalizeUrl(record.source_url)}
+                            href={record.apply_link || normalizeUrl(record.source_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="admin-card-link"
