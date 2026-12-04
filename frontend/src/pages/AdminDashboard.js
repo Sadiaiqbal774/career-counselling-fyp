@@ -653,6 +653,17 @@ function persistAdminAction(action) {
   }
 }
 
+/** The career domain (Technology, Engineering, Business, Medical or Arts) of one assessment. */
+export function assessmentDomainOf(field, career) {
+  const f = String(field || '').toLowerCase();
+  const c = String(career || '').toLowerCase();
+  if (f.includes('engin') || c.includes('civil') || c.includes('mechanical') || c.includes('electrical') || c.includes('chemical')) return 'Engineering';
+  if (f.includes('tech') || f.includes('comp') || /\bai\b/.test(c) || c.includes('software') || c.includes('data') || c.includes('developer') || c.includes('engineer')) return 'Technology';
+  if (f.includes('bus') || f.includes('comm') || c.includes('business') || c.includes('finance') || c.includes('market') || c.includes('analyst') || c.includes('banker')) return 'Business';
+  if (f.includes('med') || f.includes('health') || c.includes('doctor') || c.includes('pharm') || c.includes('bio') || c.includes('nurse') || c.includes('mbbs')) return 'Medical';
+  return 'Arts';
+}
+
 function activitySummary(records) {
   const counts = {};
   const timelineCounts = {};
@@ -1046,40 +1057,34 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
     return badges;
   };
 
-  const actualAssessmentCount = assessments.length > 0 ? assessments.length : (summary.categories.assessments || 0);
   const actualChatbotCount = chatbot.length > 0 ? chatbot.length : (summary.categories.chatbot || 0);
-  const totalAssessments = Math.max(1, actualAssessmentCount);
-  const assessmentPct = summary.total ? Math.round((actualAssessmentCount / summary.total) * 100) : 0;
+  const assessmentPct = summary.total ? Math.round((summary.categories.assessments / summary.total) * 100) : 0;
   const chatbotPct = summary.total ? Math.round((actualChatbotCount / summary.total) * 100) : 0;
   const userPct = summary.total ? Math.round((summary.categories.user / summary.total) * 100) : 0;
 
+  // One entry per completed assessment: the saved assessment records, or (if those could not
+  // be loaded) the "assessment_completed" events. Every entry goes into exactly one domain,
+  // so the domain counts always add up to the total shown in the middle of the donut.
+  const assessmentEntries = assessments.length > 0
+    ? assessments.map((a) => ({
+      field: a.highest_category || a.matchedField || a.field || a.category || a.result?.matchedField,
+      career: a.recommendation || a.career || a.recommendedCareer || a.result?.career,
+    }))
+    : records
+      .filter((r) => (r.type || r.eventType) === 'assessment_completed')
+      .map((r) => {
+        const d = r.details && typeof r.details === 'object' ? r.details : {};
+        return { field: d.matchedField || d.highest_category, career: d.career || d.recommendation };
+      });
+
   const assessmentDomainCounts = { Technology: 0, Engineering: 0, Business: 0, Medical: 0, Arts: 0 };
   const assessmentCareerCounts = {};
-
-  if (assessments.length > 0) {
-    assessments.forEach((a) => {
-      const field = (a.highest_category || a.matchedField || a.field || a.category || (a.result?.matchedField) || '').toLowerCase();
-      const career = a.recommendation || a.career || a.recommendedCareer || (a.result?.career) || '';
-      const careerLower = career.toLowerCase();
-      if (career) {
-        assessmentCareerCounts[career] = (assessmentCareerCounts[career] || 0) + 1;
-      }
-      if (field.includes('engin') || careerLower.includes('civil') || careerLower.includes('mechanical') || careerLower.includes('electrical') || careerLower.includes('chemical')) {
-        assessmentDomainCounts.Engineering += 1;
-      } else if (field.includes('tech') || field.includes('comp') || careerLower.includes('software') || careerLower.includes('data') || careerLower.includes('engineer')) {
-        assessmentDomainCounts.Technology += 1;
-      } else if (field.includes('bus') || field.includes('comm') || careerLower.includes('business') || careerLower.includes('analyst') || careerLower.includes('banker') || careerLower.includes('finance')) {
-        assessmentDomainCounts.Business += 1;
-      } else if (field.includes('med') || field.includes('health') || careerLower.includes('doctor') || careerLower.includes('pharm') || careerLower.includes('mbbs') || careerLower.includes('biomedical')) {
-        assessmentDomainCounts.Medical += 1;
-      } else {
-        assessmentDomainCounts.Arts += 1;
-      }
-    });
-  } else {
-    Object.assign(assessmentDomainCounts, summary.domainCounts);
-    Object.assign(assessmentCareerCounts, summary.careerCounts);
-  }
+  assessmentEntries.forEach(({ field, career }) => {
+    if (career) assessmentCareerCounts[career] = (assessmentCareerCounts[career] || 0) + 1;
+    assessmentDomainCounts[assessmentDomainOf(field, career)] += 1;
+  });
+  const actualAssessmentCount = assessmentEntries.length;
+  const totalAssessments = Math.max(1, actualAssessmentCount);
 
   const sortedCareersList = Object.entries(assessmentCareerCounts).sort((a, b) => b[1] - a[1]);
 
@@ -1799,19 +1804,9 @@ function AdminOverview({ data, onNavigate }) {
   };
 
   assessments.forEach((a) => {
-    const field = (a.highest_category || a.matchedField || a.field || a.category || (a.result?.matchedField) || '').toLowerCase();
-    const career = (a.recommendation || a.career || a.recommendedCareer || (a.result?.career) || '').toLowerCase();
-    if (field.includes('engin') || career.includes('civil') || career.includes('mechanical') || career.includes('electrical') || career.includes('chemical')) {
-      domainAptitudeCounts.Engineering += 1;
-    } else if (field.includes('tech') || field.includes('comp') || career.includes('software') || career.includes('ai') || career.includes('data') || career.includes('developer') || career.includes('engineer')) {
-      domainAptitudeCounts.Technology += 1;
-    } else if (field.includes('bus') || field.includes('comm') || career.includes('business') || career.includes('finance') || career.includes('market') || career.includes('analyst') || career.includes('banker')) {
-      domainAptitudeCounts.Business += 1;
-    } else if (field.includes('med') || field.includes('health') || career.includes('doctor') || career.includes('pharm') || career.includes('bio') || career.includes('nurse') || career.includes('mbbs')) {
-      domainAptitudeCounts.Medical += 1;
-    } else {
-      domainAptitudeCounts.Arts += 1;
-    }
+    const field = a.highest_category || a.matchedField || a.field || a.category || a.result?.matchedField;
+    const career = a.recommendation || a.career || a.recommendedCareer || a.result?.career;
+    domainAptitudeCounts[assessmentDomainOf(field, career)] += 1;
   });
 
   const totalAptitude = Math.max(1, totalAssessments || Object.values(domainAptitudeCounts).reduce((a, b) => a + b, 0));
@@ -3368,15 +3363,27 @@ function AdminDashboard() {
           if (res.users) setUsers(applyUserOverrides(res.users || []));
         }).catch(() => {});
       }
-      const result = await api(`/api/admin/${resource}`);
       if (resource === 'activity') {
+        // The report's charts need the assessment records and chats as well; fetch them with the
+        // activity log and show everything together, so the counts never come from half the data.
+        const [result, assessments, chatbot] = await Promise.all([
+          api('/api/admin/activity'),
+          api('/api/admin/assessments').catch(() => null),
+          api('/api/admin/chatbot-interactions').catch(() => null),
+        ]);
         const persistedActions = getPersistedAdminActions();
         const serverRecords = result.records || [];
         const combined = deduplicateActivities([...persistedActions, ...serverRecords]);
         setRecords(combined);
-        setDashboardData((prev) => ({ ...prev, activity: combined }));
+        setDashboardData((prev) => ({
+          ...prev,
+          activity: combined,
+          assessments: assessments ? (assessments.records || []) : (prev.assessments || []),
+          chatbot: chatbot ? (chatbot.records || []) : (prev.chatbot || []),
+        }));
         return;
       }
+      const result = await api(`/api/admin/${resource}`);
       setRecords((result.records || []).sort((a, b) => timestampValue(b) - timestampValue(a)));
     }
   };
