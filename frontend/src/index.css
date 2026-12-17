@@ -2,27 +2,27 @@
 
 :root {
   --base-font-size: 1rem;
-  --bg: #FAF8F5;
+  --bg: #F4F5FA;
   --surface: #FFFFFF;
-  --text: #2B1B0E;
-  --muted: #6B5347;
-  --border: rgba(61, 43, 31, 0.12);
-  --accent: #8C6020;
-  --accent-hover: #674718;
-  --accent-light: rgba(140, 96, 32, 0.12);
+  --text: #252D42;
+  --muted: #697386;
+  --border: #E2E5EF;
+  --accent: #66749A;
+  --accent-hover: #56638A;
+  --accent-light: rgba(102, 116, 154, 0.12);
 }
 
 :root[data-theme="dark"],
 html.dark,
 html.dark-mode {
-  --bg: #171412;
-  --surface: #231B17;
-  --text: #F7EFE7;
-  --muted: #CBB9A8;
-  --border: #3D2F26;
-  --accent: #C17B3F;
-  --accent-hover: #D4A373;
-  --accent-light: rgba(193, 123, 63, 0.18);
+  --bg: #191F2B;
+  --surface: #252F40;
+  --text: #F1F2F7;
+  --muted: #B5BDCE;
+  --border: #3A465A;
+  --accent: #91A8C5;
+  --accent-hover: #A6BAD3;
+  --accent-light: rgba(145, 168, 197, 0.18);
 }
 
 @tailwind base;
@@ -165,7 +165,7 @@ html.dark-mode .settings-section,
 html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
 html.dark-mode h1, html.dark-mode h2, html.dark-mode h3, html.dark-mode h4, html.dark-mode h5, html.dark-mode h6,
 :root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] h4, :root[data-theme="dark"] h5, :root[data-theme="dark"] h6 {
-  color: var(--text, #f7efe7);
+  color: var(--text, #F1F2F7);
 }
 
 html.dark p,
@@ -213,22 +213,22 @@ html.dark-mode .settings-header p:last-child,
 }
 
 /* Ensure any hardcoded dark text styles switch to high contrast in dark mode */
-html.dark [style*="#3e2723"],
-html.dark-mode [style*="#3e2723"],
-:root[data-theme="dark"] [style*="#3e2723"],
-html.dark [style*="#2b1b0e"],
-html.dark-mode [style*="#2b1b0e"],
-:root[data-theme="dark"] [style*="#2b1b0e"],
-html.dark [style*="#5d4037"],
-html.dark-mode [style*="#5d4037"],
-:root[data-theme="dark"] [style*="#5d4037"],
-html.dark [style*="#5a3e29"],
-html.dark-mode [style*="#5a3e29"],
-:root[data-theme="dark"] [style*="#5a3e29"],
-html.dark [style*="#7a5f4f"],
-html.dark-mode [style*="#7a5f4f"],
-:root[data-theme="dark"] [style*="#7a5f4f"] {
-  color: var(--text, #f7efe7) !important;
+html.dark [style*="#252F40"],
+html.dark-mode [style*="#252F40"],
+:root[data-theme="dark"] [style*="#252F40"],
+html.dark [style*="#191F2B"],
+html.dark-mode [style*="#191F2B"],
+:root[data-theme="dark"] [style*="#191F2B"],
+html.dark [style*="#3A465A"],
+html.dark-mode [style*="#3A465A"],
+:root[data-theme="dark"] [style*="#3A465A"],
+html.dark [style*="#191F2B"],
+html.dark-mode [style*="#191F2B"],
+:root[data-theme="dark"] [style*="#191F2B"],
+html.dark [style*="#56638A"],
+html.dark-mode [style*="#56638A"],
+:root[data-theme="dark"] [style*="#56638A"] {
+  color: var(--text, #F1F2F7) !important;
 }
 
 /* ==========================================================================
@@ -237,241 +237,241 @@ html.dark-mode [style*="#7a5f4f"],
 
 /* Dashboard in Dark Mode */
 html.dark-mode .cg-dashboard {
-  background: #171412;
-  color: #f7efe7;
+  background: #191F2B;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__welcome {
-  background: #281f1a;
-  border-left-color: #c17b3f;
+  background: #252F40;
+  border-left-color: #818daf;
 }
 
 html.dark-mode .cg-dashboard__welcome-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__welcome-body {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .cg-chip {
-  background: #33261f;
-  color: #eadfd4;
-  border-color: #554034;
+  background: #252F40;
+  color: #E2E5EF;
+  border-color: #3A465A;
 }
 
 html.dark-mode .cg-dashboard__profile {
-  background: #231b17;
-  border-color: #3d2f26;
+  background: #191F2B;
+  border-color: #303B50;
 }
 
 html.dark-mode .cg-dashboard__profile-name {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__profile-email {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .cg-dashboard__progress {
-  background: #33261f;
+  background: #252F40;
 }
 
 html.dark-mode .cg-dashboard__progress-fill {
-  background: #c17b3f;
+  background: #818daf;
 }
 
 html.dark-mode .cg-dashboard__hint {
-  color: #a89584;
+  color: #858ea6;
 }
 
 html.dark-mode .cg-dashboard__metric {
-  background: #231b17;
-  border-color: #3d2f26;
+  background: #191F2B;
+  border-color: #303B50;
 }
 
 html.dark-mode .cg-dashboard__metric-label {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 html.dark-mode .cg-dashboard__metric-value {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__metric-hint {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .cg-dashboard__steps-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__step {
-  background: #231b17;
-  border-color: #3d2f26;
+  background: #191F2B;
+  border-color: #303B50;
 }
 
 html.dark-mode .cg-dashboard__step-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-dashboard__step-desc {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .cg-dashboard__iconbox {
-  background: #33261f;
-  color: #f7efe7;
+  background: #252F40;
+  color: #F1F2F7;
 }
 
 html.dark-mode .cg-btn-primary {
-  background: #c17b3f;
+  background: #818daf;
   color: #ffffff;
 }
 
 html.dark-mode .cg-eyebrow {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 /* Landing Page in Dark Mode */
 html.dark-mode .landing-section {
-  background: #171412;
-  color: #f7efe7;
+  background: #191F2B;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-section--soft {
-  background: #201915;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-section__title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-section__title em {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 html.dark-mode .landing-section__body {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .landing-section__eyebrow {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 html.dark-mode .landing-feature-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-feature-card h3 {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-feature-card p {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .landing-career-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-career-card h3 {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-faq-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-faq-card h3 {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-faq-card p {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .landing-testimonial-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-testimonial-card blockquote {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .landing-testimonial-card figcaption {
-  border-top-color: #3d2f26;
-  color: #a89584;
+  border-top-color: #303B50;
+  color: #858ea6;
 }
 
 html.dark-mode .landing-privacy-card,
 html.dark-mode .landing-cta-card {
-  background: #231b17;
-  border-color: #3d2f26;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
 }
 
 html.dark-mode .landing-footer {
-  border-top-color: #3d2f26;
+  border-top-color: #303B50;
 }
 
 html.dark-mode .landing-footer__links a,
 html.dark-mode .landing-footer__links button {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .landing-footer__note {
-  color: #8f7c6e;
+  color: #858ea6;
 }
 
 html.dark-mode .result-emphasis {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 /* Quiz & Results in Dark Mode */
 html.dark-mode .secondary-button {
-  background: #33261f;
-  color: #f7efe7;
-  border-color: #4d3a2e;
+  background: #252F40;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 html.dark-mode .tertiary-button {
-  color: #d4a373;
-  border-color: #5a4638;
+  color: #A6BAD3;
+  border-color: #3A465A;
 }
 
 html.dark-mode .progress-pill {
-  background: #33261f;
-  color: #d4a373;
+  background: #252F40;
+  color: #A6BAD3;
 }
 
 html.dark-mode .category-label {
-  background: #33261f;
-  color: #d4a373;
+  background: #252F40;
+  color: #A6BAD3;
 }
 
 html.dark-mode .muted-text {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark-mode .eyebrow {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 /* ==========================================================================
@@ -496,7 +496,7 @@ html.dark-mode .eyebrow {
 
 .scholarship-header {
   margin-bottom: 28px;
-  border-bottom: 2px solid #d7ccc8;
+  border-bottom: 2px solid #cbd0de;
   padding-bottom: 16px;
 }
 
@@ -504,7 +504,7 @@ html.dark-mode .eyebrow {
   font-size: 42px;
   margin-bottom: 10px;
   margin-top: 0;
-  color: #3e2723;
+  color: #252D42;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -513,7 +513,7 @@ html.dark-mode .eyebrow {
 }
 
 .scholarship-subtitle {
-  color: #6d4c41;
+  color: #252D42;
   font-size: 18px;
   line-height: 1.7;
   max-width: 750px;
@@ -523,16 +523,16 @@ html.dark-mode .eyebrow {
   width: 100%;
   max-width: 560px;
   padding: 13px 15px;
-  border: 1px solid #d7ccc8;
+  border: 1px solid #cbd0de;
   border-radius: 8px;
   background: #ffffff;
-  color: #3e2723;
+  color: #252D42;
   font-size: 16px;
   outline: none;
 }
 
 .scholarship-search-input:focus {
-  border-color: #c17b3f;
+  border-color: #818daf;
 }
 
 /* Every card has the same height: the title, provider and facts each take a fixed number
@@ -549,8 +549,8 @@ html.dark-mode .eyebrow {
   border-radius: 16px;
   padding: 18px 18px 16px;
   box-shadow: 0 2px 10px rgba(62, 39, 35, 0.06);
-  border: 1px solid var(--border, #e3d6c8);
-  border-top: 4px solid #c17b3f;
+  border: 1px solid var(--border, #E2E5EF);
+  border-top: 4px solid #818daf;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -585,7 +585,7 @@ html.dark-mode .eyebrow {
 
 .scholarship-card-badge--eligible { background: #e3f3e8; color: #28734a; border-color: #b9dfc4; }
 .scholarship-card-badge--not-eligible { background: #fbe6e3; color: #a52b22; border-color: #f2c0bc; }
-.scholarship-card-badge--unknown { background: #f3ede6; color: #8a5f1c; border-color: #e2d2c1; }
+.scholarship-card-badge--unknown { background: #F1F2F7; color: #252D42; border-color: #E2E5EF; }
 
 .scholarship-save-btn {
   display: inline-flex;
@@ -593,9 +593,9 @@ html.dark-mode .eyebrow {
   gap: 5px;
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid var(--border, #d7ccc8);
+  border: 1px solid var(--border, #cbd0de);
   background: transparent;
-  color: var(--text, #5d4037);
+  color: var(--text, #252D42);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -605,13 +605,13 @@ html.dark-mode .eyebrow {
 
 .scholarship-save-btn:hover,
 .scholarship-save-btn.is-saved {
-  border-color: #b8863a;
-  background: rgba(193, 123, 63, 0.12);
-  color: #8a5f1c;
+  border-color: #56638A;
+  background: rgba(129, 141, 175, 0.12);
+  color: #252D42;
 }
 
 .scholarship-card-title {
-  color: var(--text, #3e2723);
+  color: var(--text, #252D42);
   font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
@@ -638,8 +638,8 @@ html.dark-mode .eyebrow {
 .scholarship-card-provider {
   margin: 0;
   padding-left: 10px;
-  border-left: 3px solid #e8d5bf;
-  color: var(--muted, #6d4c41);
+  border-left: 3px solid #E2E5EF;
+  color: var(--muted, #252D42);
   font-size: 13.5px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -658,8 +658,8 @@ html.dark-mode .eyebrow {
 }
 
 .scholarship-card-fact {
-  background: #faf6f1;
-  border: 1px solid #efe4d8;
+  background: #F4F5FA;
+  border: 1px solid #E2E5EF;
   border-radius: 10px;
   padding: 8px 10px;
   min-width: 0;
@@ -674,7 +674,7 @@ html.dark-mode .eyebrow {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #9a7b5f;
+  color: #858ea6;
   margin-bottom: 2px;
 }
 
@@ -683,16 +683,16 @@ html.dark-mode .eyebrow {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--text, #3e2723);
+  color: var(--text, #252D42);
   overflow-wrap: anywhere;
 }
 
 .scholarship-nav-btn {
   padding: 9px 16px;
-  border: 1px solid #d7ccc8;
+  border: 1px solid #cbd0de;
   border-radius: 8px;
   background: #fff;
-  color: #3e2723;
+  color: #252D42;
   font-weight: 600;
   cursor: pointer;
 }
@@ -700,7 +700,7 @@ html.dark-mode .eyebrow {
 .scholarship-apply-btn {
   display: block;
   padding: 11px 18px;
-  background: #6d4c41;
+  background: #7783A6;
   color: white;
   text-decoration: none;
   border-radius: 10px;
@@ -710,70 +710,70 @@ html.dark-mode .eyebrow {
 }
 
 .scholarship-apply-btn:hover {
-  background: #5d4037;
+  background: #7783A6;
 }
 
 .scholarship-show-more-btn:hover {
-  background: var(--accent, #c17b3f) !important;
+  background: var(--accent, #818daf) !important;
   color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(193, 123, 63, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(129, 141, 175, 0.3) !important;
 }
 
 /* Dark Mode for Scholarship Finder */
 html.dark .scholarship-page,
 html.dark-mode .scholarship-page,
 :root[data-theme="dark"] .scholarship-page {
-  background: #171412;
-  color: #f7efe7;
+  background: #191F2B;
+  color: #F1F2F7;
 }
 
 html.dark .scholarship-header,
 html.dark-mode .scholarship-header,
 :root[data-theme="dark"] .scholarship-header {
-  border-bottom-color: #3d2f26;
+  border-bottom-color: #303B50;
 }
 
 html.dark .scholarship-card,
 html.dark-mode .scholarship-card,
 :root[data-theme="dark"] .scholarship-card {
-  background: #231c17;
-  border-color: #3d2f26;
+  background: #252F40;
+  border-color: #303B50;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 html.dark .scholarship-title,
 html.dark-mode .scholarship-title,
 :root[data-theme="dark"] .scholarship-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark .scholarship-subtitle,
 html.dark-mode .scholarship-subtitle,
 :root[data-theme="dark"] .scholarship-subtitle {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark .scholarship-search-input,
 html.dark-mode .scholarship-search-input,
 :root[data-theme="dark"] .scholarship-search-input {
-  background: #231b17;
-  color: #f7efe7;
-  border-color: #3d2f26;
+  background: #191F2B;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 html.dark .scholarship-card,
 html.dark-mode .scholarship-card,
 :root[data-theme="dark"] .scholarship-card {
-  background: #231b17;
-  border-color: #3d2f26;
+  background: #191F2B;
+  border-color: #303B50;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 html.dark .scholarship-card-title,
 html.dark-mode .scholarship-card-title,
 :root[data-theme="dark"] .scholarship-card-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark .scholarship-card-provider,
@@ -782,14 +782,14 @@ html.dark-mode .scholarship-card-provider,
 html.dark .scholarship-card-fact dt,
 html.dark-mode .scholarship-card-fact dt,
 :root[data-theme="dark"] .scholarship-card-fact dt {
-  color: #cbb9a8;
+  color: #A6A0CC;
 }
 
 html.dark .scholarship-card-fact,
 html.dark-mode .scholarship-card-fact,
 :root[data-theme="dark"] .scholarship-card-fact {
-  background: #2b221c;
-  border-color: #3d2f26;
+  background: #252F40;
+  border-color: #303B50;
 }
 
 html.dark .scholarship-card-fact dd,
@@ -798,28 +798,28 @@ html.dark-mode .scholarship-card-fact dd,
 html.dark .scholarship-save-btn,
 html.dark-mode .scholarship-save-btn,
 :root[data-theme="dark"] .scholarship-save-btn {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 html.dark .scholarship-nav-btn,
 html.dark-mode .scholarship-nav-btn,
 :root[data-theme="dark"] .scholarship-nav-btn {
-  background: #231b17;
-  color: #f7efe7;
-  border-color: #3d2f26;
+  background: #191F2B;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 html.dark .scholarship-apply-btn,
 html.dark-mode .scholarship-apply-btn,
 :root[data-theme="dark"] .scholarship-apply-btn {
-  background: #c17b3f;
+  background: #818daf;
   color: #ffffff;
 }
 
 html.dark .scholarship-apply-btn:hover,
 html.dark-mode .scholarship-apply-btn:hover,
 :root[data-theme="dark"] .scholarship-apply-btn:hover {
-  background: #b06b32;
+  background: #56638A;
 }
 
 .admin-shell {
@@ -828,29 +828,29 @@ html.dark-mode .scholarship-apply-btn:hover,
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at top left, rgba(214, 191, 168, 0.25), transparent 35%),
-    radial-gradient(circle at bottom right, rgba(124, 93, 66, 0.12), transparent 30%),
-    linear-gradient(180deg, #F6EFE7 0%, #FAF8F5 100%);
+    radial-gradient(circle at top left, rgba(205, 210, 223, 0.25), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(86, 99, 138, 0.12), transparent 30%),
+    linear-gradient(180deg, #F1F2F7 0%, #F4F5FA 100%);
 }
 
 html.dark-mode .admin-shell {
-  background: #171412;
+  background: #191F2B;
 }
 
 .admin-panel {
   width: min(480px, 100%);
   padding: 38px 36px;
   background: #ffffff;
-  border: 1px solid rgba(43, 33, 24, 0.1);
+  border: 1px solid rgba(25, 31, 43, 0.1);
   border-radius: 20px;
-  box-shadow: 0 20px 48px rgba(43, 33, 24, 0.08);
-  color: #2b1b0e;
+  box-shadow: 0 20px 48px rgba(25, 31, 43, 0.08);
+  color: #252D42;
 }
 
 html.dark-mode .admin-panel {
-  background: #211b18;
-  border-color: #40342d;
-  color: #f7efe7;
+  background: #191F2B;
+  border-color: #303B50;
+  color: #F1F2F7;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
@@ -865,14 +865,14 @@ html.dark-mode .admin-panel {
   width: 44px;
   height: 44px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #7c5d42, #5a3e29);
-  color: #fff8f0;
+  background: linear-gradient(135deg, #66749A, #56638A);
+  color: #F4F5FA;
   display: grid;
   place-items: center;
   font-family: inherit;
   font-weight: 800;
   font-size: 1.15rem;
-  box-shadow: 0 8px 20px rgba(124, 93, 66, 0.22);
+  box-shadow: 0 8px 20px rgba(86, 99, 138, 0.22);
 }
 
 .admin-login-brand-text {
@@ -886,24 +886,24 @@ html.dark-mode .admin-panel {
   font-family: inherit;
   font-weight: 700;
   font-size: 1.2rem !important;
-  color: #2b1b0e !important;
+  color: #252D42 !important;
 }
 
 html.dark-mode .admin-login-brand-name {
-  color: #f7efe7 !important;
+  color: #F1F2F7 !important;
 }
 
 .admin-login-brand-sub {
   display: block;
   font-size: 0.78rem !important;
-  color: #8c7362 !important;
+  color: #858ea6 !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
 }
 
 html.dark-mode .admin-login-brand-sub {
-  color: #c9b4a4 !important;
+  color: #c5cbda !important;
 }
 
 .admin-login-title {
@@ -912,22 +912,22 @@ html.dark-mode .admin-login-brand-sub {
   font-size: 1.75rem !important;
   line-height: 1.25 !important;
   margin: 6px 0 8px !important;
-  color: #2b1b0e;
+  color: #252D42;
 }
 
 html.dark-mode .admin-login-title {
-  color: #f7efe7;
+  color: #F1F2F7;
 }
 
 .admin-login-desc {
-  color: #6d5b4e;
+  color: #252D42;
   font-size: 0.94rem;
   margin-bottom: 22px;
   line-height: 1.45;
 }
 
 html.dark-mode .admin-login-desc {
-  color: #c9b4a4;
+  color: #c5cbda;
 }
 
 .admin-nowrap {
@@ -943,41 +943,41 @@ html.dark-mode .admin-login-desc {
 .admin-form label {
   font-weight: 600;
   font-size: 0.92rem;
-  color: #2b1b0e;
+  color: #252D42;
   margin-bottom: 5px;
   display: block;
 }
 
 html.dark-mode .admin-form label {
-  color: #f0f2f7;
+  color: #F1F2F7;
 }
 
 .admin-form input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid rgba(43, 33, 24, 0.16);
+  border: 1px solid rgba(25, 31, 43, 0.16);
   border-radius: 10px;
   background: #fff;
-  color: #2b1b0e;
+  color: #252D42;
   font-size: 0.95rem;
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 html.dark-mode .admin-form input {
-  background: #171412;
-  color: #f0f2f7;
-  border-color: #40342d;
+  background: #191F2B;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 .admin-form input:focus {
   outline: none;
-  border-color: #7c5d42;
-  box-shadow: 0 0 0 3px rgba(124, 93, 66, 0.15);
+  border-color: #66749A;
+  box-shadow: 0 0 0 3px rgba(86, 99, 138, 0.15);
 }
 
 .admin-submit-btn {
-  background: linear-gradient(135deg, #7c5d42, #5a3e29) !important;
+  background: linear-gradient(135deg, #66749A, #56638A) !important;
   color: #ffffff !important;
   border: none !important;
   padding: 13px 20px !important;
@@ -990,7 +990,7 @@ html.dark-mode .admin-form input {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 4px 14px rgba(90, 62, 41, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(58, 70, 90, 0.25) !important;
 }
 
 .admin-submit-btn:hover {
@@ -1048,15 +1048,15 @@ html.dark-mode .admin-notice {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: linear-gradient(180deg, #F7EFE7 0%, #F5EDE5 100%);
+  background: linear-gradient(180deg, #F1F2F7 0%, #F1F2F7 100%);
 }
 
 .card {
   width: min(720px, 100%);
-  background: rgba(255, 248, 240, 0.94);
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   border-radius: 28px;
-  box-shadow: 0 24px 60px rgba(43, 33, 24, 0.12);
+  box-shadow: 0 24px 60px rgba(25, 31, 43, 0.12);
   padding: 28px;
   font-size: var(--base-font-size, 1rem);
 }
@@ -1071,7 +1071,7 @@ html.dark-mode .admin-notice {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-size: 0.78rem;
-  color: #7c5d42;
+  color: #252D42;
   font-weight: 700;
 }
 
@@ -1094,7 +1094,7 @@ h2 {
 }
 
 .muted-text {
-  color: #7a5f4f;
+  color: #56638A;
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -1112,21 +1112,21 @@ h2 {
 
 .primary-button,
 .option-button {
-  background: linear-gradient(135deg, #7c5d42 0%, #5a3e29 100%);
+  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
   color: #ffffff;
-  box-shadow: 0 12px 24px rgba(124, 93, 66, 0.25);
+  box-shadow: 0 12px 24px rgba(86, 99, 138, 0.25);
 }
 
 .secondary-button {
-  background: #f0e2d4;
-  color: #2b1b0e;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  background: #E2E5EF;
+  color: #252D42;
+  border: 1px solid rgba(25, 31, 43, 0.08);
 }
 
 .tertiary-button {
   background: transparent;
-  color: #2b1b0e;
-  border: 1px dashed rgba(124, 93, 66, 0.35);
+  color: #252D42;
+  border: 1px dashed rgba(86, 99, 138, 0.35);
 }
 
 .primary-button:hover,
@@ -1148,8 +1148,8 @@ h2 {
 }
 
 .progress-pill {
-  background: rgba(214, 191, 168, 0.2);
-  color: #5a3e29;
+  background: rgba(205, 210, 223, 0.2);
+  color: #252D42;
   border-radius: 999px;
   padding: 8px 12px;
   font-size: 0.9rem;
@@ -1162,15 +1162,15 @@ h2 {
   margin-bottom: 18px;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(124, 93, 66, 0.08);
-  color: #5a3e29;
+  background: rgba(86, 99, 138, 0.08);
+  color: #252D42;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .muted-text {
-  color: #7a5f4f;
+  color: #56638A;
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -1188,21 +1188,21 @@ h2 {
 
 .primary-button,
 .option-button {
-  background: linear-gradient(135deg, #7c5d42 0%, #5a3e29 100%);
+  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
   color: #ffffff;
-  box-shadow: 0 12px 24px rgba(124, 93, 66, 0.25);
+  box-shadow: 0 12px 24px rgba(86, 99, 138, 0.25);
 }
 
 .secondary-button {
-  background: #f0e2d4;
-  color: #2b1b0e;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  background: #E2E5EF;
+  color: #252D42;
+  border: 1px solid rgba(25, 31, 43, 0.08);
 }
 
 .tertiary-button {
   background: transparent;
-  color: #2b1b0e;
-  border: 1px dashed rgba(124, 93, 66, 0.35);
+  color: #252D42;
+  border: 1px dashed rgba(86, 99, 138, 0.35);
 }
 
 .primary-button:hover,
@@ -1224,8 +1224,8 @@ h2 {
 }
 
 .progress-pill {
-  background: rgba(214, 191, 168, 0.2);
-  color: #5a3e29;
+  background: rgba(205, 210, 223, 0.2);
+  color: #252D42;
   border-radius: 999px;
   padding: 8px 12px;
   font-size: 0.9rem;
@@ -1238,8 +1238,8 @@ h2 {
   margin-bottom: 18px;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(214, 191, 168, 0.15);
-  color: #5a3e29;
+  background: rgba(205, 210, 223, 0.15);
+  color: #252D42;
   font-size: 0.92rem;
   font-weight: 700;
 }
@@ -1257,14 +1257,14 @@ h2 {
 
 .option-button {
   background: rgba(255, 255, 255, 0.68);
-  color: #2b1b0e;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  color: #252D42;
+  border: 1px solid rgba(25, 31, 43, 0.08);
   text-align: center;
 }
 
 .option-button.selected {
-  background: linear-gradient(135deg, rgba(124, 93, 66, 0.18) 0%, rgba(90, 62, 41, 0.22) 100%);
-  border-color: #7c5d42;
+  background: linear-gradient(135deg, rgba(86, 99, 138, 0.18) 0%, rgba(58, 70, 90, 0.22) 100%);
+  border-color: #66749A;
 }
 
 .button-row {
@@ -1286,7 +1286,7 @@ h2 {
   border-radius: 18px;
   padding: 18px;
   margin: 18px 0;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
 }
 
 .result-panel h2 {
@@ -1299,7 +1299,7 @@ h2 {
   margin: 0;
   display: grid;
   gap: 8px;
-  color: #5a3e29;
+  color: #252D42;
 }
 
 /* Career Assessment Report Action Buttons */
@@ -1324,9 +1324,9 @@ h2 {
   gap: 10px;
   white-space: nowrap;
   border: none;
-  background: linear-gradient(135deg, #7c5d42 0%, #5a3e29 100%);
+  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
   color: #ffffff;
-  box-shadow: 0 12px 24px rgba(124, 93, 66, 0.25);
+  box-shadow: 0 12px 24px rgba(86, 99, 138, 0.25);
   cursor: pointer;
   transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
   flex-shrink: 0;
@@ -1341,7 +1341,7 @@ h2 {
 }
 
 .result-btn-primary:focus-visible {
-  outline: 2px solid #7c5d42;
+  outline: 2px solid #66749A;
   outline-offset: 2px;
 }
 
@@ -1358,8 +1358,8 @@ h2 {
   gap: 8px;
   white-space: nowrap;
   background: transparent;
-  color: #2b1b0e;
-  border: 1px solid rgba(43, 33, 24, 0.15);
+  color: #252D42;
+  border: 1px solid rgba(25, 31, 43, 0.15);
   cursor: pointer;
   transition: transform 150ms ease, opacity 150ms ease;
   flex-shrink: 0;
@@ -1375,7 +1375,7 @@ h2 {
 }
 
 .result-btn-secondary:focus-visible {
-  outline: 2px solid #7c5d42;
+  outline: 2px solid #66749A;
   outline-offset: 2px;
 }
 
@@ -1405,7 +1405,7 @@ h2 {
   background: transparent;
   border: none;
   box-shadow: none;
-  color: #7a5f4f;
+  color: #56638A;
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
@@ -1423,7 +1423,7 @@ h2 {
 }
 
 .result-link-tertiary:focus-visible {
-  outline: 2px solid #7c5d42;
+  outline: 2px solid #66749A;
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -1436,9 +1436,9 @@ h2 {
   align-items: center;
   justify-content: space-between;
   padding: 12px 20px;
-  background: #f0e2d4;
-  color: #2b1b0e;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  background: #E2E5EF;
+  color: #252D42;
+  border: 1px solid rgba(25, 31, 43, 0.08);
   cursor: pointer;
   text-align: left;
   transition: transform 150ms ease, opacity 150ms ease;
@@ -1455,23 +1455,23 @@ h2 {
 }
 
 .scholarship-row-card:focus-visible {
-  outline: 2px solid #7c5d42;
+  outline: 2px solid #66749A;
   outline-offset: 2px;
 }
 
 html.dark-mode .result-btn-secondary {
-  color: #f7efe7;
-  border-color: #4d3a2e;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 html.dark-mode .result-link-tertiary {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 html.dark-mode .scholarship-row-card {
-  background: #33261f;
-  color: #f7efe7;
-  border-color: #4d3a2e;
+  background: #252F40;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 /* Dashboard layout */
@@ -1480,9 +1480,9 @@ html.dark-mode .scholarship-row-card {
   top: 16px;
   left: 16px;
   z-index: 60;
-  border: 1px solid rgba(43, 33, 24, 0.12);
-  background: rgba(255, 248, 240, 0.94);
-  color: #2b1b0e;
+  border: 1px solid rgba(25, 31, 43, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: #252D42;
   border-radius: 999px;
   padding: 10px 16px;
   font-weight: 700;
@@ -1490,16 +1490,16 @@ html.dark-mode .scholarship-row-card {
 }
 
 .global-home-button:hover {
-  border-color: rgba(124, 93, 66, 0.35);
+  border-color: rgba(86, 99, 138, 0.35);
 }
 
 .dashboard-screen {
   min-height: 100vh;
   padding: 28px 20px 36px;
   background:
-    radial-gradient(circle at top left, rgba(214, 191, 168, 0.2), transparent 28%),
-    radial-gradient(circle at top right, rgba(124, 93, 66, 0.12), transparent 22%),
-    linear-gradient(180deg, #f8f1ea 0%, #f4eadf 100%);
+    radial-gradient(circle at top left, rgba(205, 210, 223, 0.2), transparent 28%),
+    radial-gradient(circle at top right, rgba(86, 99, 138, 0.12), transparent 22%),
+    linear-gradient(180deg, #F1F2F7 0%, #E2E5EF 100%);
 }
 
 .dashboard-shell {
@@ -1516,12 +1516,12 @@ html.dark-mode .scholarship-row-card {
   gap: 14px;
   padding: 14px 18px;
   border-radius: 18px;
-  background: rgba(255, 248, 240, 0.96);
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   position: sticky;
   top: 10px;
   z-index: 30;
-  box-shadow: 0 14px 28px rgba(43, 33, 24, 0.08);
+  box-shadow: 0 14px 28px rgba(25, 31, 43, 0.08);
 }
 
 .dashboard-home-button {
@@ -1547,8 +1547,8 @@ html.dark-mode .scholarship-row-card {
   height: 40px;
   border-radius: 999px;
   border: 0;
-  background: #7a5234;
-  color: #f8f4ef;
+  background: #7783A6;
+  color: #F4F5FA;
   font-size: 1.35rem;
   line-height: 1;
   font-weight: 700;
@@ -1573,14 +1573,14 @@ html.dark-mode .scholarship-row-card {
 }
 
 .dashboard-delete-label {
-  color: #5a3e29;
+  color: #252D42;
   font-size: 0.92rem;
   font-weight: 600;
 }
 
 .dashboard-delete-input {
   border-radius: 12px;
-  border: 1px solid rgba(43, 33, 24, 0.12);
+  border: 1px solid rgba(25, 31, 43, 0.12);
   padding: 10px 12px;
   font-size: 0.95rem;
   background: rgba(255, 255, 255, 0.9);
@@ -1602,8 +1602,8 @@ html.dark-mode .scholarship-row-card {
   text-align: left;
   padding: 30px;
   background:
-    linear-gradient(135deg, rgba(124, 93, 66, 0.08), transparent 42%),
-    rgba(255, 248, 240, 0.96);
+    linear-gradient(135deg, rgba(86, 99, 138, 0.08), transparent 42%),
+    rgba(255, 255, 255, 0.96);
 }
 
 .dashboard-hero-copy h1 {
@@ -1627,14 +1627,14 @@ html.dark-mode .scholarship-row-card {
 .dashboard-action-item span,
 .dashboard-progress-card p,
 .dashboard-profile-card p {
-  color: #7a5f4f;
+  color: #56638A;
 }
 
 .dashboard-pills span {
   padding: 10px 14px;
   border-radius: 999px;
-  background: rgba(214, 191, 168, 0.16);
-  border: 1px solid rgba(124, 93, 66, 0.08);
+  background: rgba(205, 210, 223, 0.16);
+  border: 1px solid rgba(86, 99, 138, 0.08);
   font-weight: 600;
 }
 
@@ -1647,9 +1647,9 @@ html.dark-mode .scholarship-row-card {
 .dashboard-progress-card {
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 18px;
-  box-shadow: 0 18px 40px rgba(43, 33, 24, 0.08);
+  box-shadow: 0 18px 40px rgba(25, 31, 43, 0.08);
 }
 
 .dashboard-profile-card {
@@ -1665,9 +1665,9 @@ html.dark-mode .scholarship-row-card {
   display: grid;
   place-items: center;
   font-weight: 800;
-  color: #fff8f0;
-  background: linear-gradient(135deg, #7c5d42, #5a3e29);
-  box-shadow: 0 16px 30px rgba(124, 93, 66, 0.25);
+  color: #F4F5FA;
+  background: linear-gradient(135deg, #66749A, #56638A);
+  box-shadow: 0 16px 30px rgba(86, 99, 138, 0.25);
 }
 
 .dashboard-profile-card h2,
@@ -1690,19 +1690,19 @@ html.dark-mode .scholarship-row-card {
 }
 
 .dashboard-progress-head span {
-  color: #7a5f4f;
+  color: #56638A;
   font-weight: 600;
 }
 
 .dashboard-progress-head strong {
   font-size: 1.15rem;
-  color: #2b1b0e;
+  color: #252D42;
 }
 
 .dashboard-progress-track {
   height: 10px;
   border-radius: 999px;
-  background: rgba(214, 191, 168, 0.25);
+  background: rgba(205, 210, 223, 0.25);
   overflow: hidden;
 }
 
@@ -1711,7 +1711,7 @@ html.dark-mode .scholarship-row-card {
   width: 67%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(135deg, #7c5d42 0%, #5a3e29 100%);
+  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
 }
 
 .dashboard-progress-card p {
@@ -1736,13 +1736,13 @@ html.dark-mode .scholarship-row-card {
 .dashboard-metric-card h3 {
   margin: 10px 0 8px;
   font-size: clamp(1.8rem, 4vw, 2.35rem);
-  color: #2b1b0e;
+  color: #252D42;
 }
 
 .dashboard-metric-card span {
   display: block;
   line-height: 1.6;
-  color: #7a5f4f;
+  color: #56638A;
 }
 
 .dashboard-main-grid {
@@ -1816,7 +1816,7 @@ html.dark-mode .scholarship-row-card {
   width: 100%;
   text-align: left;
   border-radius: 18px;
-  border: 1px solid rgba(43, 33, 24, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   background: rgba(255, 255, 255, 0.72);
   padding: 16px;
   display: grid;
@@ -1826,12 +1826,12 @@ html.dark-mode .scholarship-row-card {
 
 .dashboard-action-item:hover {
   transform: translateY(-1px);
-  border-color: rgba(124, 93, 66, 0.22);
-  box-shadow: 0 14px 28px rgba(43, 33, 24, 0.08);
+  border-color: rgba(86, 99, 138, 0.22);
+  box-shadow: 0 14px 28px rgba(25, 31, 43, 0.08);
 }
 
 .dashboard-action-item strong {
-  color: #2b1b0e;
+  color: #252D42;
 }
 
 .dashboard-action-item span {
@@ -1840,7 +1840,7 @@ html.dark-mode .scholarship-row-card {
 
 .dashboard-danger-button {
   background: linear-gradient(135deg, #b42318 0%, #7a1d14 100%);
-  color: #fff8f0;
+  color: #F4F5FA;
   border-color: transparent;
 }
 
@@ -1934,19 +1934,29 @@ html.dark-mode .scholarship-row-card {
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #F7EFE7;
-  --card: #FFF8F0;
-  --primary: #7C5D42;
-  --secondary: #A68A73;
-  --text: #2b1b0e;
-  --muted: rgba(43, 27, 14, 0.45);
+  --bg: #F4F5FA;
+  --card: #FFFFFF;
+  --primary: #66749A;
+  --secondary: #A6A0CC;
+  --text: #252D42;
+  --muted: #697386;
+}
+
+html.dark,
+html.dark-mode {
+  --bg: #191F2B;
+  --card: #252F40;
+  --primary: #91A8C5;
+  --secondary: #AAA5D5;
+  --text: #F1F2F7;
+  --muted: #B5BDCE;
 }
 
 /* ============================== */
 /* CareerGuide Dashboard (theme match) */
 /* ============================== */
 .cg-dashboard {
-  background: #FAF8F5;
+  background: #F4F5FA;
   padding: 3.5rem 2rem 2rem;
 }
 
@@ -1959,7 +1969,7 @@ html.dark-mode .scholarship-row-card {
 
 .cg-card {
   background: #fff;
-  border: 0.5px solid rgba(61, 43, 31, 0.08);
+  border: 0.5px solid rgba(25, 31, 43, 0.08);
   border-radius: 12px;
   padding: 1rem 1.25rem;
 }
@@ -1969,7 +1979,7 @@ html.dark-mode .scholarship-row-card {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #9C8478;
+  color: #858ea6;
   font-family: Arial, sans-serif;
 }
 
@@ -1978,20 +1988,20 @@ html.dark-mode .scholarship-row-card {
 }
 
 .cg-chip {
-  background: #EDE8E3;
-  border: 0.5px solid rgba(46, 27, 14, 0.18);
+  background: #F1F2F7;
+  border: 0.5px solid rgba(25, 31, 43, 0.18);
   border-radius: 12px;
   padding: 4px 10px;
   font-size: 0.8rem;
-  color: #2E1B0E;
+  color: #252D42;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
 .cg-btn-primary {
-  background: #2E1B0E;
-  color: #FAF8F5;
+  background: #56638A;
+  color: #F4F5FA;
   border-radius: 16px;
   font-size: 0.9rem;
   padding: 7px 14px;
@@ -2010,7 +2020,7 @@ html.dark-mode .scholarship-row-card {
 
 .cg-dashboard__welcome {
   border-radius: 0 12px 12px 0;
-  border-left: 3px solid #2E1B0E;
+  border-left: 3px solid #56638A;
   padding: 1.25rem 1.5rem;
 }
 
@@ -2019,14 +2029,14 @@ html.dark-mode .scholarship-row-card {
   font-family: Georgia, serif;
   font-size: 2.35rem;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
   line-height: 1.2;
 }
 
 .cg-dashboard__welcome-body {
   margin: 0.65rem 0 0;
   font-size: 1.15rem;
-  color: #6B5347;
+  color: #56638A;
   line-height: 1.65;
 }
 
@@ -2047,15 +2057,15 @@ html.dark-mode .scholarship-row-card {
   gap: 10px;
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 0.5px solid rgba(61, 43, 31, 0.08);
+  border-bottom: 0.5px solid rgba(25, 31, 43, 0.08);
 }
 
 .cg-dashboard__avatar {
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  background: #2E1B0E;
-  color: #FAF8F5;
+  background: #56638A;
+  color: #F4F5FA;
   display: grid;
   place-items: center;
   font-size: 15px;
@@ -2065,12 +2075,12 @@ html.dark-mode .scholarship-row-card {
 .cg-dashboard__profile-name {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .cg-dashboard__profile-email {
   font-size: 0.9rem;
-  color: #9C8478;
+  color: #858ea6;
 }
 
 .cg-dashboard__completion {
@@ -2080,14 +2090,14 @@ html.dark-mode .scholarship-row-card {
   font-family: Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #2E1B0E;
+  color: #252D42;
 }
 
 .cg-dashboard__progress {
   margin-top: 8px;
   height: 6px;
   border-radius: 10px;
-  background: rgba(46, 27, 14, 0.1);
+  background: rgba(25, 31, 43, 0.1);
   overflow: hidden;
 }
 
@@ -2096,13 +2106,13 @@ html.dark-mode .scholarship-row-card {
   width: 67%;
   height: 100%;
   border-radius: inherit;
-  background: #2E1B0E;
+  background: #56638A;
 }
 
 .cg-dashboard__hint {
   margin: 10px 0 0;
   font-size: 0.95rem;
-  color: #9C8478;
+  color: #858ea6;
   line-height: 1.5;
 }
 
@@ -2116,7 +2126,7 @@ html.dark-mode .scholarship-row-card {
 .cg-dashboard__metric {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  border-top: 3px solid #2E1B0E;
+  border-top: 3px solid #56638A;
   min-height: 130px;
   height: auto;
   display: flex;
@@ -2126,7 +2136,7 @@ html.dark-mode .scholarship-row-card {
 }
 
 .cg-dashboard__metric--0 {
-  border-top-color: #2E1B0E;
+  border-top-color: #56638A;
 }
 
 .cg-dashboard__metric--1 {
@@ -2134,7 +2144,7 @@ html.dark-mode .scholarship-row-card {
 }
 
 .cg-dashboard__metric--2 {
-  border-top-color: #378ADD;
+  border-top-color: #66749A;
 }
 
 .cg-dashboard__metric-label {
@@ -2142,7 +2152,7 @@ html.dark-mode .scholarship-row-card {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #9C8478;
+  color: #858ea6;
   margin-bottom: 8px;
 }
 
@@ -2150,14 +2160,14 @@ html.dark-mode .scholarship-row-card {
   font-family: Georgia, serif;
   font-size: 36px;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
   line-height: 1;
 }
 
 .cg-dashboard__metric-hint {
   margin-top: 8px;
   font-size: 14.5px;
-  color: #6B5347;
+  color: #56638A;
   line-height: 1.55;
 }
 
@@ -2166,7 +2176,7 @@ html.dark-mode .scholarship-row-card {
   font-family: Georgia, serif;
   font-size: 1.35rem;
   font-weight: 600;
-  color: #1C0E05;
+  color: #252D42;
   text-align: center;
 }
 
@@ -2203,8 +2213,8 @@ html.dark-mode .scholarship-row-card {
 }
 
 .cg-dashboard__iconbox--career {
-  background: #FAEEDA;
-  color: #854F0B;
+  background: #E2E5EF;
+  color: #66749A;
 }
 
 .cg-dashboard__iconbox--university {
@@ -2220,13 +2230,13 @@ html.dark-mode .scholarship-row-card {
 .cg-dashboard__step-title {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #1C0E05;
+  color: #252D42;
   margin-bottom: 4px;
 }
 
 .cg-dashboard__step-desc {
   font-size: 0.98rem;
-  color: #6B5347;
+  color: #56638A;
   line-height: 1.55;
 }
 
@@ -2271,7 +2281,7 @@ html.dark-mode .scholarship-row-card {
 .nav-actions .btn {
   background: transparent;
   color: var(--text);
-  border: 1px solid rgba(248, 250, 252, 0.08);
+  border: 1px solid rgba(244, 245, 250, 0.08);
   padding: 8px 14px;
   border-radius: 10px;
   transition: transform 0.15s ease, background 0.15s ease;
@@ -2325,15 +2335,15 @@ html.dark-mode .scholarship-row-card {
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, var(--primary), #4f46e5);
+  background: linear-gradient(90deg, var(--primary), #7e8bad);
   color: var(--text);
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.16);
+  box-shadow: 0 10px 30px rgba(86, 99, 138, 0.16);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.22);
+  box-shadow: 0 18px 40px rgba(86, 99, 138, 0.22);
 }
 
 .btn-secondary {
@@ -2368,7 +2378,7 @@ html.dark-mode .scholarship-row-card {
   border-radius: 14px;
   padding: 18px;
   border: 1px solid rgba(255, 255, 255, 0.03);
-  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  box-shadow: 0 8px 30px rgba(10, 11, 15, 0.6);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -2564,7 +2574,7 @@ html.dark-mode .scholarship-row-card {
 }
 
 .app-navbar__bullet {
-  color: #9C8478;
+  color: #858ea6;
   font-size: 11px;
   line-height: 1;
 }
@@ -2572,15 +2582,15 @@ html.dark-mode .scholarship-row-card {
 .app-navbar__divider {
   width: 0.5px;
   height: 18px;
-  background: rgba(61, 43, 31, 0.18);
+  background: rgba(25, 31, 43, 0.18);
   display: inline-block;
 }
 
 .app-navbar__logout {
   min-height: 28px;
   padding: 0 12px;
-  background: #2E1B0E;
-  color: #FAF8F5;
+  background: #56638A;
+  color: #F4F5FA;
   border-radius: 20px;
 }
 
@@ -2600,8 +2610,8 @@ html.dark-mode .scholarship-row-card {
   height: 40px;
   border-radius: 999px;
   border: 0;
-  background: #7a5234;
-  color: #f8f4ef;
+  background: #7783A6;
+  color: #F4F5FA;
   font-size: 1.35rem;
   line-height: 1;
   font-weight: 700;
@@ -2617,9 +2627,9 @@ html.dark-mode .scholarship-row-card {
   width: min(290px, 88vw);
   padding: 20px;
   border-radius: 18px;
-  background: rgba(250, 248, 245, 0.98);
-  border: 1px solid rgba(61, 43, 31, 0.12);
-  box-shadow: 0 18px 34px rgba(43, 33, 24, 0.12);
+  background: rgba(244, 245, 250, 0.98);
+  border: 1px solid rgba(25, 31, 43, 0.12);
+  box-shadow: 0 18px 34px rgba(25, 31, 43, 0.12);
   display: grid;
   gap: 8px;
   z-index: 30;
@@ -2642,15 +2652,15 @@ html.dark-mode .scholarship-row-card {
   align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(61, 43, 31, 0.08);
+  border-bottom: 1px solid rgba(25, 31, 43, 0.08);
 }
 
 .app-navbar__hero-menu-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #7A5234;
-  color: #FAF8F5;
+  background: #7783A6;
+  color: #F4F5FA;
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -2662,13 +2672,13 @@ html.dark-mode .scholarship-row-card {
   font-size: 0.76rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #7a5234;
+  color: #252D42;
   font-weight: 700;
 }
 
 .app-navbar__hero-menu-email {
   font-size: 0.92rem;
-  color: #6b5347;
+  color: #56638A;
   word-break: break-word;
 }
 
@@ -2676,15 +2686,15 @@ html.dark-mode .scholarship-row-card {
   border: 0;
   border-radius: 14px;
   padding: 11px 12px;
-  background: #ede8e3;
-  color: #2e1b0e;
+  background: #F1F2F7;
+  color: #252D42;
   font-size: 0.9rem;
   font-weight: 600;
   text-align: left;
 }
 
 .app-navbar__hero-menu-item--danger {
-  background: rgba(124, 93, 66, 0.1);
+  background: rgba(86, 99, 138, 0.1);
 }
 
 .app-navbar__hero-menu-item+.app-navbar__hero-menu-item {
@@ -2705,7 +2715,7 @@ html.dark-mode .scholarship-row-card {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #2E1B0E;
+  background: #56638A;
   display: grid;
   place-items: center;
   flex: 0 0 32px;
@@ -2743,8 +2753,8 @@ html.dark-mode .scholarship-row-card {
   position: sticky;
   top: 52px;
   z-index: 70;
-  background: #FAF8F5;
-  border-bottom: 2px solid rgba(61, 43, 31, 0.08);
+  background: #F4F5FA;
+  border-bottom: 2px solid rgba(25, 31, 43, 0.08);
   padding: 2rem 2rem 2rem 2rem;
   margin-top: 3.5rem;
   margin-bottom: 1rem;
@@ -2770,12 +2780,12 @@ html.dark-mode .scholarship-row-card {
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   line-height: 1.06;
   font-weight: 700;
-  color: #1C0E05;
-  text-shadow: 0 1px 0 rgba(122, 82, 52, 0.28);
+  color: #252D42;
+  text-shadow: 0 1px 0 rgba(86, 99, 138, 0.28);
 }
 
 .app-navbar__hero-title span {
-  color: #7a5234;
+  color: #252D42;
 }
 
 .app-navbar__hero-body {
@@ -2783,7 +2793,7 @@ html.dark-mode .scholarship-row-card {
   max-width: 420px;
   font-size: 12px;
   line-height: 1.75;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .app-navbar__hero-actions {
@@ -2802,8 +2812,8 @@ html.dark-mode .scholarship-row-card {
   font-size: 11px;
   font-weight: 700;
   background: transparent;
-  border-color: rgba(46, 27, 14, 0.3);
-  color: #2E1B0E;
+  border-color: rgba(25, 31, 43, 0.3);
+  color: #252D42;
   cursor: pointer;
 }
 
@@ -2817,14 +2827,14 @@ html.dark-mode .scholarship-row-card {
 }
 
 .app-navbar__hero-button--primary {
-  background: #2E1B0E;
-  color: #FAF8F5;
+  background: #56638A;
+  color: #F4F5FA;
 }
 
 .app-navbar__hero-button--ghost {
   background: transparent;
-  border-color: rgba(46, 27, 14, 0.3);
-  color: #2E1B0E;
+  border-color: rgba(25, 31, 43, 0.3);
+  color: #252D42;
 }
 
 .app-navbar__hero-stats {
@@ -2833,7 +2843,7 @@ html.dark-mode .scholarship-row-card {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  color: #6B5347;
+  color: #56638A;
   font-size: 11px;
 }
 
@@ -2846,7 +2856,7 @@ html.dark-mode .scholarship-row-card {
 .app-navbar__hero-stat-divider {
   width: 0.5px;
   height: 16px;
-  background: rgba(61, 43, 31, 0.18);
+  background: rgba(25, 31, 43, 0.18);
   display: inline-block;
 }
 
@@ -2859,14 +2869,14 @@ html.dark-mode .scholarship-row-card {
   width: min(100%, 720px);
   display: block;
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 18px 40px rgba(61, 43, 31, 0.12);
+  box-shadow: 0 18px 40px rgba(25, 31, 43, 0.12);
 }
 
 .app-navbar__hero-trust {
   margin: 1.25rem 0 0;
   padding: 9px 2rem;
-  background: #EDE8E3;
-  border-top: 0.5px solid rgba(61, 43, 31, 0.1);
+  background: #F1F2F7;
+  border-top: 0.5px solid rgba(25, 31, 43, 0.1);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2877,7 +2887,7 @@ html.dark-mode .scholarship-row-card {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #6B5347;
+  color: #56638A;
   font-size: 11px;
 }
 
@@ -2896,8 +2906,8 @@ html.dark-mode .scholarship-row-card {
 
 
 .hero-section {
-  background: #FAF8F5;
-  border-bottom: 2px solid rgba(61, 43, 31, 0.08);
+  background: #F4F5FA;
+  border-bottom: 2px solid rgba(25, 31, 43, 0.08);
   padding: 2.5rem 2rem 0;
 }
 
@@ -2919,15 +2929,15 @@ html.dark-mode .scholarship-row-card {
   align-items: center;
   gap: 0.5rem;
   padding: 4px 12px;
-  background: #EDE8E3;
-  border: 0.5px solid rgba(61, 43, 31, 0.15);
+  background: #F1F2F7;
+  border: 0.5px solid rgba(25, 31, 43, 0.15);
   border-radius: 20px;
-  color: #6B5347;
+  color: #56638A;
   font-size: 12px;
 }
 
 .hero-section__pill strong {
-  color: #2E1B0E;
+  color: #252D42;
 }
 
 .hero-section__dot {
@@ -2944,11 +2954,11 @@ html.dark-mode .scholarship-row-card {
   font-size: 32px;
   line-height: 1.2;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .hero-section__title span {
-  color: #7A5234;
+  color: #252D42;
 }
 
 .hero-section__body {
@@ -2956,7 +2966,7 @@ html.dark-mode .scholarship-row-card {
   max-width: 330px;
   font-size: 12px;
   line-height: 1.75;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .hero-section__actions {
@@ -2976,14 +2986,14 @@ html.dark-mode .scholarship-row-card {
 }
 
 .hero-button--primary {
-  background: #2E1B0E;
-  color: #FAF8F5;
+  background: #56638A;
+  color: #F4F5FA;
 }
 
 .hero-button--ghost {
   background: transparent;
-  border-color: rgba(46, 27, 14, 0.3);
-  color: #2E1B0E;
+  border-color: rgba(25, 31, 43, 0.3);
+  color: #252D42;
 }
 
 .hero-section__stats {
@@ -2992,7 +3002,7 @@ html.dark-mode .scholarship-row-card {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  color: #6B5347;
+  color: #56638A;
   font-size: 11px;
 }
 
@@ -3005,7 +3015,7 @@ html.dark-mode .scholarship-row-card {
 .hero-section__stat-divider {
   width: 0.5px;
   height: 16px;
-  background: rgba(61, 43, 31, 0.18);
+  background: rgba(25, 31, 43, 0.18);
   display: inline-block;
 }
 
@@ -3018,14 +3028,14 @@ html.dark-mode .scholarship-row-card {
   width: min(100%, 560px);
   display: block;
   border-radius: 20px 20px 0 0;
-  box-shadow: 0 18px 40px rgba(61, 43, 31, 0.12);
+  box-shadow: 0 18px 40px rgba(25, 31, 43, 0.12);
 }
 
 .hero-trust-bar {
   margin: 1.25rem calc(50% - 50vw) 0;
   padding: 9px 2rem;
-  background: #EDE8E3;
-  border-top: 0.5px solid rgba(61, 43, 31, 0.1);
+  background: #F1F2F7;
+  border-top: 0.5px solid rgba(25, 31, 43, 0.1);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -3036,7 +3046,7 @@ html.dark-mode .scholarship-row-card {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #6B5347;
+  color: #56638A;
   font-size: 11px;
 }
 
@@ -3106,7 +3116,7 @@ html.dark-mode .app-footer {
 }
 
 html.dark-mode .app-footer__admin-link {
-  color: #7e88a1;
+  color: #7e87a1;
 }
 
 .app-navbar__pill-copy {
@@ -3120,7 +3130,7 @@ html.dark-mode .app-footer__admin-link {
 
 .app-navbar__pill-greeting {
   font-size: 14px;
-  color: #6B5347;
+  color: #56638A;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -3130,7 +3140,7 @@ html.dark-mode .app-footer__admin-link {
   font-weight: 700;
   line-height: 1;
   /* subtle warm gradient */
-  background: linear-gradient(90deg, #5C4033, #8B5E3C);
+  background: linear-gradient(90deg, #7783A6, #66749A);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -3143,7 +3153,7 @@ html.dark-mode .app-footer__admin-link {
   font-family: Sylfaen, 'Playfair Display', Georgia, serif;
   font-size: 35px;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
   white-space: nowrap;
   display: block;
   line-height: 1.15;
@@ -3154,13 +3164,13 @@ html.dark-mode .app-footer__admin-link {
   font-family: 'LOrem JPSUM', Lora, Georgia, serif;
   font-size: 1.125rem;
   font-weight: 700;
-  color: #3a2a1f;
+  color: #252D42;
 }
 
 .app-navbar__pill-subline {
   display: block;
   font-size: 22px;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .landing-page-content {
@@ -3169,14 +3179,14 @@ html.dark-mode .app-footer__admin-link {
 }
 
 .landing-section {
-  background: #FAF8F5;
+  background: #F4F5FA;
 }
 
 .landing-section--soft {
-  background: #F4EEE8;
+  background: #F1F2F7;
   padding: 1.5rem;
   border-radius: 22px;
-  border: 0.5px solid rgba(61, 43, 31, 0.06);
+  border: 0.5px solid rgba(25, 31, 43, 0.06);
 }
 
 .landing-section__copy {
@@ -3189,7 +3199,7 @@ html.dark-mode .app-footer__admin-link {
   font-family: Arial, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #9C8478;
+  color: #858ea6;
 }
 
 .landing-section__title {
@@ -3198,19 +3208,19 @@ html.dark-mode .app-footer__admin-link {
   font-size: 30px;
   line-height: 1.3;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .landing-section__title em {
   font-style: italic;
-  color: #7A5234;
+  color: #252D42;
 }
 
 .landing-section__body {
   margin: 0.5rem 0 0;
   font-size: 18px;
   line-height: 1.7;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .landing-section__body--wide {
@@ -3232,23 +3242,23 @@ html.dark-mode .app-footer__admin-link {
   background: #fff;
   border-radius: 14px;
   min-height: auto;
-  border: 1px solid rgba(61, 43, 31, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(44, 28, 14, 0.04);
+  box-shadow: 0 4px 12px rgba(25, 31, 43, 0.04);
 }
 
 .landing-feature-card h3 {
   margin: 0.9rem 0 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .landing-feature-card p {
   margin: 0.45rem 0 0;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .landing-method-grid {
@@ -3262,7 +3272,7 @@ html.dark-mode .app-footer__admin-link {
   background: #fff;
   border-radius: 14px;
   min-height: auto;
-  border: 1px solid rgba(61, 43, 31, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 1.5rem;
 }
 
@@ -3270,14 +3280,14 @@ html.dark-mode .app-footer__admin-link {
   margin: 0.75rem 0 0;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .landing-method-card p {
   margin: 0.45rem 0 0;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .landing-career-grid {
@@ -3291,7 +3301,7 @@ html.dark-mode .app-footer__admin-link {
   background: #fff;
   border-radius: 14px;
   min-height: auto;
-  border: 1px solid rgba(61, 43, 31, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 1.5rem;
 }
 
@@ -3299,7 +3309,7 @@ html.dark-mode .app-footer__admin-link {
   margin: 0.8rem 0 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .landing-faq-grid {
@@ -3313,7 +3323,7 @@ html.dark-mode .app-footer__admin-link {
   background: #fff;
   border-radius: 14px;
   min-height: auto;
-  border: 1px solid rgba(61, 43, 31, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 1.5rem;
 }
 
@@ -3321,14 +3331,14 @@ html.dark-mode .app-footer__admin-link {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1C0E05;
+  color: #252D42;
 }
 
 .landing-faq-card p {
   margin: 0.45rem 0 0;
   font-size: 0.94rem;
   line-height: 1.6;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .landing-testimonial-grid {
@@ -3342,7 +3352,7 @@ html.dark-mode .app-footer__admin-link {
   background: #fff;
   border-radius: 14px;
   min-height: auto;
-  border: 1px solid rgba(61, 43, 31, 0.08);
+  border: 1px solid rgba(25, 31, 43, 0.08);
   padding: 1.5rem;
 }
 
@@ -3350,11 +3360,11 @@ html.dark-mode .app-footer__admin-link {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: #2E1B0E;
+  color: #252D42;
 }
 
 .landing-footer {
-  border-top: 0.5px solid rgba(61, 43, 31, 0.08);
+  border-top: 0.5px solid rgba(25, 31, 43, 0.08);
   padding-top: 1rem;
 }
 
@@ -3382,7 +3392,7 @@ html.dark-mode .app-footer__admin-link {
 .landing-footer__links button {
   border: 0;
   background: transparent;
-  color: #6B5347;
+  color: #56638A;
   font-size: 13px;
   padding: 0;
 }
@@ -3390,13 +3400,13 @@ html.dark-mode .app-footer__admin-link {
 .landing-footer__note {
   padding: 1rem 0 0;
   font-size: 12px;
-  color: #6B5347;
+  color: #56638A;
 }
 
 .result-emphasis {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #2E1B0E;
+  color: #252D42;
 }
 
 @media (max-width: 1100px) {
@@ -3469,7 +3479,7 @@ html.dark-mode .app-footer__admin-link {
   gap: 12px;
   padding: 14px 20px;
   border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(44, 32, 22, 0.22);
+  box-shadow: 0 12px 32px rgba(25, 31, 43, 0.22);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -3490,9 +3500,9 @@ html.dark-mode .app-footer__admin-link {
 }
 
 .cg-toast--info {
-  background: #3a2213;
+  background: #66749A;
   color: #ffffff;
-  border: 1px solid #54331d;
+  border: 1px solid #7783A6;
 }
 
 .cg-toast__close {
@@ -3525,8 +3535,8 @@ html.dark-mode .app-footer__admin-link {
 /* Dark mode: University Recommender cards */
 html.dark-mode .summary-stats,
 html.dark-mode .career-header {
-  background: linear-gradient(135deg, #38291f 0%, #2a1f18 100%) !important;
-  border-color: #3d2f26 !important;
+  background: linear-gradient(135deg, #303B50 0%, #252F40 100%) !important;
+  border-color: #303B50 !important;
 }
 
 /* Dark mode: University Recommender badges and links */
@@ -3540,9 +3550,257 @@ html.dark-mode .eligible-badge.no {
 }
 html.dark-mode .eligible-badge.unknown {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #e5e7eb !important;
+  color: #E2E5EF !important;
 }
 html.dark-mode .uni-link.secondary {
   background: rgba(34, 197, 94, 0.15) !important;
   color: #86efac !important;
+}
+
+/* ==========================================================================
+   Admin portal keeps its original bronze palette
+   ========================================================================== */
+.app-main--admin {
+  --bg: #F4F5FA;
+  --surface: #FFFFFF;
+  --text: #252D42;
+  --muted: #697386;
+  --border: #E2E5EF;
+  --accent: #66749A;
+  --accent-hover: #56638A;
+  --accent-light: rgba(102, 116, 154, 0.12);
+}
+
+html.dark .app-main--admin,
+html.dark-mode .app-main--admin {
+  --bg: #191F2B;
+  --surface: #252F40;
+  --text: #F1F2F7;
+  --muted: #B5BDCE;
+  --border: #3A465A;
+  --accent: #91A8C5;
+  --accent-hover: #A6BAD3;
+  --accent-light: rgba(145, 168, 197, 0.18);
+}
+
+/* ==========================================================================
+   Light aurora navbar
+   ========================================================================== */
+.app-navbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ECEAF5;
+}
+
+.app-navbar__nav a,
+.app-navbar__link {
+  border-radius: 999px;
+  color: #697386;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.app-navbar__nav a:hover,
+.app-navbar__link:hover {
+  color: #252D42;
+  background: #F1F2F7;
+}
+
+.app-navbar__link--active {
+  color: #252D42 !important;
+  background: #ECEAF5;
+}
+
+.app-navbar__logout-btn {
+  color: #697386;
+}
+
+.app-navbar__logout-btn:hover {
+  color: #B91C1C;
+  background: #FEF2F2;
+}
+
+html.dark-mode .app-navbar,
+html.dark .app-navbar {
+  background: rgba(25, 31, 43, 0.72);
+  border-bottom-color: #303B50;
+}
+
+html.dark-mode .app-navbar__nav a:hover,
+html.dark-mode .app-navbar__link:hover {
+  color: #FFFFFF;
+  background: rgba(129, 141, 175, 0.14);
+}
+
+html.dark-mode .app-navbar__link--active {
+  color: #cdd2df !important;
+  background: rgba(129, 141, 175, 0.18);
+}
+
+@media (max-width: 640px) {
+  .app-navbar__nav--open {
+    background: #FFFFFF;
+  }
+  html.dark-mode .app-navbar__nav--open {
+    background: #191F2B;
+  }
+}
+
+/* ===== Dark mode readability safety net (generated) ===== */
+html.dark-mode .app-navbar__logout-btn:hover,
+html.dark .app-navbar__logout-btn:hover,
+html.dark-mode .cg-dashboard__iconbox--career,
+html.dark .cg-dashboard__iconbox--career,
+html.dark-mode .dashboard-error,
+html.dark .dashboard-error,
+html.dark-mode .error-text,
+html.dark .error-text,
+html.dark-mode .scholarship-card-badge--not-eligible,
+html.dark .scholarship-card-badge--not-eligible {
+  color: #FCA5A5;
+}
+html.dark-mode .dashboard-delete-label,
+html.dark .dashboard-delete-label,
+html.dark-mode .result-list,
+html.dark .result-list,
+html.dark-mode .scholarship-card-badge--unknown,
+html.dark .scholarship-card-badge--unknown,
+html.dark-mode .scholarship-save-btn.is-saved,
+html.dark .scholarship-save-btn.is-saved,
+html.dark-mode .scholarship-save-btn:hover,
+html.dark .scholarship-save-btn:hover {
+  color: #cdd2df;
+}
+html.dark-mode .app-navbar__hero-body,
+html.dark .app-navbar__hero-body,
+html.dark-mode .app-navbar__hero-button--ghost,
+html.dark .app-navbar__hero-button--ghost,
+html.dark-mode .app-navbar__hero-home-button,
+html.dark .app-navbar__hero-home-button,
+html.dark-mode .app-navbar__hero-menu-email,
+html.dark .app-navbar__hero-menu-email,
+html.dark-mode .app-navbar__hero-menu-item,
+html.dark .app-navbar__hero-menu-item,
+html.dark-mode .app-navbar__hero-menu-title,
+html.dark .app-navbar__hero-menu-title,
+html.dark-mode .app-navbar__hero-stats,
+html.dark .app-navbar__hero-stats,
+html.dark-mode .app-navbar__hero-title,
+html.dark .app-navbar__hero-title,
+html.dark-mode .app-navbar__hero-title span,
+html.dark .app-navbar__hero-title span,
+html.dark-mode .app-navbar__hero-trust-item,
+html.dark .app-navbar__hero-trust-item,
+html.dark-mode .app-navbar__pill-subline,
+html.dark .app-navbar__pill-subline,
+html.dark-mode .app-navbar__pill-welcome,
+html.dark .app-navbar__pill-welcome,
+html.dark-mode .cg-dashboard__completion,
+html.dark .cg-dashboard__completion,
+html.dark-mode .dashboard-action-item span,
+html.dark .dashboard-action-item span,
+html.dark-mode .dashboard-action-item strong,
+html.dark .dashboard-action-item strong,
+html.dark-mode .dashboard-metric-card h3,
+html.dark .dashboard-metric-card h3,
+html.dark-mode .dashboard-metric-card p,
+html.dark .dashboard-metric-card p,
+html.dark-mode .dashboard-metric-card span,
+html.dark .dashboard-metric-card span,
+html.dark-mode .dashboard-pills span,
+html.dark .dashboard-pills span,
+html.dark-mode .dashboard-profile-card p,
+html.dark .dashboard-profile-card p,
+html.dark-mode .dashboard-progress-card p,
+html.dark .dashboard-progress-card p,
+html.dark-mode .dashboard-progress-head span,
+html.dark .dashboard-progress-head span,
+html.dark-mode .dashboard-progress-head strong,
+html.dark .dashboard-progress-head strong,
+html.dark-mode .global-home-button,
+html.dark .global-home-button,
+html.dark-mode .hero-button--ghost,
+html.dark .hero-button--ghost,
+html.dark-mode .hero-section__body,
+html.dark .hero-section__body,
+html.dark-mode .hero-section__pill,
+html.dark .hero-section__pill,
+html.dark-mode .hero-section__pill strong,
+html.dark .hero-section__pill strong,
+html.dark-mode .hero-section__stats,
+html.dark .hero-section__stats,
+html.dark-mode .hero-section__title,
+html.dark .hero-section__title,
+html.dark-mode .hero-section__title span,
+html.dark .hero-section__title span,
+html.dark-mode .hero-trust-bar__item,
+html.dark .hero-trust-bar__item,
+html.dark-mode .landing-method-card h3,
+html.dark .landing-method-card h3,
+html.dark-mode .landing-method-card p,
+html.dark .landing-method-card p,
+html.dark-mode .option-button,
+html.dark .option-button {
+  color: var(--text);
+}
+html.dark-mode .cg-dashboard__iconbox--scholarship,
+html.dark .cg-dashboard__iconbox--scholarship,
+html.dark-mode .cg-dashboard__iconbox--university,
+html.dark .cg-dashboard__iconbox--university {
+  color: #6EE7B7;
+}
+html.dark-mode .app-navbar__bullet,
+html.dark .app-navbar__bullet,
+html.dark-mode .app-navbar__link,
+html.dark .app-navbar__link,
+html.dark-mode .app-navbar__logout-btn,
+html.dark .app-navbar__logout-btn,
+html.dark-mode .app-navbar__nav a,
+html.dark .app-navbar__nav a {
+  color: var(--muted);
+}
+html.dark-mode .app-navbar__hero,
+html.dark .app-navbar__hero,
+html.dark-mode .app-navbar__hero-menu,
+html.dark .app-navbar__hero-menu,
+html.dark-mode .app-navbar__hero-menu-item,
+html.dark .app-navbar__hero-menu-item,
+html.dark-mode .app-navbar__hero-trust,
+html.dark .app-navbar__hero-trust,
+html.dark-mode .cg-dashboard__iconbox--career,
+html.dark .cg-dashboard__iconbox--career,
+html.dark-mode .cg-dashboard__iconbox--scholarship,
+html.dark .cg-dashboard__iconbox--scholarship,
+html.dark-mode .cg-dashboard__iconbox--university,
+html.dark .cg-dashboard__iconbox--university,
+html.dark-mode .dashboard-action-item,
+html.dark .dashboard-action-item,
+html.dark-mode .dashboard-delete-input,
+html.dark .dashboard-delete-input,
+html.dark-mode .dashboard-profile-card,
+html.dark .dashboard-profile-card,
+html.dark-mode .dashboard-progress-card,
+html.dark .dashboard-progress-card,
+html.dark-mode .dashboard-topbar,
+html.dark .dashboard-topbar,
+html.dark-mode .global-home-button,
+html.dark .global-home-button,
+html.dark-mode .hero-section,
+html.dark .hero-section,
+html.dark-mode .hero-section__pill,
+html.dark .hero-section__pill,
+html.dark-mode .hero-trust-bar,
+html.dark .hero-trust-bar,
+html.dark-mode .landing-method-card,
+html.dark .landing-method-card,
+html.dark-mode .option-button,
+html.dark .option-button,
+html.dark-mode .scholarship-card-badge--eligible,
+html.dark .scholarship-card-badge--eligible,
+html.dark-mode .scholarship-card-badge--not-eligible,
+html.dark .scholarship-card-badge--not-eligible,
+html.dark-mode .scholarship-card-badge--unknown,
+html.dark .scholarship-card-badge--unknown {
+  background-color: var(--surface);
 }

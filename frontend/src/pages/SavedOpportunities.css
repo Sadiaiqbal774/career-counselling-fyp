@@ -66,14 +66,14 @@
   border-radius: 16px;
   padding: 32px;
   margin-bottom: 30px;
-  box-shadow: 0 4px 16px rgba(44, 32, 22, 0.04);
+  box-shadow: 0 4px 16px rgba(25, 31, 43, 0.04);
 }
 
 .saved-header-badge {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(193, 123, 63, 0.12);
+  background: rgba(129, 141, 175, 0.12);
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
@@ -135,7 +135,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(44, 32, 22, 0.04);
+  box-shadow: 0 4px 16px rgba(25, 31, 43, 0.04);
   max-width: 580px;
   margin: 0 auto;
 }
@@ -209,14 +209,14 @@
   padding: 22px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 14px rgba(44, 32, 22, 0.04);
+  box-shadow: 0 4px 14px rgba(25, 31, 43, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
 
 .saved-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(44, 32, 22, 0.08);
+  box-shadow: 0 8px 24px rgba(25, 31, 43, 0.08);
 }
 
 .saved-card-header {
@@ -237,15 +237,15 @@
 }
 
 .saved-card-badge--uni {
-  background: rgba(36, 87, 168, 0.12);
-  color: #2457a8;
-  border: 1px solid rgba(36, 87, 168, 0.25);
+  background: rgba(86, 99, 138, 0.12);
+  color: #56638A;
+  border: 1px solid rgba(86, 99, 138, 0.25);
 }
 
 .saved-card-badge--sch {
-  background: rgba(193, 123, 63, 0.12);
+  background: rgba(129, 141, 175, 0.12);
   color: var(--accent);
-  border: 1px solid rgba(193, 123, 63, 0.25);
+  border: 1px solid rgba(129, 141, 175, 0.25);
 }
 
 .saved-remove-btn {
@@ -355,17 +355,17 @@
 html.dark-mode .saved-card-badge--uni,
 html.dark .saved-card-badge--uni,
 :root[data-theme="dark"] .saved-card-badge--uni {
-  background: rgba(96, 165, 250, 0.2);
-  color: #93c5fd;
-  border-color: rgba(96, 165, 250, 0.35);
+  background: rgba(145, 168, 197, 0.2);
+  color: #B5BDCE;
+  border-color: rgba(145, 168, 197, 0.35);
 }
 
 html.dark-mode .saved-card-badge--sch,
 html.dark .saved-card-badge--sch,
 :root[data-theme="dark"] .saved-card-badge--sch {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(166, 160, 204, 0.2);
+  color: #AAA5D5;
+  border-color: rgba(166, 160, 204, 0.35);
 }
 
 html.dark-mode .saved-remove-btn,

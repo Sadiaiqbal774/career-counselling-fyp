@@ -1,0 +1,345 @@
+/* ==========================================================================
+   theme-lavender.css - Navy + Dusty Lavender colours for the whole site
+   (student + admin). Colours only: no layout or behaviour changes.
+   Loaded last from index.js, so these tokens win over the older themes.
+
+   Light: bg #F4F5FA, card #FFFFFF, secondary #DDE1EF, navy #66749A,
+          lavender #A6A0CC, text #252D42, muted #697386, border #E2E5EF
+   Dark:  bg #191F2B, card #252F40, secondary #303B50, navy #91A8C5,
+          lavender #AAA5D5, text #F1F2F7, muted #B5BDCE, border #3A465A
+   ========================================================================== */
+
+/* ---------- Palette ---------- */
+#root {
+  --nl-bg: #F4F5FA;
+  --nl-card: #FFFFFF;
+  --nl-soft: #DDE1EF;
+  --nl-navy: #66749A;
+  --nl-navy-hover: #56638A;
+  --nl-lav: #A6A0CC;
+  --nl-lav-soft: #ECEAF5;
+  --nl-text: #252D42;
+  --nl-muted: #697386;
+  --nl-border: #E2E5EF;
+  --nl-on-navy: #FFFFFF;
+  --nl-ring: rgba(102, 116, 154, 0.3);
+
+  /* shared app tokens (index.css) */
+  --bg: var(--nl-bg);
+  --surface: var(--nl-card);
+  --text: var(--nl-text);
+  --muted: var(--nl-muted);
+  --border: var(--nl-border);
+  --accent: var(--nl-navy);
+  --accent-hover: var(--nl-navy-hover);
+  --accent-light: rgba(102, 116, 154, 0.12);
+
+  /* older gold-theme names still read by a few rules */
+  --g-gold: var(--nl-navy);
+  --g-gold-hover: var(--nl-navy-hover);
+  --g-gold-text: var(--nl-navy);
+  --g-gold-soft: var(--nl-lav-soft);
+  --g-gold-line: var(--nl-lav);
+  --g-on-gold: var(--nl-on-navy);
+
+  /* buttons, quiz and admin (theme-unified.css) */
+  --u-primary: var(--nl-navy);
+  --u-primary-hover: var(--nl-navy-hover);
+  --u-primary-soft: var(--nl-lav-soft);
+  --u-primary-ring: var(--nl-ring);
+  --u-text: var(--nl-text);
+  --u-muted: var(--nl-muted);
+  --u-border: var(--nl-border);
+  --u-soft: var(--nl-soft);
+  --u-card: var(--nl-card);
+  --u-bg: var(--nl-bg);
+
+  /* other student pages (theme-navy.css) */
+  --nv-navy: var(--nl-navy);
+  --nv-navy-dark: var(--nl-navy-hover);
+  --nv-gold: var(--nl-lav);
+  --nv-gold-hover: var(--nl-navy);
+  --nv-ink: var(--nl-text);
+  --nv-muted: var(--nl-muted);
+  --nv-bg: var(--nl-bg);
+  --nv-card: var(--nl-card);
+  --nv-line: var(--nl-border);
+  --nv-line-strong: var(--nl-soft);
+  --nv-soft: var(--nl-soft);
+}
+
+html.dark #root,
+html.dark-mode #root {
+  --nl-bg: #191F2B;
+  --nl-card: #252F40;
+  --nl-soft: #303B50;
+  --nl-navy: #91A8C5;
+  --nl-navy-hover: #A6BAD3;
+  --nl-lav: #AAA5D5;
+  --nl-lav-soft: #343550;
+  --nl-text: #F1F2F7;
+  --nl-muted: #B5BDCE;
+  --nl-border: #3A465A;
+  --nl-on-navy: #191F2B;
+  --nl-ring: rgba(145, 168, 197, 0.35);
+  --accent-light: rgba(145, 168, 197, 0.18);
+}
+
+/* ---------- Buttons: navy fill ---------- */
+#root .primary-button:not(#u):not(#g),
+#root .submit-btn:not(#u):not(#g),
+#root .auth-primary-button:not(#u):not(#g),
+#root .result-btn-solid:not(#u):not(#g),
+#root .saved-btn--primary:not(#u):not(#g),
+#root .scholarship-apply-btn:not(#u):not(#g),
+#root .saved-card-apply-btn:not(#u):not(#g),
+#root .scholarship-show-more-btn:not(#u):not(#g),
+#root .admin-add-primary-btn:not(#u):not(#g),
+#root .admin-action-btn--primary:not(#u):not(#g),
+#root .fb-btn:not(#u):not(#g),
+#root .primary-button:not(#u):not(#g):hover,
+#root .submit-btn:not(#u):not(#g):hover,
+#root .auth-primary-button:not(#u):not(#g):hover,
+#root .result-btn-solid:not(#u):not(#g):hover,
+#root .saved-btn--primary:not(#u):not(#g):hover,
+#root .scholarship-apply-btn:not(#u):not(#g):hover,
+#root .saved-card-apply-btn:not(#u):not(#g):hover,
+#root .scholarship-show-more-btn:not(#u):not(#g):hover,
+#root .admin-add-primary-btn:not(#u):not(#g):hover,
+#root .admin-action-btn--primary:not(#u):not(#g):hover,
+#root .fb-btn:not(#u):not(#g):hover {
+  color: var(--nl-on-navy);
+}
+
+/* Fill follows the mode, so text on it always reads */
+#root .primary-button:not(#u):not(#g),
+#root .submit-btn:not(#u):not(#g),
+#root .auth-primary-button:not(#u):not(#g),
+#root .admin-submit-btn:not(#u):not(#g),
+#root .result-btn-solid:not(#u):not(#g),
+#root .saved-btn--primary:not(#u):not(#g),
+#root .scholarship-apply-btn:not(#u):not(#g),
+#root .saved-card-apply-btn:not(#u):not(#g),
+#root .scholarship-show-more-btn:not(#u):not(#g),
+#root .admin-add-primary-btn:not(#u):not(#g),
+#root .admin-action-btn--primary:not(#u):not(#g),
+#root .fb-btn:not(#u):not(#g) {
+  background: var(--nl-navy) !important;
+  color: var(--nl-on-navy) !important;
+}
+#root .primary-button:not(#u):not(#g):hover:not(:disabled),
+#root .submit-btn:not(#u):not(#g):hover:not(:disabled),
+#root .auth-primary-button:not(#u):not(#g):hover:not(:disabled),
+#root .admin-submit-btn:not(#u):not(#g):hover:not(:disabled),
+#root .result-btn-solid:not(#u):not(#g):hover,
+#root .saved-btn--primary:not(#u):not(#g):hover,
+#root .scholarship-apply-btn:not(#u):not(#g):hover,
+#root .saved-card-apply-btn:not(#u):not(#g):hover,
+#root .scholarship-show-more-btn:not(#u):not(#g):hover,
+#root .admin-add-primary-btn:not(#u):not(#g):hover,
+#root .admin-action-btn--primary:not(#u):not(#g):hover,
+#root .fb-btn:not(#u):not(#g):hover {
+  background: var(--nl-navy-hover) !important;
+}
+
+#root .admin-export-btn:not(#u):not(#g),
+#root .admin-dash-action-btn:not(#u):not(#g) {
+  color: var(--nl-navy) !important;
+  border-color: var(--nl-navy) !important;
+}
+#root .admin-export-btn:not(#u):not(#g):hover,
+#root .admin-dash-action-btn:not(#u):not(#g):hover {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy) !important;
+}
+
+#root .secondary-button:not(#u):not(#g):hover:not(:disabled),
+#root .result-btn-outline:not(#u):not(#g):hover,
+#root .clear-btn:not(#u):not(#g):hover:not(:disabled),
+#root .saved-btn--secondary:not(#u):not(#g):hover,
+#root .saved-nav-btn:not(#u):not(#g):hover,
+#root .admin-secondary-btn:not(#u):not(#g):hover,
+#root .admin-btn-secondary:not(#u):not(#g):hover,
+#root .admin-back-btn:not(#u):not(#g):hover,
+#root .admin-small-button:not(#u):not(#g):hover,
+#root .fb-btn2:not(#u):not(#g):hover {
+  color: var(--nl-navy);
+  border-color: var(--nl-lav);
+}
+
+#root .app-main:not(.app-main--admin) .eyebrow:not(#g),
+#root .app-main:not(.app-main--admin) .result-actions-eyebrow:not(#g),
+#root .app-main:not(.app-main--admin) .result-header-label:not(#g) { color: var(--nl-navy); }
+#root .app-main:not(.app-main--admin) .uni-card:not(#g) { border-top-color: var(--nl-lav); }
+
+/* Login / register brand panel */
+#root .app-main:not(.app-main--admin) .auth-hero:not(#g),
+#root .app-main:not(.app-main--admin) .auth-hero--accent:not(#g) {
+  background: linear-gradient(150deg, #7783A6 0%, #66749A 55%, #56638A 100%);
+  box-shadow: 0 24px 50px rgba(37, 45, 66, 0.22);
+}
+html.dark #root .app-main:not(.app-main--admin) .auth-hero:not(#g),
+html.dark-mode #root .app-main:not(.app-main--admin) .auth-hero:not(#g) {
+  background: linear-gradient(150deg, #303B50 0%, #252F40 100%);
+}
+#root .app-main:not(.app-main--admin) .auth-hero::after { background: radial-gradient(circle, rgba(166, 160, 204, 0.35), transparent 70%); }
+#root .app-main:not(.app-main--admin) .auth-brand-mark:not(#g) { background: #FFFFFF; color: #66749A; }
+#root .app-main:not(.app-main--admin) .auth-switch-text a:not(#g) { color: var(--nl-navy); }
+
+/* ---------- Older student dashboard (.fb) ---------- */
+.fb {
+  --fb-bg: var(--nl-bg);
+  --fb-card: var(--nl-card);
+  --fb-border: var(--nl-border);
+  --fb-text: var(--nl-text);
+  --fb-muted: var(--nl-muted);
+  --fb-soft: var(--nl-soft);
+  --fb-primary: var(--nl-navy);
+  --fb-primary-hover: var(--nl-navy-hover);
+  --fb-primary-soft: var(--nl-lav-soft);
+  --fb-primary-text: var(--nl-navy);
+  --fb-bar: var(--nl-lav);
+  --fb-link: var(--nl-navy);
+}
+.fb .fb-btn,
+.fb .fb-me__av,
+.fb .is-next .fb-tl__dot { color: var(--nl-on-navy); }
+.fb .fb-side { background: var(--nl-card); border-right-color: var(--nl-border); }
+.fb .fb-me { border-bottom-color: var(--nl-border); }
+.fb .fb-me b { color: var(--nl-text); }
+.fb .fb-me small { color: var(--nl-muted); }
+.fb .fb-me__av { background: var(--nl-navy); }
+.fb .fb-nav hr { border-top-color: var(--nl-border); }
+.fb .fb-nav__item { color: var(--nl-text); }
+.fb .fb-nav__item svg { color: var(--nl-muted); }
+.fb .fb-nav__item:hover { background: var(--nl-soft); color: var(--nl-text); }
+.fb .fb-nav__item.is-active { background: var(--nl-lav-soft); color: var(--nl-navy); box-shadow: inset 3px 0 0 var(--nl-lav); }
+.fb .fb-nav__item.is-active svg { color: var(--nl-navy); }
+.fb .fb-nav__badge { background: var(--nl-lav-soft); color: var(--nl-navy); }
+
+/* ---------- Quiz ---------- */
+#root .app-main .quiz-card:not(#u):not(#g)::before {
+  background: linear-gradient(90deg, var(--nl-navy) 0%, var(--nl-lav) 100%);
+}
+#root .app-main .page-shell:has(.quiz-card):not(#u):not(#g) { background: var(--nl-bg); }
+#root .app-main .quiz-card .eyebrow:not(#u):not(#g),
+#root .app-main .quiz-card .option-button.selected:not(#u):not(#g),
+#root .quiz-arrow-caption:not(#u):not(#g) { color: var(--nl-navy); }
+html.dark #root .app-main .quiz-card .option-button.selected:not(#u):not(#g),
+html.dark-mode #root .app-main .quiz-card .option-button.selected:not(#u):not(#g) { color: var(--nl-text); }
+#root .app-main .quiz-card .option-button:not(#u):not(#g):hover { border-color: var(--nl-lav); background: var(--nl-lav-soft); box-shadow: 0 4px 12px rgba(37, 45, 66, 0.08); }
+#root .app-main .quiz-card .option-button:not(#u):not(#g):hover::before { color: var(--nl-navy); }
+#root .app-main .quiz-card .option-button.selected:not(#u):not(#g)::before { color: var(--nl-on-navy); }
+
+#root .quiz-arrow:not(#u):not(#g) { background: var(--nl-navy); color: var(--nl-on-navy); box-shadow: 0 8px 20px rgba(37, 45, 66, 0.2); }
+#root .quiz-arrow:not(#u):not(#g):hover:not(:disabled) { background: var(--nl-navy-hover); color: var(--nl-on-navy); }
+#root .quiz-arrow:not(#u):not(#g):disabled { background: var(--nl-soft); color: var(--nl-muted); box-shadow: none; }
+#root .quiz-arrow--highlight:not(#u):not(#g):not(:disabled) {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy);
+  animation: quiz-arrow-pulse-nl 1.6s ease-in-out infinite;
+}
+@keyframes quiz-arrow-pulse-nl {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(166, 160, 204, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(166, 160, 204, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .quiz-arrow--highlight:not(#u):not(#g):not(:disabled) { animation: none; }
+}
+
+/* ---------- Admin content (AdminFlowbite.css variables) ---------- */
+#root .admin-main,
+#root .admin-modal-overlay {
+  --ink: var(--nl-text);
+  --ink-muted: var(--nl-muted);
+  --ink-faint: var(--nl-muted);
+  --line: var(--nl-border);
+  --paper: var(--nl-bg);
+  --surface: var(--nl-card);
+  --bronze: var(--nl-navy);
+  --bronze-strong: var(--nl-navy-hover);
+  --bronze-deep: var(--nl-navy-hover);
+  --bronze-tint: var(--nl-lav-soft);
+  --info: var(--nl-navy);
+  --info-tint: var(--nl-lav-soft);
+  --muted-tint: var(--nl-soft);
+  --bg: var(--nl-bg);
+  --text: var(--nl-text);
+  --muted: var(--nl-muted);
+  --border: var(--nl-border);
+  --accent: var(--nl-navy);
+  --accent-hover: var(--nl-navy-hover);
+}
+#root .admin-main .admin-welcome-card:not(#g) {
+  background: linear-gradient(120deg, #66749A 0%, #56638A 100%);
+  border-color: transparent;
+}
+html.dark #root .admin-main .admin-welcome-card:not(#g),
+html.dark-mode #root .admin-main .admin-welcome-card:not(#g) {
+  background: linear-gradient(120deg, #303B50 0%, #252F40 100%);
+  border-color: #3A465A;
+}
+#root .admin-main .admin-welcome-card:not(#g) .admin-welcome-title { color: #FFFFFF; }
+#root .admin-main .admin-welcome-card:not(#g) p { color: #E6E8F2; }
+#root .admin-main .admin-welcome-card .admin-dash-action-btn:not(#u):not(#g),
+#root .admin-main .admin-welcome-card .admin-export-btn:not(#u):not(#g) {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  background: transparent;
+}
+#root .admin-main .admin-welcome-card .admin-dash-action-btn:not(#u):not(#g):hover,
+#root .admin-main .admin-welcome-card .admin-export-btn:not(#u):not(#g):hover {
+  background: #FFFFFF;
+  color: #56638A !important;
+}
+#root .admin-main .admin-export-btn:hover,
+#root .admin-main .admin-dash-action-btn:hover { box-shadow: 0 2px 8px rgba(102, 116, 154, 0.3); }
+#root .admin-main .admin-filter-pill--active { box-shadow: 0 1px 3px rgba(102, 116, 154, 0.35); }
+#root .admin-main .admin-assessment-recommendation-card { background: var(--nl-lav-soft); }
+
+/* ---------- Admin sidebar ---------- */
+#root .admin-app .admin-sidebar:not(#u):not(#g),
+html.dark #root .admin-app .admin-sidebar:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-sidebar:not(#u):not(#g) {
+  background: var(--nl-card);
+  color: var(--nl-text);
+  border-right: 1px solid var(--nl-border);
+}
+#root .admin-app .admin-brand-mark:not(#u):not(#g) { background: var(--nl-navy); color: var(--nl-on-navy); }
+#root .admin-app .admin-brand-text strong:not(#u):not(#g),
+html.dark #root .admin-app .admin-brand-text strong:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-brand-text strong:not(#u):not(#g) { color: var(--nl-text); }
+#root .admin-app .admin-brand-text span:not(#u):not(#g) { color: var(--nl-muted); }
+#root .admin-app .admin-nav-item:not(#u):not(#g),
+html.dark #root .admin-app .admin-nav-item:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-nav-item:not(#u):not(#g) { background: transparent; color: var(--nl-text); }
+#root .admin-app .admin-nav-item:not(#u):not(#g) .admin-nav-icon { color: var(--nl-muted); }
+#root .admin-app .admin-nav-item:not(#u):not(#g):hover,
+html.dark #root .admin-app .admin-nav-item:not(#u):not(#g):hover,
+html.dark-mode #root .admin-app .admin-nav-item:not(#u):not(#g):hover { background: var(--nl-soft); color: var(--nl-text); }
+#root .admin-app .admin-nav-item--active:not(#u):not(#g),
+#root .admin-app .admin-nav-item--active:not(#u):not(#g):hover,
+html.dark #root .admin-app .admin-nav-item--active:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-nav-item--active:not(#u):not(#g) {
+  background: var(--nl-lav-soft);
+  color: var(--nl-navy);
+  box-shadow: inset 3px 0 0 var(--nl-lav);
+}
+#root .admin-app .admin-nav-item--active:not(#u):not(#g) .admin-nav-icon { color: var(--nl-navy); }
+#root .admin-app .admin-sidebar__footer:not(#u):not(#g) { border-top-color: var(--nl-border); }
+#root .admin-app .admin-sidebar-toggle:not(#u):not(#g),
+#root .admin-app .admin-signout:not(#u):not(#g),
+html.dark #root .admin-app .admin-sidebar-toggle:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-sidebar-toggle:not(#u):not(#g),
+html.dark #root .admin-app .admin-signout:not(#u):not(#g),
+html.dark-mode #root .admin-app .admin-signout:not(#u):not(#g) {
+  background: var(--nl-bg);
+  border-color: var(--nl-border);
+  color: var(--nl-muted);
+}
+#root .admin-app .admin-sidebar-toggle:not(#u):not(#g):hover,
+#root .admin-app .admin-signout:not(#u):not(#g):hover {
+  background: var(--nl-lav-soft);
+  border-color: var(--nl-lav);
+  color: var(--nl-navy);
+}

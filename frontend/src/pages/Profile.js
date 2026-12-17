@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { GraduationCap, ShieldCheck, Sun, UserRound } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
 import { useNavigate } from 'react-router-dom';
@@ -390,6 +391,9 @@ function Profile() {
           <span className={step === 2 ? 'profile-step profile-step--active' : 'profile-step'}>2. Academic record</span>
         </div>
 
+        <div className="profile-layout">
+        <div className="profile-layout__main">
+
         {profileSaved ? (
           <section className="profile-saved-panel" role="status">
             <strong>Profile saved successfully.</strong>
@@ -408,7 +412,7 @@ function Profile() {
             {step === 1 && (
               <section className="profile-panel">
                 <div className="profile-panel__heading">
-                  <span className="profile-panel__icon">♙</span>
+                  <span className="profile-panel__icon"><UserRound size={20} /></span>
                   <div>
                     <h2>Personal information</h2>
                     <p>Your name and contact details.</p>
@@ -434,7 +438,7 @@ function Profile() {
             {step === 2 && (
               <section className="profile-panel">
                 <div className="profile-panel__heading">
-                  <span className="profile-panel__icon">▣</span>
+                  <span className="profile-panel__icon"><GraduationCap size={20} /></span>
                   <div>
                     <h2>Academic record</h2>
                     <p>Used to match your merit against university criteria.</p>
@@ -513,13 +517,15 @@ function Profile() {
           </form>
         )}
         {errorMessage && <p className="profile-feedback profile-feedback--error">{errorMessage}</p>}
+        </div>
 
+        <aside className="profile-layout__side" aria-label="Settings">
         {/* ========================================================
             DISPLAY SETTINGS
         ======================================================== */}
         <section className="profile-settings-section">
           <div className="profile-panel__heading">
-            <span className="profile-panel__icon">☼</span>
+            <span className="profile-panel__icon"><Sun size={20} /></span>
             <div>
               <h2>Display</h2>
               <p>Choose the visual style that feels right to you.</p>
@@ -547,7 +553,7 @@ function Profile() {
         ======================================================== */}
         <section className="profile-settings-section">
           <div className="profile-panel__heading">
-            <span className="profile-panel__icon">👤</span>
+            <span className="profile-panel__icon"><ShieldCheck size={20} /></span>
             <div>
               <h2>Account</h2>
               <p>Manage access to {currentUser?.email || 'your account'}.</p>
@@ -582,6 +588,8 @@ function Profile() {
             )}
           </div>
         </section>
+        </aside>
+        </div>
       </div>
     </div>
   );

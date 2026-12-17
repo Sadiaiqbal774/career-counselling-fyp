@@ -36,15 +36,15 @@ function ModernLanding() {
     },
     {
       step: '02',
-      title: 'AI Evaluates Your Aptitude',
-      desc: 'Our trained machine learning model analyzes your academic background and cognitive strengths to predict your highest-potential degree paths.',
-      icon: '🧠',
+      title: 'See Where You Fit Best',
+      desc: 'Your answers are scored across Technology, Engineering, Medical, Business and Arts to show which fields match your strengths and interests.',
+      icon: '📊',
     },
     {
       step: '03',
-      title: 'Get Your Actionable Roadmap',
-      desc: 'Receive instant match scores, admission merit requirements for top Pakistani universities, and eligible scholarships options.',
-      icon: '🎯',
+      title: 'Find Your University & Scholarships',
+      desc: 'Get matched with Pakistani universities like NUST, FAST, COMSATS and LUMS that fit your marks, with their merit requirements and the scholarships you can apply for.',
+      icon: '🏛️',
     },
   ];
 
@@ -136,10 +136,18 @@ function ModernLanding() {
             </h1>
 
             <p className="landing-hero__subtitle">
-              Stop guessing your future. Our smart 5-minute assessment evaluates your academic strengths
-              and interests to match you with top degrees (CS, SE, BBA, Medical), merit cutoffs at 50+
-              universities, and eligible scholarships.
+              Take a 5-minute assessment and get matched with the right degree, top Pakistani
+              universities and the scholarships you qualify for.
             </p>
+
+            <div className="landing-hero__stats">
+              {stats.map((s) => (
+                <div key={s.label} className="landing-hero__stat">
+                  <span className="landing-hero__stat-number">{s.number}</span>
+                  <span className="landing-hero__stat-label">{s.label}</span>
+                </div>
+              ))}
+            </div>
 
             {!currentUser && (
               <div className="landing-hero__actions">
@@ -152,15 +160,6 @@ function ModernLanding() {
               </div>
             )}
 
-            <div className="landing-hero__trust-strip">
-              <span className="trust-item">✓ 100% Free & Instant</span>
-              <span className="trust-divider">•</span>
-              <span className="trust-item">✓ 50+ Universities</span>
-              <span className="trust-divider">•</span>
-              <span className="trust-item">✓ 100+ Scholarships</span>
-              <span className="trust-divider">•</span>
-              <span className="trust-item">✓ Pre-Med, Eng & ICS</span>
-            </div>
           </div>
 
           <div className="landing-hero__visual">
@@ -174,21 +173,10 @@ function ModernLanding() {
           </div>
         </div>
       </section>
-      <section className="landing-stats-banner">
-        <div className="landing-stats-grid">
-          {stats.map((s) => (
-            <div key={s.label} className="landing-stat-card">
-              <div className="landing-stat-card__number">{s.number}</div>
-              <div className="landing-stat-card__label">{s.label}</div>
-              <div className="landing-stat-card__desc">{s.desc}</div>
-            </div>
-          ))}
-        </div>
-      </section>
       <section className="landing-section">
         <div className="landing-section-header">
           <span className="landing-section-eyebrow">HOW IT WORKS</span>
-          <h2 className="landing-section-title">Your 3-Step Journey to the Right Career</h2>
+          <h2 className="landing-section-title">Your 3-Step Journey to the Right Career & University</h2>
           <p className="landing-section-subtitle">
             Simple, transparent, and evidence-based counselling tailored to Pakistani educational systems.
           </p>

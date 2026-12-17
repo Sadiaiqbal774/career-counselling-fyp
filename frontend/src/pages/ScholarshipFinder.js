@@ -346,12 +346,12 @@ function ScholarshipFinder() {
 
       {recommendedScholarships.length > 0 && (
         <div style={{ marginBottom: "40px" }}>
-          <h2 style={{ fontFamily: "Georgia, serif", fontSize: "20px", marginBottom: "6px", color: "var(--text, #3e2723)" }}>Recommended for You</h2>
-          <p style={{ fontSize: "14px", color: "var(--muted, #6d4c41)", marginBottom: "18px" }}>
+          <h2 style={{ fontFamily: "Georgia, serif", fontSize: "20px", marginBottom: "6px", color: "var(--text, #252F40)" }}>Recommended for You</h2>
+          <p style={{ fontSize: "14px", color: "var(--muted, #3A465A)", marginBottom: "18px" }}>
             Based on your {userProfile?.intermediateGroup ? `${userProfile.intermediateGroup} background` : "quiz results and interests"}.
           </p>
           <div className="scholarship-grid">{recommendedScholarships.map((s, i) => renderCard(s, `rec-${i}`))}</div>
-          <hr style={{ margin: "36px 0", borderColor: "var(--border, #d7ccc8)" }} />
+          <hr style={{ margin: "36px 0", borderColor: "var(--border, #cbd0de)" }} />
         </div>
       )}
 
@@ -365,7 +365,7 @@ function ScholarshipFinder() {
         background: "var(--surface, #ffffff)",
         padding: "16px 20px",
         borderRadius: "14px",
-        border: "1px solid var(--border, #e0d0bf)",
+        border: "1px solid var(--border, #E2E5EF)",
         boxShadow: "0 2px 8px rgba(62, 39, 35, 0.05)"
       }}>
         <input
@@ -384,9 +384,9 @@ function ScholarshipFinder() {
           style={{
             padding: "10px 14px",
             borderRadius: "8px",
-            border: "1.5px solid var(--border, #d7ccc8)",
+            border: "1.5px solid var(--border, #cbd0de)",
             background: "var(--surface, #fff)",
-            color: "var(--text, #3e2723)",
+            color: "var(--text, #252F40)",
             fontSize: "14px",
             fontWeight: 500,
             cursor: "pointer"
@@ -406,7 +406,7 @@ function ScholarshipFinder() {
         </select>
 
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <label htmlFor="student-marks-input" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text, #5d4037)", whiteSpace: "nowrap" }}>Your Marks:</label>
+          <label htmlFor="student-marks-input" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text, #3A465A)", whiteSpace: "nowrap" }}>Your Marks:</label>
           <input
             id="student-marks-input"
             type="number"
@@ -422,21 +422,21 @@ function ScholarshipFinder() {
               width: "72px",
               padding: "9px 8px",
               borderRadius: "8px",
-              border: "1.5px solid var(--border, #d7ccc8)",
+              border: "1.5px solid var(--border, #cbd0de)",
               background: "var(--surface, #fff)",
-              color: "var(--text, #3e2723)",
+              color: "var(--text, #252F40)",
               fontSize: "14px",
               fontWeight: 600,
               textAlign: "center"
             }}
           />
-          <span style={{ fontSize: "14px", fontWeight: 600, color: "var(--text, #5d4037)" }}>%</span>
+          <span style={{ fontSize: "14px", fontWeight: 600, color: "var(--text, #3A465A)" }}>%</span>
         </div>
       </div>
 
       {loading && (
-        <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--muted, #6d4c41)", fontSize: "16px" }}>
-          <div style={{ display: "inline-block", width: "28px", height: "28px", border: "3px solid #e0d0bf", borderTopColor: "#c17b3f", borderRadius: "50%", animation: "spin 1s linear infinite", marginBottom: "12px" }}></div>
+        <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--muted, #3A465A)", fontSize: "16px" }}>
+          <div style={{ display: "inline-block", width: "28px", height: "28px", border: "3px solid #E2E5EF", borderTopColor: "#818daf", borderRadius: "50%", animation: "spin 1s linear infinite", marginBottom: "12px" }}></div>
           <div>Loading scholarships...</div>
         </div>
       )}
@@ -463,9 +463,9 @@ function ScholarshipFinder() {
                 style={{
                   padding: "12px 28px",
                   borderRadius: "10px",
-                  border: "1.5px solid var(--accent, #c17b3f)",
+                  border: "1.5px solid var(--accent, #818daf)",
                   background: "var(--surface, #ffffff)",
-                  color: "var(--accent, #c17b3f)",
+                  color: "var(--accent, #818daf)",
                   fontWeight: 700,
                   fontSize: "15px",
                   cursor: "pointer",

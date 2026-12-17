@@ -14,10 +14,10 @@
   height: 56px;
   border-radius: 50%;
   border: 0;
-  background: #5a3e29;
+  background: #56638A;
   color: #fff;
   font-size: 1.4rem;
-  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.28);
+  box-shadow: 0 12px 30px rgba(25, 31, 43, 0.28);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -29,10 +29,10 @@
   height: 440px;
   display: flex;
   flex-direction: column;
-  background: #fffaf4;
-  border: 1px solid rgba(43, 33, 24, 0.12);
+  background: #F4F5FA;
+  border: 1px solid rgba(25, 31, 43, 0.12);
   border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(43, 33, 24, 0.2);
+  box-shadow: 0 24px 60px rgba(25, 31, 43, 0.2);
   overflow: hidden;
 }
 
@@ -41,7 +41,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: #5a3e29;
+  background: #56638A;
   color: #fff;
   font-weight: 700;
   gap: 8px;
@@ -131,13 +131,13 @@
 
 .chatbot-message--bot {
   align-self: flex-start;
-  background: #f0e2d4;
-  color: #2b1b0e;
+  background: #E2E5EF;
+  color: #252D42;
 }
 
 .chatbot-message--user {
   align-self: flex-end;
-  background: #5a3e29;
+  background: #56638A;
   color: #fff;
 }
 
@@ -151,7 +151,7 @@
 .chatbot-message__link {
   display: inline-block;
   font-weight: 700;
-  color: #5a3e29;
+  color: #252D42;
   text-decoration: underline;
   font-size: 0.85rem;
 }
@@ -168,21 +168,21 @@
   display: flex;
   gap: 8px;
   padding: 12px;
-  border-top: 1px solid #eadfd4;
+  border-top: 1px solid #E2E5EF;
 }
 
 .chatbot-panel__input input {
   flex: 1;
   padding: 10px 12px;
-  border: 1px solid #d9c7b5;
+  border: 1px solid #DDE1EF;
   border-radius: 10px;
   background: #fff;
-  color: #2b1b0e;
+  color: #252D42;
 }
 
 .chatbot-panel__input button {
   border: 0;
-  background: #5a3e29;
+  background: #56638A;
   color: #fff;
   padding: 0 16px;
   border-radius: 10px;
@@ -194,19 +194,20 @@
    Chatbot Dark Mode Overrides
    ========================================================================== */
 html.dark-mode .chatbot-toggle {
-  background: #c17b3f;
+  background: #A6A0CC;
+  color: #191F2B;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
 html.dark-mode .chatbot-panel {
-  background: #231b17;
-  border-color: #3d2f26;
+  background: #191F2B;
+  border-color: #303B50;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 html.dark-mode .chatbot-panel__header {
-  background: #2a1f19;
-  border-bottom: 1px solid #3d2f26;
+  background: #252F40;
+  border-bottom: 1px solid #303B50;
 }
 
 html.dark-mode .chatbot-panel__action-btn {
@@ -218,36 +219,36 @@ html.dark-mode .chatbot-panel__action-btn:hover {
 }
 
 html.dark-mode .chatbot-message--bot {
-  background: #2e231c;
-  color: #f7efe7;
-  border: 1px solid #453428;
+  background: #252F40;
+  color: #F1F2F7;
+  border: 1px solid #3A465A;
 }
 
 html.dark-mode .chatbot-message--user {
-  background: #c17b3f;
+  background: #818daf;
   color: #ffffff;
 }
 
 html.dark-mode .chatbot-message__link {
-  color: #d4a373;
+  color: #A6BAD3;
 }
 
 html.dark-mode .chatbot-panel__input {
-  border-top: 1px solid #3d2f26;
+  border-top: 1px solid #303B50;
 }
 
 html.dark-mode .chatbot-panel__input input {
-  background: #171412;
-  color: #f7efe7;
-  border-color: #3d2f26;
+  background: #191F2B;
+  color: #F1F2F7;
+  border-color: #303B50;
 }
 
 html.dark-mode .chatbot-panel__input input::placeholder {
-  color: #8f7c6e;
+  color: #858ea6;
 }
 
 html.dark-mode .chatbot-panel__input button {
-  background: #c17b3f;
+  background: #818daf;
   color: #ffffff;
 }
 

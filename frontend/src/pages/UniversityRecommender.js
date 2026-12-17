@@ -195,33 +195,33 @@ document.head.appendChild(fontLink);
 const globalStyle = document.createElement("style");
 globalStyle.textContent = `
   :root {
-    --bg:         #F7EFE7;
-    --bg-card:    #FDF9F5;
+    --bg:         #F1F2F7;
+    --bg-card:    #ffffff;
     --bg-right:   #FFFFFF;
-    --accent:     #C17B3F;
-    --accent-dk:  #9E5F28;
-    --accent-lt:  #F2E0CC;
-    --text:       #2C2016;
-    --text-muted: #7A6555;
-    --border:     #E0D0BF;
+    --accent:     #303B50;
+    --accent-dk:  #252F40;
+    --accent-lt:  #ECEAF5;
+    --text:       #191F2B;
+    --text-muted: #56638A;
+    --border:     #E2E5EF;
     --success:    #2D7A4F;
     --danger:     #C0392B;
-    --shadow:     0 4px 20px rgba(100,60,20,0.10);
+    --shadow:     0 4px 20px rgba(25, 31, 43,0.10);
     --radius:     14px;
     --font-head:  'Playfair Display', Georgia, serif;
     --font-body:  'DM Sans', sans-serif;
   }
 
   html.dark-mode {
-    --bg:         #171412;
-    --bg-card:    #231b17;
-    --bg-right:   #1d1612;
-    --accent:     #d48b4e;
-    --accent-dk:  #e09f67;
-    --accent-lt:  #38291f;
-    --text:       #f7efe7;
-    --text-muted: #cbb9a8;
-    --border:     #3d2f26;
+    --bg:         #191F2B;
+    --bg-card:    #191F2B;
+    --bg-right:   #191F2B;
+    --accent:     #818daf;
+    --accent-dk:  #A6BAD3;
+    --accent-lt:  #303B50;
+    --text:       #F1F2F7;
+    --text-muted: #A6A0CC;
+    --border:     #303B50;
     --success:    #34a869;
     --danger:     #e05244;
     --shadow:     0 4px 24px rgba(0,0,0,0.45);
@@ -260,7 +260,7 @@ globalStyle.textContent = `
     border-color: var(--accent);
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 2px 8px rgba(193,123,63,.30);
+    box-shadow: 0 2px 8px rgba(129, 141, 175,.30);
   }
   .radio-pill label:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -278,7 +278,7 @@ globalStyle.textContent = `
     transition: border-color .18s;
   }
   .mark-input:focus { border-color: var(--accent); }
-  .mark-input::placeholder { color: #bba898; }
+  .mark-input::placeholder { color: #A6A0CC; }
 
   /* section title */
   .section-title {
@@ -338,9 +338,9 @@ globalStyle.textContent = `
     cursor: pointer;
     letter-spacing: .03em;
     transition: background .18s, transform .12s, box-shadow .18s;
-    box-shadow: 0 4px 14px rgba(193,123,63,.30);
+    box-shadow: 0 4px 14px rgba(129, 141, 175,.30);
   }
-  .submit-btn:hover { background: var(--accent-dk); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(193,123,63,.35); }
+  .submit-btn:hover { background: var(--accent-dk); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(129, 141, 175,.35); }
   .submit-btn:active { transform: translateY(0); }
   .submit-btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
 
@@ -390,7 +390,7 @@ globalStyle.textContent = `
     display: flex;
     flex-direction: column;
   }
-  .uni-card:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(100,60,20,.10); }
+  .uni-card:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(25, 31, 43,.10); }
   .uni-card .uni-links { margin-top: auto; }
   .uni-card h4 { font-family: var(--font-head); font-size: 16.5px; line-height: 1.3; color: var(--accent-dk); margin: 0; }
   .uni-card { border-top: 4px solid var(--accent); gap: 10px; }
@@ -398,8 +398,8 @@ globalStyle.textContent = `
   .uni-card-title { flex: 1; min-width: 0; }
   .uni-card-sub { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
   .uni-card .rank-badge { position: static; flex-shrink: 0; align-self: flex-start; }
-  .uni-tag--program { background: #f3ece4; color: var(--text); font-weight: 600; }
-  .uni-tag--exact { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; font-weight: 600; }
+  .uni-tag--program { background: #F1F2F7; color: var(--text); font-weight: 600; }
+  .uni-tag--exact { background: #ECEAF5; color: #3A465A; border: 1px solid #DDE1EF; font-weight: 600; }
   .uni-tag--broader { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
   .uni-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .uni-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
@@ -407,7 +407,7 @@ globalStyle.textContent = `
   .uni-stat-box strong { font-size: 16px; color: var(--text); }
   .uni-also { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
   .uni-also strong { color: var(--text); }
-  .uni-link--main { flex: 1; text-align: center; padding: 9px 14px; background: linear-gradient(135deg, #8c6020 0%, #674718 100%) !important; color: #fff !important; }
+  .uni-link--main { flex: 1; text-align: center; padding: 9px 14px; background: linear-gradient(135deg, #66749A 0%, #56638A 100%) !important; color: #fff !important; }
   .uni-save-btn { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text); }
   .uni-save-btn.is-saved { border-color: var(--accent); background: var(--accent-lt); color: var(--accent-dk); }
   
@@ -425,7 +425,7 @@ globalStyle.textContent = `
     font-weight: 700;
     color: var(--accent-dk);
     font-size: 14px;
-    box-shadow: 0 2px 8px rgba(193,123,63,.20);
+    box-shadow: 0 2px 8px rgba(129, 141, 175,.20);
   }
 
   .uni-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
@@ -498,7 +498,7 @@ globalStyle.textContent = `
   /* summary stats */
   /* summary stats */
   .summary-stats {
-    background: linear-gradient(135deg, var(--accent-lt) 0%, #f9f1e8 100%);
+    background: linear-gradient(135deg, var(--accent-lt) 0%, #F1F2F7 100%);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
@@ -529,7 +529,7 @@ globalStyle.textContent = `
 
   /* career header */
   .career-header {
-    background: linear-gradient(135deg, var(--accent-lt) 0%, #f9f1e8 100%);
+    background: linear-gradient(135deg, var(--accent-lt) 0%, #F1F2F7 100%);
     border: 1.5px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
@@ -675,7 +675,7 @@ function ScholarshipCard({ scholarship, index, yourMerit, isSaved, onToggleBookm
       <div className="uni-meta" style={{ margin: "6px 0 10px" }}>
         {scholarship.field && <span className="uni-tag">{scholarship.field}</span>}
         {scholarship.basis && (
-          <span className="uni-tag" style={{ background: "rgba(193, 123, 63, 0.12)" }}>
+          <span className="uni-tag" style={{ background: "rgba(129, 141, 175, 0.12)" }}>
             {scholarship.basis}
           </span>
         )}
@@ -735,7 +735,7 @@ function ScholarshipCard({ scholarship, index, yourMerit, isSaved, onToggleBookm
         </p>
       )}
       {scholarship.coverage ? (
-        <div style={{ fontSize: "12.5px", color: "var(--text)", background: "rgba(193, 123, 63, 0.08)", padding: "8px 12px", borderRadius: "8px", margin: "8px 0" }}>
+        <div style={{ fontSize: "12.5px", color: "var(--text)", background: "rgba(129, 141, 175, 0.08)", padding: "8px 12px", borderRadius: "8px", margin: "8px 0" }}>
           <strong style={{ color: "var(--accent-dk)" }}>💰 Award &amp; Coverage:</strong>{" "}
           <span>{scholarship.coverage}</span>
         </div>
@@ -1472,7 +1472,7 @@ function UniversityRecommender() {
                         style={{
                           marginBottom: "16px",
                           padding: "16px 20px",
-                          background: "linear-gradient(135deg, var(--accent-lt) 0%, #f9f1e8 100%)",
+                          background: "linear-gradient(135deg, var(--accent-lt) 0%, #F1F2F7 100%)",
                           border: "1.5px solid var(--border)",
                           borderRadius: "var(--radius)",
                         }}
@@ -1507,7 +1507,7 @@ function UniversityRecommender() {
                         style={{
                           marginBottom: "16px",
                           padding: "16px 20px",
-                          background: "linear-gradient(135deg, var(--accent-lt) 0%, #f9f1e8 100%)",
+                          background: "linear-gradient(135deg, var(--accent-lt) 0%, #F1F2F7 100%)",
                           border: "1.5px solid var(--border)",
                           borderRadius: "var(--radius)",
                         }}

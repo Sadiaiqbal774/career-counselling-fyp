@@ -1,0 +1,342 @@
+/* ==========================================================================
+   theme-navy.css
+   Navy and gold theme for every student page (admin is not touched).
+   Loaded after all other styles. Selectors are scoped to the student area
+   (#root .app-main without .app-main--admin), so admin keeps its look, and
+   they win over the older page styles without !important. Delete this file and its
+   import in index.js to go back to the previous look.
+   ========================================================================== */
+
+#root {
+  --nv-navy: #66749A;
+  --nv-navy-dark: #66749A;
+  --nv-gold: #A6A0CC;
+  --nv-gold-hover: #AAA5D5;
+  --nv-ink: #56638A;
+  --nv-muted: #56638A;
+  --nv-bg: #F4F5FA;
+  --nv-card: #ffffff;
+  --nv-line: #E2E5EF;
+  --nv-line-strong: #cbd0de;
+  --nv-soft: #F1F2F7;
+  --nv-shadow: 0 1px 2px rgba(25, 31, 43, 0.05), 0 8px 24px rgba(25, 31, 43, 0.06);
+  --nv-shadow-hover: 0 14px 30px rgba(48, 59, 80, 0.12);
+}
+
+html.dark-mode #root,
+html.dark #root {
+  --nv-navy: #A6BAD3;
+  --nv-navy-dark: #cdd2df;
+  --nv-ink: #F1F2F7;
+  --nv-muted: #A6A0CC;
+  --nv-bg: #191F2B;
+  --nv-card: #191F2B;
+  --nv-line: #303B50;
+  --nv-line-strong: #3A465A;
+  --nv-soft: #252F40;
+  --nv-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --nv-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Page backgrounds
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .page-shell,
+#root .app-main:not(.app-main--admin) .scholarship-page,
+#root .app-main:not(.app-main--admin) .result-page,
+#root .app-main:not(.app-main--admin) .saved-page,
+#root .app-main:not(.app-main--admin) .auth-screen {
+  background: var(--nv-bg);
+  color: var(--nv-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .card,
+#root .app-main:not(.app-main--admin) .quiz-card,
+#root .app-main:not(.app-main--admin) .uni-card,
+#root .app-main:not(.app-main--admin) .scholarship-card,
+#root .app-main:not(.app-main--admin) .saved-card,
+#root .app-main:not(.app-main--admin) .saved-empty-card,
+#root .app-main:not(.app-main--admin) .result-chart-card,
+#root .app-main:not(.app-main--admin) .result-actions-card,
+#root .app-main:not(.app-main--admin) .auth-card {
+  background: var(--nv-card);
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  box-shadow: var(--nv-shadow);
+  color: var(--nv-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#root .app-main:not(.app-main--admin) .uni-card,
+#root .app-main:not(.app-main--admin) .scholarship-card,
+#root .app-main:not(.app-main--admin) .saved-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#root .app-main:not(.app-main--admin) .uni-card:hover,
+#root .app-main:not(.app-main--admin) .scholarship-card:hover,
+#root .app-main:not(.app-main--admin) .saved-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--nv-line-strong);
+  box-shadow: var(--nv-shadow-hover);
+}
+
+#root .app-main:not(.app-main--admin) .uni-card { border-top: 4px solid var(--nv-gold); }
+
+/* --------------------------------------------------------------------------
+   Primary buttons: navy in light mode, gold in dark mode
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .primary-button,
+#root .app-main:not(.app-main--admin) .submit-btn,
+#root .app-main:not(.app-main--admin) .auth-primary-button,
+#root .app-main:not(.app-main--admin) .result-btn-solid,
+#root .app-main:not(.app-main--admin) .saved-btn--primary,
+#root .app-main:not(.app-main--admin) .scholarship-apply-btn,
+#root .app-main:not(.app-main--admin) .saved-card-apply-btn,
+#root .app-main:not(.app-main--admin) .scholarship-show-more-btn {
+  background: #303B50;
+  border: 1px solid #303B50;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(48, 59, 80, 0.18);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#root .app-main:not(.app-main--admin) .primary-button:hover:not(:disabled),
+#root .app-main:not(.app-main--admin) .submit-btn:hover:not(:disabled),
+#root .app-main:not(.app-main--admin) .auth-primary-button:hover:not(:disabled),
+#root .app-main:not(.app-main--admin) .result-btn-solid:hover,
+#root .app-main:not(.app-main--admin) .saved-btn--primary:hover,
+#root .app-main:not(.app-main--admin) .scholarship-apply-btn:hover,
+#root .app-main:not(.app-main--admin) .saved-card-apply-btn:hover,
+#root .app-main:not(.app-main--admin) .scholarship-show-more-btn:hover {
+  background: #66749A;
+  border-color: #66749A;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(48, 59, 80, 0.26);
+}
+
+html.dark-mode #root .app-main:not(.app-main--admin) .primary-button,
+html.dark-mode #root .app-main:not(.app-main--admin) .submit-btn,
+html.dark-mode #root .app-main:not(.app-main--admin) .auth-primary-button,
+html.dark-mode #root .app-main:not(.app-main--admin) .result-btn-solid,
+html.dark-mode #root .app-main:not(.app-main--admin) .saved-btn--primary,
+html.dark-mode #root .app-main:not(.app-main--admin) .scholarship-apply-btn,
+html.dark-mode #root .app-main:not(.app-main--admin) .saved-card-apply-btn,
+html.dark-mode #root .app-main:not(.app-main--admin) .scholarship-show-more-btn,
+html.dark #root .app-main:not(.app-main--admin) .primary-button,
+html.dark #root .app-main:not(.app-main--admin) .submit-btn,
+html.dark #root .app-main:not(.app-main--admin) .auth-primary-button,
+html.dark #root .app-main:not(.app-main--admin) .result-btn-solid,
+html.dark #root .app-main:not(.app-main--admin) .saved-btn--primary,
+html.dark #root .app-main:not(.app-main--admin) .scholarship-apply-btn,
+html.dark #root .app-main:not(.app-main--admin) .saved-card-apply-btn,
+html.dark #root .app-main:not(.app-main--admin) .scholarship-show-more-btn {
+  background: #A6A0CC;
+  border-color: #A6A0CC;
+  color: #191F2B;
+  box-shadow: none;
+}
+
+html.dark-mode #root .app-main:not(.app-main--admin) .primary-button:hover:not(:disabled),
+html.dark-mode #root .app-main:not(.app-main--admin) .submit-btn:hover:not(:disabled),
+html.dark-mode #root .app-main:not(.app-main--admin) .auth-primary-button:hover:not(:disabled),
+html.dark-mode #root .app-main:not(.app-main--admin) .result-btn-solid:hover,
+html.dark-mode #root .app-main:not(.app-main--admin) .saved-btn--primary:hover,
+html.dark-mode #root .app-main:not(.app-main--admin) .scholarship-apply-btn:hover,
+html.dark-mode #root .app-main:not(.app-main--admin) .saved-card-apply-btn:hover,
+html.dark-mode #root .app-main:not(.app-main--admin) .scholarship-show-more-btn:hover,
+html.dark #root .app-main:not(.app-main--admin) .primary-button:hover:not(:disabled),
+html.dark #root .app-main:not(.app-main--admin) .submit-btn:hover:not(:disabled),
+html.dark #root .app-main:not(.app-main--admin) .auth-primary-button:hover:not(:disabled),
+html.dark #root .app-main:not(.app-main--admin) .result-btn-solid:hover,
+html.dark #root .app-main:not(.app-main--admin) .saved-btn--primary:hover,
+html.dark #root .app-main:not(.app-main--admin) .scholarship-apply-btn:hover,
+html.dark #root .app-main:not(.app-main--admin) .saved-card-apply-btn:hover,
+html.dark #root .app-main:not(.app-main--admin) .scholarship-show-more-btn:hover {
+  background: #AAA5D5;
+  border-color: #AAA5D5;
+}
+
+/* Secondary (outline) buttons */
+#root .app-main:not(.app-main--admin) .result-btn-outline,
+#root .app-main:not(.app-main--admin) .clear-btn,
+#root .app-main:not(.app-main--admin) .saved-btn--secondary,
+#root .app-main:not(.app-main--admin) .saved-nav-btn,
+#root .app-main:not(.app-main--admin) .auth-google-button {
+  background: var(--nv-card);
+  border: 1px solid var(--nv-line-strong);
+  color: var(--nv-navy);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+#root .app-main:not(.app-main--admin) .result-btn-outline:hover,
+#root .app-main:not(.app-main--admin) .clear-btn:hover:not(:disabled),
+#root .app-main:not(.app-main--admin) .saved-btn--secondary:hover,
+#root .app-main:not(.app-main--admin) .saved-nav-btn:hover,
+#root .app-main:not(.app-main--admin) .auth-google-button:hover {
+  border-color: var(--nv-navy);
+  background: var(--nv-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Form fields
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .auth-field input,
+#root .app-main:not(.app-main--admin) .auth-field select,
+#root .app-main:not(.app-main--admin) .auth-field textarea,
+#root .app-main:not(.app-main--admin) .mark-input,
+#root .app-main:not(.app-main--admin) .scholarship-search-input {
+  background: var(--nv-card);
+  border: 1px solid var(--nv-line-strong);
+  border-radius: 12px;
+  color: var(--nv-ink);
+}
+
+#root .app-main:not(.app-main--admin) .auth-field input:focus,
+#root .app-main:not(.app-main--admin) .auth-field select:focus,
+#root .app-main:not(.app-main--admin) .auth-field textarea:focus,
+#root .app-main:not(.app-main--admin) .mark-input:focus,
+#root .app-main:not(.app-main--admin) .scholarship-search-input:focus {
+  outline: none;
+  border-color: #66749A;
+  box-shadow: 0 0 0 3px rgba(48, 59, 80, 0.15);
+}
+
+html.dark-mode #root .app-main:not(.app-main--admin) .auth-field input:focus,
+html.dark-mode #root .app-main:not(.app-main--admin) .mark-input:focus,
+html.dark-mode #root .app-main:not(.app-main--admin) .scholarship-search-input:focus,
+html.dark #root .app-main:not(.app-main--admin) .auth-field input:focus,
+html.dark #root .app-main:not(.app-main--admin) .mark-input:focus,
+html.dark #root .app-main:not(.app-main--admin) .scholarship-search-input:focus {
+  border-color: #A6A0CC;
+  box-shadow: 0 0 0 3px rgba(166, 160, 204, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Small labels: eyebrows in gold-brown, chips in navy tint
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .eyebrow,
+#root .app-main:not(.app-main--admin) .result-actions-eyebrow,
+#root .app-main:not(.app-main--admin) .result-header-label {
+  color: #66749A;
+  letter-spacing: 0.08em;
+}
+
+html.dark-mode #root .app-main:not(.app-main--admin) .eyebrow,
+html.dark-mode #root .app-main:not(.app-main--admin) .result-actions-eyebrow,
+html.dark-mode #root .app-main:not(.app-main--admin) .result-header-label,
+html.dark #root .app-main:not(.app-main--admin) .eyebrow,
+html.dark #root .app-main:not(.app-main--admin) .result-actions-eyebrow,
+html.dark #root .app-main:not(.app-main--admin) .result-header-label {
+  color: #C3BFE3;
+}
+
+/* --------------------------------------------------------------------------
+   Login and register: navy brand panel beside a clean white form
+   -------------------------------------------------------------------------- */
+#root .app-main:not(.app-main--admin) .auth-screen {
+  background:
+    radial-gradient(40% 50% at 0% 0%, rgba(48, 59, 80, 0.08) 0%, rgba(48, 59, 80, 0) 70%),
+    radial-gradient(35% 45% at 100% 100%, rgba(166, 160, 204, 0.10) 0%, rgba(166, 160, 204, 0) 70%),
+    var(--nv-bg);
+}
+
+#root .app-main:not(.app-main--admin) .auth-hero,
+#root .app-main:not(.app-main--admin) .auth-hero--accent {
+  position: relative;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #66749A 0%, #66749A 55%, #56638A 100%);
+  color: #ffffff;
+  box-shadow: 0 24px 50px rgba(48, 59, 80, 0.28);
+}
+
+#root .app-main:not(.app-main--admin) .auth-hero::after {
+  content: '';
+  position: absolute;
+  right: -90px;
+  bottom: -90px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(166, 160, 204, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+#root .app-main:not(.app-main--admin) .auth-hero > * { position: relative; z-index: 1; }
+
+#root .app-main:not(.app-main--admin) .auth-brand-mark {
+  background: #A6A0CC;
+  color: #252D42;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+#root .app-main:not(.app-main--admin) .auth-brand-name { color: #ffffff; }
+#root .app-main:not(.app-main--admin) .auth-brand-subtitle { color: #DDE1EF; }
+
+#root .app-main:not(.app-main--admin) .auth-hero h1 {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#root .app-main:not(.app-main--admin) .auth-hero p { color: #DDE1EF; }
+
+#root .app-main:not(.app-main--admin) .auth-feature-list div {
+  position: relative;
+  padding: 13px 16px 13px 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+#root .app-main:not(.app-main--admin) .auth-feature-list div::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #A6A0CC
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f1a33' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
+}
+
+#root .app-main:not(.app-main--admin) .auth-card {
+  border-radius: 24px;
+  padding: 40px;
+}
+
+#root .app-main:not(.app-main--admin) .auth-card-header h2 {
+  color: var(--nv-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#root .app-main:not(.app-main--admin) .auth-switch-text a { color: var(--nv-navy); font-weight: 600; }
+
+html.dark-mode #root .app-main:not(.app-main--admin) .auth-hero,
+html.dark #root .app-main:not(.app-main--admin) .auth-hero {
+  background: linear-gradient(150deg, #303B50 0%, #252F40 55%, #191F2B 100%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+
+#root .app-main:not(.app-main--admin) .auth-google-button {
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}

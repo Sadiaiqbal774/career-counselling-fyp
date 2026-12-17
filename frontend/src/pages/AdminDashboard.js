@@ -6,6 +6,7 @@ import { getAdminAccessToken, refreshAdminAccessToken, clearAdminSession } from 
 import UniversityLogo from '../components/UniversityLogo';
 import { scholarshipLogo } from './ScholarshipFinder';
 import './AdminDashboard.css';
+import './AdminFlowbite.css';
 
 const API_URL = (() => {
   if (typeof window !== 'undefined' && window.location && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
@@ -868,7 +869,7 @@ function DonutChart({ data, total, selectedDomain, onSelectDomain }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--line, #e2e8f0)"
+          stroke="var(--line, #e2e6f0)"
           strokeWidth={strokeWidth}
         />
         {data.map((item) => {
@@ -956,23 +957,23 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
 
   const eventGradients = {
     user_registered: 'linear-gradient(90deg, #10b981 0%, #059669 100%)',
-    user_login: 'linear-gradient(90deg, #0284c7 0%, #2563eb 100%)',
+    user_login: 'linear-gradient(90deg, #4e5a7b 0%, #6e7ca2 100%)',
     assessment_completed: 'linear-gradient(90deg, #f59e0b 0%, #d97706 100%)',
-    chatbot_interaction: 'linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%)',
+    chatbot_interaction: 'linear-gradient(90deg, #6e7ca2 0%, #606e95 100%)',
     admin_user_blocked: 'linear-gradient(90deg, #dc2626 0%, #b91c1c 100%)',
     admin_user_unblocked: 'linear-gradient(90deg, #10b981 0%, #059669 100%)',
-    admin_user_updated: 'linear-gradient(90deg, #0284c7 0%, #0369a1 100%)',
+    admin_user_updated: 'linear-gradient(90deg, #4e5a7b 0%, #404a64 100%)',
     admin_user_deleted: 'linear-gradient(90deg, #b91c1c 0%, #991b1b 100%)',
   };
 
   const domainConfig = {
     Technology: {
       title: 'Computer Science & Technology',
-      gradient: 'linear-gradient(90deg, #0284c7 0%, #2563eb 100%)',
+      gradient: 'linear-gradient(90deg, #4e5a7b 0%, #6e7ca2 100%)',
       subpaths: 'Software Engineering, AI, Data Science, Cloud Computing',
       badgeTone: 'info',
       icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4e5a7b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
         </svg>
       )
@@ -1089,7 +1090,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
   const sortedCareersList = Object.entries(assessmentCareerCounts).sort((a, b) => b[1] - a[1]);
 
   const donutData = [
-    { name: 'Computer Science & Tech', count: assessmentDomainCounts.Technology || 0, color: '#2563eb' },
+    { name: 'Computer Science & Tech', count: assessmentDomainCounts.Technology || 0, color: '#6e7ca2' },
     { name: 'Engineering', count: assessmentDomainCounts.Engineering || 0, color: '#f59e0b' },
     { name: 'Business & Commerce', count: assessmentDomainCounts.Business || 0, color: '#10b981' },
     { name: 'Medicine & Health', count: assessmentDomainCounts.Medical || 0, color: '#f43f5e' },
@@ -1124,7 +1125,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
         {/* Card 1: Total Operations & Audit Logs */}
         <div className="admin-kpi-card">
           <div className="admin-kpi-header">
-            <div className="admin-kpi-icon-wrap" style={{ background: '#eef2ff', color: '#2563eb' }}>
+            <div className="admin-kpi-icon-wrap" style={{ background: '#f3f5fa', color: '#6e7ca2' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
@@ -1136,13 +1137,13 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
           <div>
             <div className="admin-kpi-metric-row">
               <span className="admin-kpi-number">{summary.total}</span>
-              <span className="admin-kpi-share" style={{ color: '#2563eb' }}>100% Volume</span>
+              <span className="admin-kpi-share" style={{ color: '#6e7ca2' }}>100% Volume</span>
             </div>
             <div className="admin-kpi-title">Total System Operations</div>
             <div className="admin-kpi-desc">Total audited actions recorded across all platform modules</div>
           </div>
           <div className="admin-bar-track" style={{ height: '6px' }}>
-            <div className="admin-bar-fill" style={{ width: '100%', background: 'linear-gradient(90deg, #2563eb 0%, #38bdf8 100%)' }} />
+            <div className="admin-bar-fill" style={{ width: '100%', background: 'linear-gradient(90deg, #6e7ca2 0%, #818daf 100%)' }} />
           </div>
         </div>
 
@@ -1174,25 +1175,25 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
         {/* Card 3: AI Assistant Inquiries */}
         <div className="admin-kpi-card">
           <div className="admin-kpi-header">
-            <div className="admin-kpi-icon-wrap" style={{ background: '#eff6ff', color: '#3b82f6' }}>
+            <div className="admin-kpi-icon-wrap" style={{ background: '#f4f6fa', color: '#828eaf' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <span className="admin-kpi-tag" style={{ background: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe' }}>
+            <span className="admin-kpi-tag" style={{ background: '#f4f6fa', color: '#6e7ca2', border: '1px solid #d7dbe6' }}>
               AI Inquiries
             </span>
           </div>
           <div>
             <div className="admin-kpi-metric-row">
               <span className="admin-kpi-number">{actualChatbotCount}</span>
-              <span className="admin-kpi-share" style={{ color: '#2563eb' }}>{chatbotPct}% Share</span>
+              <span className="admin-kpi-share" style={{ color: '#6e7ca2' }}>{chatbotPct}% Share</span>
             </div>
             <div className="admin-kpi-title">Assistant Inquiries</div>
             <div className="admin-kpi-desc">Student guidance queries resolved by automated counselor</div>
           </div>
           <div className="admin-bar-track" style={{ height: '6px' }}>
-            <div className="admin-bar-fill" style={{ width: `${chatbotPct}%`, background: 'linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%)' }} />
+            <div className="admin-bar-fill" style={{ width: `${chatbotPct}%`, background: 'linear-gradient(90deg, #828eaf 0%, #606e95 100%)' }} />
           </div>
         </div>
 
@@ -1376,7 +1377,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
                 <span>
                   <strong>{found.isToday ? 'Today' : weekday}, {formatted}:</strong> {found.total} total operations &mdash;{' '}
                   <span style={{ color: '#d97706', fontWeight: 600 }}>{found.breakdown.assessments} assessments</span>,{' '}
-                  <span style={{ color: '#2563eb', fontWeight: 600 }}>{found.breakdown.chatbot} chat queries</span>,{' '}
+                  <span style={{ color: '#6e7ca2', fontWeight: 600 }}>{found.breakdown.chatbot} chat queries</span>,{' '}
                   <span style={{ color: '#059669', fontWeight: 600 }}>{found.breakdown.user} logins</span>,{' '}
                   <span style={{ color: '#8b5cf6', fontWeight: 600 }}>{found.breakdown.admin} admin actions</span>.
                 </span>
@@ -1432,7 +1433,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
                     className={`admin-domain-card admin-domain-card--clickable ${selectedDomain === key ? 'admin-domain-card--selected' : ''}`}
                     onClick={() => setSelectedDomain(selectedDomain === key ? null : key)}
                     title={`Click to filter audit events by ${config.title}`}
-                    style={{ cursor: 'pointer', border: selectedDomain === key ? '2px solid #2563eb' : '1px solid var(--line)' }}
+                    style={{ cursor: 'pointer', border: selectedDomain === key ? '2px solid #6e7ca2' : '1px solid var(--line)' }}
                   >
                     <div className="admin-domain-header">
                       <div className="admin-domain-identity">
@@ -1470,7 +1471,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
                   const pct = totalAssessments > 0 ? ((count / totalAssessments) * 100).toFixed(0) : 0;
                   const rankColors = [
                     { bg: '#fef3c7', text: '#b45309', border: '#fde68a', label: '#1' },
-                    { bg: '#f1f5f9', text: '#475569', border: '#cbd5e1', label: '#2' },
+                    { bg: '#f1f3f9', text: '#475069', border: '#cdd2df', label: '#2' },
                     { bg: '#ffedd5', text: '#c2410c', border: '#fed7aa', label: '#3' },
                   ];
                   const rank = rankColors[index] || rankColors[1];
@@ -1511,7 +1512,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
           {summary.breakdown.map(([type, count]) => {
             const pct = summary.total ? ((count / summary.total) * 100).toFixed(1) : 0;
             const barWidth = Math.max(6, (count / maxTypeCount) * 100);
-            const gradient = eventGradients[type] || 'linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%)';
+            const gradient = eventGradients[type] || 'linear-gradient(90deg, #6e7ca2 0%, #606e95 100%)';
             const catMeta = eventCategoryMeta(type);
             return (
               <div key={type} className="admin-bar-item admin-bar-item--detailed">
@@ -1543,22 +1544,22 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
             </div>
 
           {(selectedDay || selectedDomain) && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 14px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px', marginBottom: '14px', fontSize: '0.86rem' }}>
-              <span style={{ fontWeight: 600, color: '#1e40af' }}>Interactive filter applied:</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 14px', background: '#f4f6fa', border: '1px solid #d7dbe6', borderRadius: '8px', marginBottom: '14px', fontSize: '0.86rem' }}>
+              <span style={{ fontWeight: 600, color: '#505c7d' }}>Interactive filter applied:</span>
               {selectedDay && (
-                <span style={{ background: '#dbeafe', color: '#1e40af', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                <span style={{ background: '#e6e9f3', color: '#505c7d', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                   Date: {selectedDay}
                 </span>
               )}
               {selectedDomain && (
-                <span style={{ background: '#dbeafe', color: '#1e40af', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                <span style={{ background: '#e6e9f3', color: '#505c7d', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                   Domain: {selectedDomain}
                 </span>
               )}
               <button
                 type="button"
                 onClick={() => { setSelectedDay(null); setSelectedDomain(null); }}
-                style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', fontWeight: 600, textDecoration: 'underline', fontSize: '0.84rem' }}
+                style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#6e7ca2', cursor: 'pointer', fontWeight: 600, textDecoration: 'underline', fontSize: '0.84rem' }}
               >
                 Clear date/domain filter (&times;)
               </button>
@@ -1887,7 +1888,7 @@ function AdminOverview({ data, onNavigate }) {
               const pct = totalPrograms > 0 ? Math.round((count / totalPrograms) * 100) : 0;
               const barWidth = Math.max(8, Math.round((count / maxDiscipline) * 100));
               const gradients = {
-                'Computer Science & IT': 'linear-gradient(90deg, #2563eb 0%, #38bdf8 100%)',
+                'Computer Science & IT': 'linear-gradient(90deg, #6e7ca2 0%, #818daf 100%)',
                 'Engineering & Technology': 'linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%)',
                 'Business & Management': 'linear-gradient(90deg, #10b981 0%, #34d399 100%)',
                 'Medical & Health Sciences': 'linear-gradient(90deg, #f43f5e 0%, #fb7185 100%)',
@@ -1914,7 +1915,7 @@ function AdminOverview({ data, onNavigate }) {
                     <span className="admin-bar-label" style={{ fontWeight: 600 }}>{disc}</span>
                   </div>
                   <div className="admin-bar-track">
-                    <div className="admin-bar-fill" style={{ width: `${barWidth}%`, background: gradients[disc] || '#2563eb' }} />
+                    <div className="admin-bar-fill" style={{ width: `${barWidth}%`, background: gradients[disc] || '#6e7ca2' }} />
                   </div>
                   <div className="admin-bar-value" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <strong>{count}</strong>
@@ -1950,12 +1951,12 @@ function AdminOverview({ data, onNavigate }) {
               style={{ cursor: 'pointer' }}
             >
               <div className="admin-dash-domain-header">
-                <span className="admin-legend-dot" style={{ background: '#2563eb' }} />
+                <span className="admin-legend-dot" style={{ background: '#6e7ca2' }} />
                 <strong style={{ fontSize: '0.88rem' }}>Computer Science &amp; Technology</strong>
                 <span className="admin-dash-domain-val">{domainAptitudeCounts.Technology} ({Math.round((domainAptitudeCounts.Technology / totalAptitude) * 100)}%) &rarr;</span>
               </div>
               <div className="admin-bar-track" style={{ height: '7px', marginTop: '6px' }}>
-                <div className="admin-bar-fill" style={{ width: `${Math.round((domainAptitudeCounts.Technology / totalAptitude) * 100)}%`, background: 'linear-gradient(90deg, #2563eb 0%, #38bdf8 100%)' }} />
+                <div className="admin-bar-fill" style={{ width: `${Math.round((domainAptitudeCounts.Technology / totalAptitude) * 100)}%`, background: 'linear-gradient(90deg, #6e7ca2 0%, #818daf 100%)' }} />
               </div>
             </div>
 
@@ -2033,7 +2034,7 @@ function AdminOverview({ data, onNavigate }) {
       {/* 4. Administrative Action Center (One-Click Management Hub) */}
       <div className="admin-dash-quick-grid">
         <div className="admin-dash-quick-card" onClick={() => onNavigate('universities')}>
-          <div className="admin-quick-icon" style={{ background: '#eef2ff', color: '#2563eb' }}>
+          <div className="admin-quick-icon" style={{ background: '#f3f5fa', color: '#6e7ca2' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 3l9 7H3l9-7z" />
             </svg>
@@ -3021,7 +3022,7 @@ function MonitoringTable({ tab, records, users = [], assessmentFilter: externalF
                             borderRadius: '6px',
                             background: 'var(--info-tint)',
                             color: 'var(--info)',
-                            border: '1px solid rgba(36, 87, 168, 0.25)',
+                            border: '1px solid rgba(80, 92, 124, 0.25)',
                             cursor: 'pointer',
                           }}
                         >
@@ -4291,7 +4292,7 @@ function AdminDashboard() {
                         disabled
                         readOnly
                         aria-label="User name"
-                        style={{ opacity: 0.85, cursor: 'not-allowed', backgroundColor: 'var(--surface-sunken, #f8fafc)' }}
+                        style={{ opacity: 0.85, cursor: 'not-allowed', backgroundColor: 'var(--surface-sunken, #f8f9fc)' }}
                       />
                     </div>
                     <div>
@@ -4303,7 +4304,7 @@ function AdminDashboard() {
                         disabled
                         readOnly
                         aria-label="User email"
-                        style={{ opacity: 0.85, cursor: 'not-allowed', backgroundColor: 'var(--surface-sunken, #f8fafc)' }}
+                        style={{ opacity: 0.85, cursor: 'not-allowed', backgroundColor: 'var(--surface-sunken, #f8f9fc)' }}
                       />
                     </div>
                     <label className="admin-modal-checkbox">
@@ -4351,7 +4352,7 @@ function AdminDashboard() {
                     </div>
 
                     {/* Danger zone */}
-                    <div className="admin-edit-danger-zone" style={{ marginTop: '22px', paddingTop: '16px', borderTop: '1px solid var(--border, #e2e8f0)' }}>
+                    <div className="admin-edit-danger-zone" style={{ marginTop: '22px', paddingTop: '16px', borderTop: '1px solid var(--border, #e2e6f0)' }}>
                       <h3 style={{ margin: '0 0 4px', fontSize: '0.96rem', color: '#dc2626', fontWeight: 600 }}>Delete account</h3>
                       <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: 'var(--ink-muted)', lineHeight: '1.4' }}>
                         Permanently deletes this user and their data. This cannot be undone.
@@ -4364,7 +4365,7 @@ function AdminDashboard() {
                             disabled
                             style={{
                               background: 'transparent',
-                              border: '1px solid #e2e8f0',
+                              border: '1px solid #e2e6f0',
                               color: 'var(--ink-faint)',
                               opacity: 0.6,
                               cursor: 'not-allowed',
@@ -4388,7 +4389,7 @@ function AdminDashboard() {
                             disabled
                             style={{
                               background: 'transparent',
-                              border: '1px solid #e2e8f0',
+                              border: '1px solid #e2e6f0',
                               color: 'var(--ink-faint)',
                               opacity: 0.6,
                               cursor: 'not-allowed',
@@ -4763,7 +4764,7 @@ function AdminDashboard() {
                       className="admin-select"
                       value={universityCityFilter}
                       onChange={(e) => { setUniversityCityFilter(e.target.value); setVisibleCount(getInitialVisibleCount(activeResource)); }}
-                      style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#ffffff', color: '#1e293b', cursor: 'pointer' }}
+                      style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cdd2df', fontSize: '0.86rem', background: '#ffffff', color: '#232836', cursor: 'pointer' }}
                     >
                       <option value="all">All Cities ({records.length})</option>
                       {universityCities.map((c) => (
@@ -4833,7 +4834,7 @@ function AdminDashboard() {
                     aria-label="Filter by quiz stage"
                     value={quizTypeFilter}
                     onChange={(event) => setQuizTypeFilter(event.target.value)}
-                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#ffffff', color: '#1e293b', cursor: 'pointer' }}
+                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cdd2df', fontSize: '0.86rem', background: '#ffffff', color: '#232836', cursor: 'pointer' }}
                   >
                     <option value="all">All Stages</option>
                     <option value="general">General Quiz</option>
@@ -4843,7 +4844,7 @@ function AdminDashboard() {
                     aria-label="Filter by category"
                     value={quizCategoryFilter}
                     onChange={(event) => setQuizCategoryFilter(event.target.value)}
-                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.86rem', background: '#ffffff', color: '#1e293b', cursor: 'pointer' }}
+                    style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cdd2df', fontSize: '0.86rem', background: '#ffffff', color: '#232836', cursor: 'pointer' }}
                   >
                     <option value="all">All Categories</option>
                     {QUIZ_CATEGORIES.map((cat) => (
@@ -5209,9 +5210,9 @@ function AdminDashboard() {
                       fontSize: '0.92rem',
                       fontWeight: 600,
                       borderRadius: '9px',
-                      border: '1px solid var(--line, #d1d5db)',
+                      border: '1px solid var(--line, #d1d4db)',
                       background: 'var(--paper, #ffffff)',
-                      color: 'var(--ink, #1f2937)',
+                      color: 'var(--ink, #222734)',
                       cursor: 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center',

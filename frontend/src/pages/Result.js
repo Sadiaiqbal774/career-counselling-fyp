@@ -32,9 +32,9 @@ const careerDescriptions = {
 };
 
 // Existing brown and tan tokens mapped to descending point tiers
-const tierFills = ['url(#bubble0Gradient)', '#C9B39C', '#DCCBBA', '#EFE4D6', '#F6EFE6'];
-const tierDotColors = ['#4A3324', '#C9B39C', '#DCCBBA', '#EFE4D6', '#F6EFE6'];
-const tierTextColors = ['#FFFFFF', '#2C2016', '#2C2016', '#2C2016', '#2C2016'];
+const tierFills = ['url(#bubble0Gradient)', '#A6A0CC', '#cbd0de', '#E2E5EF', '#F1F2F7'];
+const tierDotColors = ['#3A465A', '#A6A0CC', '#cbd0de', '#E2E5EF', '#F1F2F7'];
+const tierTextColors = ['#FFFFFF', '#252F40', '#252F40', '#252F40', '#252F40'];
 
 // Anchors calibrated for 460x280 SVG canvas with >=10px spacing across up to 5 bubbles
 const bubbleAnchors = [
@@ -255,7 +255,7 @@ function Result() {
                     cx="48"
                     cy="48"
                     r="38"
-                    stroke="#E8D4C0"
+                    stroke="#cbd0de"
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray={ringCircumference}
@@ -303,8 +303,8 @@ function Result() {
                 >
                   <defs>
                     <linearGradient id="bubble0Gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#523624" />
-                      <stop offset="100%" stopColor="#372216" />
+                      <stop offset="0%" stopColor="#3A465A" />
+                      <stop offset="100%" stopColor="#252F40" />
                     </linearGradient>
                   </defs>
 
@@ -322,7 +322,7 @@ function Result() {
                       stroke = 'rgba(255, 255, 255, 0.2)';
                       strokeWidth = 3;
                     } else if (isSmallest) {
-                      stroke = '#C5B19D';
+                      stroke = '#A6A0CC';
                       strokeWidth = 1.5;
                     }
 
@@ -385,7 +385,7 @@ function Result() {
                           className="result-legend-dot"
                           style={{
                             backgroundColor: dotColor,
-                            border: isSmallest ? '1.5px solid #C5B19D' : 'none',
+                            border: isSmallest ? '1.5px solid #A6A0CC' : 'none',
                             boxSizing: 'border-box',
                           }}
                           aria-hidden="true"

@@ -1,0 +1,529 @@
+/* ==========================================================================
+   theme-unified.css - one look for the whole site (student side and admin).
+   Uses the student dashboard's (Flowbite) blue, greys and Inter font for:
+     1. every button and its hover, on student pages and in the admin
+     2. the quiz pages (general, specific, tie-breaker)
+     3. the admin sidebar menu (colours only: same place, same behaviour)
+   Styles only: no layout or behaviour changes. Loaded last from index.js;
+   delete that import to go back to the previous look.
+
+   The `:not(#u)` on selectors only raises priority so these rules win over
+   the older page themes without !important.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+#root {
+  --u-primary: #66749A;
+  --u-primary-hover: #4a5573;
+  --u-primary-soft: #F1F2F7;
+  --u-primary-ring: rgba(199, 204, 219, 0.55);
+  --u-text: #56638A;
+  --u-muted: #697386;
+  --u-border: #E2E5EF;
+  --u-soft: #F1F2F7;
+  --u-card: #ffffff;
+  --u-bg: #F4F5FA;
+}
+
+html.dark #root,
+html.dark-mode #root {
+  --u-primary: #66749A;
+  --u-primary-hover: #66749A;
+  --u-primary-soft: #303B50;
+  --u-primary-ring: rgba(74, 85, 115, 0.6);
+  --u-text: #ffffff;
+  --u-muted: #9ca1af;
+  --u-border: #303B50;
+  --u-soft: #303B50;
+  --u-card: #252F40;
+  --u-bg: #191F2B;
+}
+
+/* --------------------------------------------------------------------------
+   1. Buttons: one primary, one outline, one secondary style everywhere
+   -------------------------------------------------------------------------- */
+
+/* Primary: solid blue, darker blue on hover */
+#root .primary-button:not(#u),
+#root .submit-btn:not(#u),
+#root .auth-primary-button:not(#u),
+#root .result-btn-solid:not(#u),
+#root .saved-btn--primary:not(#u),
+#root .scholarship-apply-btn:not(#u),
+#root .saved-card-apply-btn:not(#u),
+#root .scholarship-show-more-btn:not(#u),
+#root .admin-add-primary-btn:not(#u),
+#root .admin-action-btn--primary:not(#u),
+#root .fb-btn:not(#u) {
+  background: var(--u-primary);
+  border: 1px solid var(--u-primary);
+  color: #ffffff;
+  border-radius: 8px;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  box-shadow: none;
+  transform: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#root .primary-button:not(#u):hover:not(:disabled),
+#root .submit-btn:not(#u):hover:not(:disabled),
+#root .auth-primary-button:not(#u):hover:not(:disabled),
+#root .result-btn-solid:not(#u):hover,
+#root .saved-btn--primary:not(#u):hover,
+#root .scholarship-apply-btn:not(#u):hover,
+#root .saved-card-apply-btn:not(#u):hover,
+#root .scholarship-show-more-btn:not(#u):hover,
+#root .admin-add-primary-btn:not(#u):hover,
+#root .admin-action-btn--primary:not(#u):hover,
+#root .fb-btn:not(#u):hover {
+  background: var(--u-primary-hover);
+  border-color: var(--u-primary-hover);
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Outline: blue border and text, fills blue on hover */
+#root .admin-export-btn:not(#u),
+#root .admin-dash-action-btn:not(#u) {
+  background: transparent;
+  border: 1px solid var(--u-primary);
+  color: var(--u-primary);
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#root .admin-export-btn:not(#u):hover,
+#root .admin-dash-action-btn:not(#u):hover {
+  background: var(--u-primary);
+  border-color: var(--u-primary);
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+
+html.dark #root .admin-export-btn:not(#u),
+html.dark-mode #root .admin-export-btn:not(#u),
+html.dark #root .admin-dash-action-btn:not(#u),
+html.dark-mode #root .admin-dash-action-btn:not(#u) {
+  color: #c7ccdb !important;
+  border-color: #8691b1 !important;
+}
+
+html.dark #root .admin-export-btn:not(#u):hover,
+html.dark-mode #root .admin-export-btn:not(#u):hover,
+html.dark #root .admin-dash-action-btn:not(#u):hover,
+html.dark-mode #root .admin-dash-action-btn:not(#u):hover {
+  background: var(--u-primary);
+  color: #ffffff !important;
+}
+
+/* Secondary: white with grey border, light grey on hover */
+#root .secondary-button:not(#u),
+#root .result-btn-outline:not(#u),
+#root .clear-btn:not(#u),
+#root .saved-btn--secondary:not(#u),
+#root .saved-nav-btn:not(#u),
+#root .auth-google-button:not(#u),
+#root .admin-secondary-btn:not(#u),
+#root .admin-btn-secondary:not(#u),
+#root .admin-back-btn:not(#u),
+#root .admin-small-button:not(#u),
+#root .fb-btn2:not(#u) {
+  background: var(--u-card);
+  border: 1px solid var(--u-border);
+  color: var(--u-text);
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+#root .secondary-button:not(#u):hover:not(:disabled),
+#root .result-btn-outline:not(#u):hover,
+#root .clear-btn:not(#u):hover:not(:disabled),
+#root .saved-btn--secondary:not(#u):hover,
+#root .saved-nav-btn:not(#u):hover,
+#root .auth-google-button:not(#u):hover,
+#root .admin-secondary-btn:not(#u):hover,
+#root .admin-btn-secondary:not(#u):hover,
+#root .admin-back-btn:not(#u):hover,
+#root .admin-small-button:not(#u):hover,
+#root .fb-btn2:not(#u):hover {
+  background: var(--u-soft);
+  border-color: var(--u-border);
+  color: var(--u-primary);
+  transform: none;
+}
+
+html.dark #root .secondary-button:not(#u):hover:not(:disabled),
+html.dark-mode #root .secondary-button:not(#u):hover:not(:disabled),
+html.dark #root .result-btn-outline:not(#u):hover,
+html.dark-mode #root .result-btn-outline:not(#u):hover,
+html.dark #root .clear-btn:not(#u):hover:not(:disabled),
+html.dark-mode #root .clear-btn:not(#u):hover:not(:disabled),
+html.dark #root .saved-btn--secondary:not(#u):hover,
+html.dark-mode #root .saved-btn--secondary:not(#u):hover,
+html.dark #root .saved-nav-btn:not(#u):hover,
+html.dark-mode #root .saved-nav-btn:not(#u):hover,
+html.dark #root .auth-google-button:not(#u):hover,
+html.dark-mode #root .auth-google-button:not(#u):hover,
+html.dark #root .admin-secondary-btn:not(#u):hover,
+html.dark-mode #root .admin-secondary-btn:not(#u):hover,
+html.dark #root .admin-btn-secondary:not(#u):hover,
+html.dark-mode #root .admin-btn-secondary:not(#u):hover,
+html.dark #root .admin-back-btn:not(#u):hover,
+html.dark-mode #root .admin-back-btn:not(#u):hover,
+html.dark #root .admin-small-button:not(#u):hover,
+html.dark-mode #root .admin-small-button:not(#u):hover,
+html.dark #root .fb-btn2:not(#u):hover,
+html.dark-mode #root .fb-btn2:not(#u):hover {
+  color: #ffffff;
+}
+
+/* Same keyboard focus ring on every button */
+#root button:focus-visible,
+#root .primary-button:focus-visible,
+#root a.primary-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--u-primary-ring);
+}
+
+/* Form fields: blue focus like the dashboard */
+#root .app-main:not(.app-main--admin) .auth-field input:focus:not(#u),
+#root .app-main:not(.app-main--admin) .auth-field select:focus:not(#u),
+#root .app-main:not(.app-main--admin) .auth-field textarea:focus:not(#u),
+#root .app-main:not(.app-main--admin) .mark-input:focus:not(#u),
+#root .app-main:not(.app-main--admin) .scholarship-search-input:focus:not(#u) {
+  border-color: var(--u-primary);
+  box-shadow: 0 0 0 3px var(--u-primary-ring);
+}
+
+/* --------------------------------------------------------------------------
+   2. Quiz pages
+   -------------------------------------------------------------------------- */
+#root .app-main .page-shell:has(.quiz-card):not(#u) {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(102, 116, 154, 0.08) 0%, rgba(102, 116, 154, 0) 70%),
+    var(--u-bg);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+#root .app-main .quiz-card:not(#u) {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 36px 30px;
+  background: var(--u-card);
+  border: 1px solid var(--u-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(25, 31, 43, 0.06), 0 12px 32px rgba(102, 116, 154, 0.08);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--u-text);
+}
+
+/* thin blue strip along the top of the card */
+#root .app-main .quiz-card:not(#u)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #66749A 0%, #8691b1 55%, #A6BAD3 100%);
+}
+
+#root .app-main .quiz-card .quiz-header:not(#u) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+#root .app-main .quiz-card .eyebrow:not(#u) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--u-primary-soft);
+  color: var(--u-primary-hover);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#root .app-main .quiz-card .eyebrow:not(#u)::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--u-primary);
+}
+
+#root .app-main .quiz-card .progress-pill:not(#u) {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--u-soft);
+  border: 1px solid var(--u-border);
+  color: var(--u-text);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#root .app-main .quiz-card h2:not(#u) {
+  margin: 22px 0 4px;
+  color: var(--u-text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+#root .app-main .quiz-card .option-grid:not(#u) {
+  counter-reset: quiz-option;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+
+/* Each answer is a card with a letter badge (A, B, C ...) */
+#root .app-main .quiz-card .option-button:not(#u) {
+  counter-increment: quiz-option;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 18px;
+  text-align: left;
+  background: var(--u-card);
+  border: 1.5px solid var(--u-border);
+  border-radius: 12px;
+  color: var(--u-text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(25, 31, 43, 0.04);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#root .app-main .quiz-card .option-button:not(#u)::before {
+  content: counter(quiz-option, upper-alpha);
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--u-soft);
+  color: var(--u-muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#root .app-main .quiz-card .option-button:not(#u):hover {
+  border-color: #c7ccdb;
+  background: #F4F5FA;
+  box-shadow: 0 4px 12px rgba(102, 116, 154, 0.1);
+  transform: translateY(-1px);
+}
+
+#root .app-main .quiz-card .option-button:not(#u):hover::before {
+  background: var(--u-primary-soft);
+  color: var(--u-primary);
+}
+
+#root .app-main .quiz-card .option-button.selected:not(#u) {
+  border-color: var(--u-primary);
+  background: var(--u-primary-soft);
+  color: var(--u-primary-hover);
+  box-shadow: 0 0 0 3px var(--u-primary-ring);
+}
+
+#root .app-main .quiz-card .option-button.selected:not(#u)::before {
+  content: '\2713';
+  background: var(--u-primary);
+  color: #ffffff;
+}
+
+html.dark #root .app-main .quiz-card .option-button:not(#u):hover,
+html.dark-mode #root .app-main .quiz-card .option-button:not(#u):hover {
+  border-color: #8691b1;
+  background: #252F40;
+}
+
+html.dark #root .app-main .quiz-card .option-button.selected:not(#u),
+html.dark-mode #root .app-main .quiz-card .option-button.selected:not(#u) {
+  color: #ffffff;
+}
+
+html.dark #root .app-main .quiz-card .eyebrow:not(#u),
+html.dark-mode #root .app-main .quiz-card .eyebrow:not(#u) {
+  color: #c7ccdb;
+}
+
+#root .app-main .quiz-card .quiz-finish-hint:not(#u) {
+  color: var(--u-muted);
+  font-weight: 600;
+}
+
+/* Round Back / Next arrows in the same blue */
+#root .quiz-arrow:not(#u) {
+  background: var(--u-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(102, 116, 154, 0.25);
+}
+
+#root .quiz-arrow:not(#u):hover:not(:disabled) {
+  background: var(--u-primary-hover);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(102, 116, 154, 0.32);
+}
+
+#root .quiz-arrow:not(#u):disabled {
+  opacity: 1;
+  background: var(--u-soft);
+  color: var(--u-muted);
+  box-shadow: none;
+}
+
+#root .quiz-arrow--highlight:not(#u):not(:disabled) {
+  background: linear-gradient(135deg, #66749A 0%, #4a5573 100%);
+  animation: quiz-arrow-pulse-blue 1.6s ease-in-out infinite;
+}
+
+#root .quiz-arrow-caption:not(#u) { color: var(--u-primary-hover); }
+html.dark #root .quiz-arrow-caption:not(#u),
+html.dark-mode #root .quiz-arrow-caption:not(#u) { color: #c7ccdb; }
+
+@keyframes quiz-arrow-pulse-blue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(102, 116, 154, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(102, 116, 154, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .quiz-arrow--highlight:not(#u):not(:disabled) { animation: none; }
+  #root .app-main .quiz-card .option-button:not(#u):hover { transform: none; }
+}
+
+@media (max-width: 720px) {
+  #root .app-main .quiz-card:not(#u) { padding: 28px 20px 22px; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Admin sidebar: same colours as the student dashboard sidebar
+   -------------------------------------------------------------------------- */
+#root .admin-app .admin-sidebar:not(#u) {
+  background: #ffffff;
+  color: #252D42;
+  border-right: 1px solid #E2E5EF;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+#root .admin-app .admin-sidebar *:not(svg):not(path) {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+#root .admin-app .admin-brand-mark:not(#u) {
+  background: #66749A;
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+#root .admin-app .admin-brand-text strong:not(#u) { color: #252D42; }
+#root .admin-app .admin-brand-text span:not(#u) { color: #697386; }
+
+#root .admin-app .admin-nav-item:not(#u) {
+  background: transparent;
+  color: #252D42;
+}
+
+#root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #697386; opacity: 1; }
+
+#root .admin-app .admin-nav-item:not(#u):hover {
+  background: #F1F2F7;
+  color: #252D42;
+}
+
+#root .admin-app .admin-nav-item--active:not(#u),
+#root .admin-app .admin-nav-item--active:not(#u):hover {
+  background: #F1F2F7;
+  color: #252D42;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+#root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #66749A; }
+
+#root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #E2E5EF; }
+
+#root .admin-app .admin-sidebar-toggle:not(#u),
+#root .admin-app .admin-signout:not(#u) {
+  background: #ffffff;
+  border-color: #E2E5EF;
+  color: #697386;
+}
+
+#root .admin-app .admin-sidebar-toggle:not(#u):hover,
+#root .admin-app .admin-signout:not(#u):hover {
+  background: #F1F2F7;
+  border-color: #E2E5EF;
+  color: #252D42;
+}
+
+/* Dark mode sidebar (matches the dashboard's dark sidebar) */
+html.dark #root .admin-app .admin-sidebar:not(#u),
+html.dark-mode #root .admin-app .admin-sidebar:not(#u) {
+  background: #252F40;
+  color: #ffffff;
+  border-right-color: #303B50;
+}
+
+html.dark #root .admin-app .admin-brand-text strong:not(#u),
+html.dark-mode #root .admin-app .admin-brand-text strong:not(#u),
+html.dark #root .admin-app .admin-nav-item:not(#u),
+html.dark-mode #root .admin-app .admin-nav-item:not(#u) { color: #ffffff; }
+
+html.dark #root .admin-app .admin-brand-text span:not(#u),
+html.dark-mode #root .admin-app .admin-brand-text span:not(#u),
+html.dark #root .admin-app .admin-nav-item:not(#u) .admin-nav-icon,
+html.dark-mode #root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #9ca1af; }
+
+html.dark #root .admin-app .admin-nav-item:not(#u):hover,
+html.dark-mode #root .admin-app .admin-nav-item:not(#u):hover,
+html.dark #root .admin-app .admin-nav-item--active:not(#u),
+html.dark-mode #root .admin-app .admin-nav-item--active:not(#u) {
+  background: #303B50;
+  color: #ffffff;
+}
+
+html.dark #root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon,
+html.dark-mode #root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #A6BAD3; }
+
+html.dark #root .admin-app .admin-sidebar__footer:not(#u),
+html.dark-mode #root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #303B50; }
+
+html.dark #root .admin-app .admin-sidebar-toggle:not(#u),
+html.dark-mode #root .admin-app .admin-sidebar-toggle:not(#u),
+html.dark #root .admin-app .admin-signout:not(#u),
+html.dark-mode #root .admin-app .admin-signout:not(#u) {
+  background: #252F40;
+  border-color: #303B50;
+  color: #9ca1af;
+}
+
+html.dark #root .admin-app .admin-sidebar-toggle:not(#u):hover,
+html.dark-mode #root .admin-app .admin-sidebar-toggle:not(#u):hover,
+html.dark #root .admin-app .admin-signout:not(#u):hover,
+html.dark-mode #root .admin-app .admin-signout:not(#u):hover {
+  background: #303B50;
+  color: #ffffff;
+}

@@ -5,7 +5,7 @@
   justify-content: center;
   border-radius: 16px;
   background: #fff;
-  border: 1px solid #eadfd3;
+  border: 1px solid #E2E5EF;
   box-shadow: 0 2px 8px rgba(62, 39, 35, 0.08);
   overflow: hidden;
   box-sizing: border-box;
@@ -16,11 +16,17 @@
 
 .uni-logo--initials {
   padding: 0;
-  background: linear-gradient(135deg, #c17b3f 0%, #8c6020 100%);
+  background: linear-gradient(135deg, #818daf 0%, #66749A 100%);
   border: none;
   color: #fff;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
-html.dark-mode .uni-logo:not(.uni-logo--initials) { background: #fff; border-color: #3d2f26; }
+html.dark-mode .uni-logo:not(.uni-logo--initials) { background: #fff; border-color: #303B50; }
+
+/* ===== Dark mode readability safety net (generated) ===== */
+html.dark-mode .uni-logo,
+html.dark .uni-logo {
+  background-color: var(--surface);
+}

@@ -33,7 +33,7 @@
   display: grid;
   place-items: center;
   padding: 0;
-  background: #3b3b3b;
+  background: #66749A;
   color: #ffffff;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
@@ -41,13 +41,13 @@
 }
 
 .quiz-arrow:hover:not(:disabled) {
-  background: #5a3e29;
+  background: #56638A;
   transform: scale(1.06);
-  box-shadow: 0 10px 24px rgba(90, 62, 41, 0.3);
+  box-shadow: 0 10px 24px rgba(58, 70, 90, 0.3);
 }
 
 .quiz-arrow:focus-visible {
-  outline: 3px solid #c17b3f;
+  outline: 3px solid #818daf;
   outline-offset: 3px;
 }
 
@@ -59,14 +59,14 @@
 
 /* Last question: the Next arrow finishes the quiz, so it is shown in the brand colour. */
 .quiz-arrow--highlight:not(:disabled) {
-  background: linear-gradient(135deg, #8c6020 0%, #5a3e29 100%);
+  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
   animation: quiz-arrow-pulse 1.6s ease-in-out infinite;
 }
 
 .quiz-arrow-caption {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #5a3e29;
+  color: #252D42;
   text-align: center;
   white-space: nowrap;
 }
@@ -75,13 +75,13 @@
   margin: 4px 0 0;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #7a5f4f;
+  color: #56638A;
   text-align: center;
 }
 
 @keyframes quiz-arrow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(140, 96, 32, 0.45); }
-  50% { box-shadow: 0 0 0 10px rgba(140, 96, 32, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(48, 59, 80, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(48, 59, 80, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,6 +103,12 @@
   .quiz-arrow { width: 54px; height: 54px; }
 }
 
-html.dark-mode .quiz-arrow { background: #e9e1d8; color: #231b17; }
-html.dark-mode .quiz-arrow:hover:not(:disabled) { background: #c17b3f; color: #fff; }
-html.dark-mode .quiz-arrow-caption { color: #e9d7c4; }
+html.dark-mode .quiz-arrow { background: #E2E5EF; color: #191F2B; }
+html.dark-mode .quiz-arrow:hover:not(:disabled) { background: #818daf; color: #fff; }
+html.dark-mode .quiz-arrow-caption { color: #E2E5EF; }
+
+/* ===== Dark mode readability safety net (generated) ===== */
+html.dark-mode .quiz-finish-hint,
+html.dark .quiz-finish-hint {
+  color: var(--text);
+}
