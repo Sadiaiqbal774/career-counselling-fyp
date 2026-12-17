@@ -23,7 +23,7 @@ import AdminProtectedRoute from './components/AdminProtectedRoute';
 import ChatbotWidget from './components/ChatbotWidget';
 import { useEffect, useState } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { readThemeSettings, applyTheme } from './lib/theme';
+import { readThemeSettings, applyTheme, readLastDarkMode, rememberLastDarkMode, LAST_THEME_KEY } from './lib/theme';
 
 function Header() {
   const location = useLocation();
@@ -132,10 +132,19 @@ function AppLayout() {
 
   useEffect(() => {
     if (isAdminPortal) {
-      applyTheme(false);
-      return;
+      // Admin follows the light/dark mode last chosen on this browser,
+      // and updates when it is changed in another tab.
+      applyTheme(readLastDarkMode());
+      const onStorage = (event) => {
+        if (event.key === LAST_THEME_KEY) applyTheme(readLastDarkMode());
+      };
+      window.addEventListener('storage', onStorage);
+      return () => window.removeEventListener('storage', onStorage);
     }
-    applyTheme(Boolean(readThemeSettings(currentUser?.id).darkMode));
+    const dark = Boolean(readThemeSettings(currentUser?.id).darkMode);
+    applyTheme(dark);
+    if (currentUser?.id) rememberLastDarkMode(dark);
+    return undefined;
   }, [isAdminPortal, currentUser?.id]);
 
   return (

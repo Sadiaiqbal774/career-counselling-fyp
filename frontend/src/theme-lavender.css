@@ -343,3 +343,58 @@ html.dark-mode #root .admin-app .admin-signout:not(#u):not(#g) {
   border-color: var(--nl-lav);
   color: var(--nl-navy);
 }
+
+/* ── One button shape for student and admin ─────────────────────── */
+#root .primary-button:not(#u):not(#g),
+#root .submit-btn:not(#u):not(#g),
+#root .auth-primary-button:not(#u):not(#g),
+#root .admin-submit-btn:not(#u):not(#g),
+#root .md-btn:not(#u):not(#g),
+#root .result-btn-solid:not(#u):not(#g),
+#root .saved-btn--primary:not(#u):not(#g),
+#root .scholarship-apply-btn:not(#u):not(#g),
+#root .saved-card-apply-btn:not(#u):not(#g),
+#root .scholarship-show-more-btn:not(#u):not(#g),
+#root .admin-add-primary-btn:not(#u):not(#g),
+#root .admin-action-btn--primary:not(#u):not(#g),
+#root .admin-export-btn:not(#u):not(#g),
+#root .admin-dash-action-btn:not(#u):not(#g),
+#root .admin-secondary-btn:not(#u):not(#g),
+#root .fb-btn:not(#u):not(#g) {
+  border-radius: 10px !important;
+}
+#root .md-btn:not(#u):not(#g) {
+  background: var(--nl-navy) !important;
+  color: var(--nl-on-navy) !important;
+}
+#root .md-btn:not(#u):not(#g):hover {
+  background: var(--nl-navy-hover) !important;
+}
+
+/* ── One card hover for student and admin ───────────────────────── */
+#root .md-stat, #root .md-nav,
+#root .admin-kpi-card, #root .admin-grid-card, #root .admin-top-role-card,
+#root .admin-dash-quick-card, #root .admin-domain-card--clickable,
+#root .admin-dashboard-stat {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+#root .md-stat:hover, #root .md-nav:hover,
+#root .admin-kpi-card:hover, #root .admin-grid-card:hover, #root .admin-top-role-card:hover,
+#root .admin-dash-quick-card:hover, #root .admin-domain-card--clickable:hover,
+#root .admin-dashboard-stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--nl-lav) !important;
+  box-shadow: 0 8px 22px rgba(37, 45, 66, 0.10) !important;
+}
+html.dark #root .md-stat:hover, html.dark #root .md-nav:hover,
+html.dark #root .admin-kpi-card:hover, html.dark #root .admin-grid-card:hover,
+html.dark #root .admin-top-role-card:hover, html.dark #root .admin-dash-quick-card:hover,
+html.dark #root .admin-domain-card--clickable:hover, html.dark #root .admin-dashboard-stat:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .md-stat:hover, #root .md-nav:hover, #root .admin-kpi-card:hover,
+  #root .admin-grid-card:hover, #root .admin-top-role-card:hover,
+  #root .admin-dash-quick-card:hover, #root .admin-domain-card--clickable:hover,
+  #root .admin-dashboard-stat:hover { transform: none; }
+}
