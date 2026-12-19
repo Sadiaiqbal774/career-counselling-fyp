@@ -831,29 +831,29 @@ html.dark-mode .scholarship-apply-btn:hover,
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at top left, rgba(205, 210, 223, 0.25), transparent 35%),
-    radial-gradient(circle at bottom right, rgba(86, 99, 138, 0.12), transparent 30%),
-    linear-gradient(180deg, #F1F2F7 0%, #F4F5FA 100%);
+    radial-gradient(circle at top left, rgba(202, 221, 224, 0.25), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(23, 63, 72, 0.12), transparent 30%),
+    linear-gradient(180deg, #E0EEF0 0%, #E7F2F3 100%);
 }
 
 html.dark-mode .admin-shell {
-  background: #191F2B;
+  background: #171F24;
 }
 
 .admin-panel {
   width: min(480px, 100%);
   padding: 38px 36px;
   background: #ffffff;
-  border: 1px solid rgba(25, 31, 43, 0.1);
+  border: 1px solid rgba(23, 31, 36, 0.1);
   border-radius: 20px;
-  box-shadow: 0 20px 48px rgba(25, 31, 43, 0.08);
-  color: #252D42;
+  box-shadow: 0 20px 48px rgba(23, 31, 36, 0.08);
+  color: #19383E;
 }
 
 html.dark-mode .admin-panel {
-  background: #191F2B;
-  border-color: #303B50;
-  color: #F1F2F7;
+  background: #171F24;
+  border-color: #303D43;
+  color: #F1F6F5;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
@@ -868,14 +868,14 @@ html.dark-mode .admin-panel {
   width: 44px;
   height: 44px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #66749A, #56638A);
-  color: #F4F5FA;
+  background: linear-gradient(135deg, #20535D, #173F48);
+  color: #E7F2F3;
   display: grid;
   place-items: center;
   font-family: inherit;
   font-weight: 800;
   font-size: 1.15rem;
-  box-shadow: 0 8px 20px rgba(86, 99, 138, 0.22);
+  box-shadow: 0 8px 20px rgba(23, 63, 72, 0.22);
 }
 
 .admin-login-brand-text {
@@ -889,24 +889,24 @@ html.dark-mode .admin-panel {
   font-family: inherit;
   font-weight: 700;
   font-size: 1.2rem !important;
-  color: #252D42 !important;
+  color: #19383E !important;
 }
 
 html.dark-mode .admin-login-brand-name {
-  color: #F1F2F7 !important;
+  color: #F1F6F5 !important;
 }
 
 .admin-login-brand-sub {
   display: block;
   font-size: 0.78rem !important;
-  color: #858ea6 !important;
+  color: #6e8c91 !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
 }
 
 html.dark-mode .admin-login-brand-sub {
-  color: #c5cbda !important;
+  color: #c4d6d8 !important;
 }
 
 .admin-login-title {
@@ -915,22 +915,22 @@ html.dark-mode .admin-login-brand-sub {
   font-size: 1.75rem !important;
   line-height: 1.25 !important;
   margin: 6px 0 8px !important;
-  color: #252D42;
+  color: #19383E;
 }
 
 html.dark-mode .admin-login-title {
-  color: #F1F2F7;
+  color: #F1F6F5;
 }
 
 .admin-login-desc {
-  color: #252D42;
+  color: #19383E;
   font-size: 0.94rem;
   margin-bottom: 22px;
   line-height: 1.45;
 }
 
 html.dark-mode .admin-login-desc {
-  color: #c5cbda;
+  color: #c4d6d8;
 }
 
 .admin-nowrap {
@@ -946,41 +946,41 @@ html.dark-mode .admin-login-desc {
 .admin-form label {
   font-weight: 600;
   font-size: 0.92rem;
-  color: #252D42;
+  color: #19383E;
   margin-bottom: 5px;
   display: block;
 }
 
 html.dark-mode .admin-form label {
-  color: #F1F2F7;
+  color: #F1F6F5;
 }
 
 .admin-form input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid rgba(25, 31, 43, 0.16);
+  border: 1px solid rgba(23, 31, 36, 0.16);
   border-radius: 10px;
   background: #fff;
-  color: #252D42;
+  color: #19383E;
   font-size: 0.95rem;
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 html.dark-mode .admin-form input {
-  background: #191F2B;
-  color: #F1F2F7;
-  border-color: #303B50;
+  background: #171F24;
+  color: #F1F6F5;
+  border-color: #303D43;
 }
 
 .admin-form input:focus {
   outline: none;
-  border-color: #66749A;
-  box-shadow: 0 0 0 3px rgba(86, 99, 138, 0.15);
+  border-color: #20535D;
+  box-shadow: 0 0 0 3px rgba(23, 63, 72, 0.15);
 }
 
 .admin-submit-btn {
-  background: linear-gradient(135deg, #66749A, #56638A) !important;
+  background: linear-gradient(135deg, #20535D, #173F48) !important;
   color: #ffffff !important;
   border: none !important;
   padding: 13px 20px !important;
@@ -993,7 +993,7 @@ html.dark-mode .admin-form input {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 4px 14px rgba(58, 70, 90, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(69, 86, 91, 0.25) !important;
 }
 
 .admin-submit-btn:hover {

@@ -10,7 +10,7 @@
 .uni-profile-back {
   display: inline-block;
   margin-bottom: 18px;
-  color: #66749A;
+  color: #20535D;
   font-weight: 600;
   text-decoration: none;
 }
@@ -22,9 +22,9 @@
   padding: 28px;
   border-radius: 16px;
   background: #fff;
-  border: 1px solid #DDE1EF;
+  border: 1px solid #D4E8EA;
   text-align: center;
-  color: #252D42;
+  color: #19383E;
 }
 
 .uni-profile-error { color: #a52b22; background: #fbe6e3; border-color: #f2c0bc; }
@@ -35,8 +35,8 @@
   gap: 22px;
   padding: 26px 28px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #F4F5FA 0%, #E2E5EF 100%);
-  border: 1px solid #DDE1EF;
+  background: linear-gradient(135deg, #E7F2F3 0%, #CADDE0 100%);
+  border: 1px solid #D4E8EA;
   box-shadow: 0 6px 22px rgba(62, 39, 35, 0.08);
 }
 
@@ -48,7 +48,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #66749A;
+  color: #20535D;
 }
 
 .uni-profile-heading h1 {
@@ -71,7 +71,7 @@
 }
 
 .uni-chip--public { background: #e3f3e8; border-color: #b9dfc4; color: #28734a; }
-.uni-chip--private { background: #F1F2F7; border-color: #DDE1EF; color: #495472; }
+.uni-chip--private { background: #E0EEF0; border-color: #D4E8EA; color: #2c5c66; }
 
 .uni-profile-website {
   flex-shrink: 0;
@@ -81,11 +81,11 @@
   gap: 2px;
   padding: 12px 20px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #66749A 0%, #56638A 100%);
+  background: linear-gradient(135deg, #20535D 0%, #173F48 100%);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(102, 116, 154, 0.25);
+  box-shadow: 0 4px 12px rgba(32, 83, 93, 0.25);
 }
 
 .uni-profile-website small { font-weight: 500; opacity: 0.85; }
@@ -101,7 +101,7 @@
   padding: 16px 18px;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #DDE1EF;
+  border: 1px solid #D4E8EA;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -112,7 +112,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #66749A;
+  color: #20535D;
 }
 
 .uni-stat strong { font-size: 1.5rem; font-family: 'Source Serif 4', Georgia, serif; }
@@ -146,8 +146,8 @@
   padding: 14px 16px;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #DDE1EF;
-  border-left: 4px solid #66749A;
+  border: 1px solid #D4E8EA;
+  border-left: 4px solid #20535D;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -165,11 +165,11 @@
 }
 
 .uni-program-card dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.uni-program-card dt { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #66749A; }
+.uni-program-card dt { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #20535D; }
 .uni-program-card dd { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .uni-programs-empty,
-.uni-programs-note { color: #252D42; font-size: 14px; }
+.uni-programs-note { color: #19383E; font-size: 14px; }
 .uni-programs-note { margin-top: 18px; }
 
 @media (max-width: 720px) {
@@ -178,11 +178,11 @@
   .uni-profile-stats { grid-template-columns: 1fr; }
 }
 
-html.dark-mode .uni-profile-page { color: #ECEAF5; }
-html.dark-mode .uni-profile-hero { background: linear-gradient(135deg, #191F2B 0%, #191F2B 100%); border-color: #252F40; }
+html.dark-mode .uni-profile-page { color: #E6F0F1; }
+html.dark-mode .uni-profile-hero { background: linear-gradient(135deg, #171F24 0%, #171F24 100%); border-color: #232E33; }
 html.dark-mode .uni-stat,
 html.dark-mode .uni-program-card,
 html.dark-mode .uni-chip,
-html.dark-mode .uni-profile-skeleton { background: #191F2B; border-color: #252F40; color: #ECEAF5; }
+html.dark-mode .uni-profile-skeleton { background: #171F24; border-color: #232E33; color: #E6F0F1; }
 html.dark-mode .uni-programs-empty,
-html.dark-mode .uni-programs-note { color: #A6BAD3; }
+html.dark-mode .uni-programs-note { color: #C2DDE0; }

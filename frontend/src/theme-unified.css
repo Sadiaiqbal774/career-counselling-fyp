@@ -422,8 +422,8 @@ html.dark-mode #root .quiz-arrow-caption:not(#u) { color: #c7ccdb; }
    -------------------------------------------------------------------------- */
 #root .admin-app .admin-sidebar:not(#u) {
   background: #ffffff;
-  color: #252D42;
-  border-right: 1px solid #E2E5EF;
+  color: #19383E;
+  border-right: 1px solid #CADDE0;
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
 
@@ -432,59 +432,59 @@ html.dark-mode #root .quiz-arrow-caption:not(#u) { color: #c7ccdb; }
 }
 
 #root .admin-app .admin-brand-mark:not(#u) {
-  background: #66749A;
+  background: #20535D;
   color: #ffffff;
   border-radius: 8px;
   box-shadow: none;
 }
 
-#root .admin-app .admin-brand-text strong:not(#u) { color: #252D42; }
-#root .admin-app .admin-brand-text span:not(#u) { color: #697386; }
+#root .admin-app .admin-brand-text strong:not(#u) { color: #19383E; }
+#root .admin-app .admin-brand-text span:not(#u) { color: #527076; }
 
 #root .admin-app .admin-nav-item:not(#u) {
   background: transparent;
-  color: #252D42;
+  color: #19383E;
 }
 
-#root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #697386; opacity: 1; }
+#root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #527076; opacity: 1; }
 
 #root .admin-app .admin-nav-item:not(#u):hover {
-  background: #F1F2F7;
-  color: #252D42;
+  background: #E0EEF0;
+  color: #19383E;
 }
 
 #root .admin-app .admin-nav-item--active:not(#u),
 #root .admin-app .admin-nav-item--active:not(#u):hover {
-  background: #F1F2F7;
-  color: #252D42;
+  background: #E0EEF0;
+  color: #19383E;
   font-weight: 600;
   box-shadow: none;
 }
 
-#root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #66749A; }
+#root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #20535D; }
 
-#root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #E2E5EF; }
+#root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #CADDE0; }
 
 #root .admin-app .admin-sidebar-toggle:not(#u),
 #root .admin-app .admin-signout:not(#u) {
   background: #ffffff;
-  border-color: #E2E5EF;
-  color: #697386;
+  border-color: #CADDE0;
+  color: #527076;
 }
 
 #root .admin-app .admin-sidebar-toggle:not(#u):hover,
 #root .admin-app .admin-signout:not(#u):hover {
-  background: #F1F2F7;
-  border-color: #E2E5EF;
-  color: #252D42;
+  background: #E0EEF0;
+  border-color: #CADDE0;
+  color: #19383E;
 }
 
 /* Dark mode sidebar (matches the dashboard's dark sidebar) */
 html.dark #root .admin-app .admin-sidebar:not(#u),
 html.dark-mode #root .admin-app .admin-sidebar:not(#u) {
-  background: #252F40;
+  background: #232E33;
   color: #ffffff;
-  border-right-color: #303B50;
+  border-right-color: #303D43;
 }
 
 html.dark #root .admin-app .admin-brand-text strong:not(#u),
@@ -495,35 +495,35 @@ html.dark-mode #root .admin-app .admin-nav-item:not(#u) { color: #ffffff; }
 html.dark #root .admin-app .admin-brand-text span:not(#u),
 html.dark-mode #root .admin-app .admin-brand-text span:not(#u),
 html.dark #root .admin-app .admin-nav-item:not(#u) .admin-nav-icon,
-html.dark-mode #root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #9ca1af; }
+html.dark-mode #root .admin-app .admin-nav-item:not(#u) .admin-nav-icon { color: #9db2b5; }
 
 html.dark #root .admin-app .admin-nav-item:not(#u):hover,
 html.dark-mode #root .admin-app .admin-nav-item:not(#u):hover,
 html.dark #root .admin-app .admin-nav-item--active:not(#u),
 html.dark-mode #root .admin-app .admin-nav-item--active:not(#u) {
-  background: #303B50;
+  background: #303D43;
   color: #ffffff;
 }
 
 html.dark #root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon,
-html.dark-mode #root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #A6BAD3; }
+html.dark-mode #root .admin-app .admin-nav-item--active:not(#u) .admin-nav-icon { color: #C2DDE0; }
 
 html.dark #root .admin-app .admin-sidebar__footer:not(#u),
-html.dark-mode #root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #303B50; }
+html.dark-mode #root .admin-app .admin-sidebar__footer:not(#u) { border-top-color: #303D43; }
 
 html.dark #root .admin-app .admin-sidebar-toggle:not(#u),
 html.dark-mode #root .admin-app .admin-sidebar-toggle:not(#u),
 html.dark #root .admin-app .admin-signout:not(#u),
 html.dark-mode #root .admin-app .admin-signout:not(#u) {
-  background: #252F40;
-  border-color: #303B50;
-  color: #9ca1af;
+  background: #232E33;
+  border-color: #303D43;
+  color: #9db2b5;
 }
 
 html.dark #root .admin-app .admin-sidebar-toggle:not(#u):hover,
 html.dark-mode #root .admin-app .admin-sidebar-toggle:not(#u):hover,
 html.dark #root .admin-app .admin-signout:not(#u):hover,
 html.dark-mode #root .admin-app .admin-signout:not(#u):hover {
-  background: #303B50;
+  background: #303D43;
   color: #ffffff;
 }

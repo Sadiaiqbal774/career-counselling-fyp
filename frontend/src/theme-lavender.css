@@ -1,7 +1,6 @@
 /* ==========================================================================
    theme-lavender.css - Shared palette overrides.
-   Student pages use a coordinated aqua/ivory palette; admin keeps its
-   existing palette.
+   Student pages and the admin portal share one aqua/ivory palette.
    Loaded last from index.js, so these tokens win over the older themes.
 
    Light: bg #F4F5FA, card #FFFFFF, secondary #DDE1EF, navy #66749A,
@@ -86,8 +85,9 @@ html.dark-mode #root {
   --accent-light: rgba(145, 168, 197, 0.18);
 }
 
-/* Student-side palette. The admin portal keeps its existing theme. */
-.app-shell--user {
+/* Student-side palette, shared by the admin portal. */
+.app-shell--user,
+.app-shell--admin {
   --nl-bg: #E7F2F3;
   --nl-card: #FCFCF7;
   --nl-soft: #D4E8EA;
@@ -142,7 +142,10 @@ html.dark-mode #root {
 
 html.dark .app-shell--user,
 html.dark-mode .app-shell--user,
-:root[data-theme="dark"] .app-shell--user {
+:root[data-theme="dark"] .app-shell--user,
+html.dark .app-shell--admin,
+html.dark-mode .app-shell--admin,
+:root[data-theme="dark"] .app-shell--admin {
   --nl-bg: #171F24;
   --nl-card: #232E33;
   --nl-soft: #303D43;

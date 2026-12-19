@@ -7,36 +7,36 @@
 
 .admin-main,
 .admin-modal-overlay {
-  --ink: #56638A;
-  --ink-muted: #697386;
-  --ink-faint: #697386;
-  --line: #E2E5EF;
-  --paper: #F4F5FA;
+  --ink: #173F48;
+  --ink-muted: #527076;
+  --ink-faint: #527076;
+  --line: #CADDE0;
+  --paper: #E7F2F3;
   --surface: #ffffff;
 
-  --bronze: #66749A;
-  --bronze-strong: #4a5573;
-  --bronze-deep: #7783A6;
-  --bronze-tint: #F1F2F7;
+  --bronze: #20535D;
+  --bronze-strong: #173f48;
+  --bronze-deep: #3F7F89;
+  --bronze-tint: #E0EEF0;
 
   --good: #057a55;
   --good-tint: #def7ec;
   --warn: #c81e1e;
   --warn-tint: #fde8e8;
-  --info: #66749A;
-  --info-tint: #F1F2F7;
-  --muted-tint: #F1F2F7;
+  --info: #20535D;
+  --info-tint: #E0EEF0;
+  --muted-tint: #E0EEF0;
 
-  --shadow-card: 0 1px 3px rgba(25, 31, 43, 0.06), 0 1px 2px rgba(25, 31, 43, 0.03);
+  --shadow-card: 0 1px 3px rgba(23, 31, 36, 0.06), 0 1px 2px rgba(23, 31, 36, 0.03);
 
   /* shared app tokens used by common buttons inside the admin */
-  --bg: #F4F5FA;
-  --text: #56638A;
-  --muted: #697386;
-  --border: #E2E5EF;
-  --accent: #66749A;
-  --accent-hover: #4a5573;
-  --accent-light: rgba(102, 116, 154, 0.12);
+  --bg: #E7F2F3;
+  --text: #173F48;
+  --muted: #527076;
+  --border: #CADDE0;
+  --accent: #20535D;
+  --accent-hover: #173f48;
+  --accent-light: rgba(32, 83, 93, 0.12);
 }
 
 html.dark .admin-main,
@@ -44,28 +44,28 @@ html.dark-mode .admin-main,
 html.dark .admin-modal-overlay,
 html.dark-mode .admin-modal-overlay {
   --ink: #ffffff;
-  --ink-muted: #9ca1af;
-  --ink-faint: #9ca1af;
-  --line: #303B50;
-  --paper: #191F2B;
-  --surface: #252F40;
-  --bronze: #8691b1;
-  --bronze-strong: #A6BAD3;
-  --bronze-tint: #303B50;
+  --ink-muted: #9db2b5;
+  --ink-faint: #9db2b5;
+  --line: #303D43;
+  --paper: #171F24;
+  --surface: #232E33;
+  --bronze: #8fb8bf;
+  --bronze-strong: #C2DDE0;
+  --bronze-tint: #303D43;
   --good: #31c48d;
   --good-tint: #014737;
   --warn: #f98080;
   --warn-tint: #771d1d;
-  --info: #A6BAD3;
-  --info-tint: #303B50;
-  --muted-tint: #303B50;
-  --bg: #191F2B;
+  --info: #C2DDE0;
+  --info-tint: #303D43;
+  --muted-tint: #303D43;
+  --bg: #171F24;
   --text: #ffffff;
-  --muted: #9ca1af;
-  --border: #303B50;
-  --accent: #8691b1;
-  --accent-hover: #A6BAD3;
-  --accent-light: rgba(134, 145, 177, 0.18);
+  --muted: #9db2b5;
+  --border: #303D43;
+  --accent: #8fb8bf;
+  --accent-hover: #C2DDE0;
+  --accent-light: rgba(92, 138, 146, 0.18);
 }
 
 /* The content area's own background follows the student side */
@@ -82,21 +82,21 @@ html.dark-mode .admin-modal-overlay {
 /* Stat tags readable on both backgrounds */
 .admin-main .admin-stat-badge { background: var(--surface); opacity: 1; }
 html.dark .admin-main .admin-stat-badge,
-html.dark-mode .admin-main .admin-stat-badge { background: rgba(255, 255, 255, 0.08); color: #E2E5EF !important; border-color: #3A465A; }
+html.dark-mode .admin-main .admin-stat-badge { background: rgba(255, 255, 255, 0.08); color: #E2EEEF !important; border-color: #45565B; }
 html.dark .admin-main .admin-dash-action-btn,
-html.dark-mode .admin-main .admin-dash-action-btn { color: #c7ccdb !important; border-color: #8691b1 !important; }
+html.dark-mode .admin-main .admin-dash-action-btn { color: #c4d6d8 !important; border-color: #8fb8bf !important; }
 .admin-main .admin-dashboard-stat--dark { color: var(--ink); }
 
 /* Cards that had a bronze tint now use the student-side blue */
 .admin-main .admin-welcome-card {
-  background: linear-gradient(135deg, rgba(102, 116, 154, 0.08) 0%, rgba(74, 85, 115, 0.02) 100%), var(--surface);
-  border-color: rgba(102, 116, 154, 0.22);
+  background: linear-gradient(135deg, rgba(32, 83, 93, 0.08) 0%, rgba(44, 92, 102, 0.02) 100%), var(--surface);
+  border-color: rgba(32, 83, 93, 0.22);
 }
 .admin-main .admin-export-btn:hover,
-.admin-main .admin-dash-action-btn:hover { box-shadow: 0 2px 8px rgba(102, 116, 154, 0.25); }
-.admin-main .admin-filter-pill--active { box-shadow: 0 1px 3px rgba(102, 116, 154, 0.3); }
+.admin-main .admin-dash-action-btn:hover { box-shadow: 0 2px 8px rgba(32, 83, 93, 0.25); }
+.admin-main .admin-filter-pill--active { box-shadow: 0 1px 3px rgba(32, 83, 93, 0.3); }
 .admin-main .admin-assessment-recommendation-card {
-  background: linear-gradient(135deg, rgba(102, 116, 154, 0.08) 0%, rgba(102, 116, 154, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(32, 83, 93, 0.08) 0%, rgba(32, 83, 93, 0.03) 100%);
 }
 
 /* Dark mode: keep list labels readable on dark cards */
