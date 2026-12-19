@@ -1,0 +1,44 @@
+/* Phone and small-tablet fixes. Desktop layout is unchanged: every rule here sits
+   inside a max-width media query. Loaded last (see index.js) so it wins on small screens. */
+
+@media (max-width: 860px) {
+  /* University Recommender: the form and results panels are side by side on desktop
+     (inline widths 48% / 52%). On phones, stack them and let the page scroll. */
+  .rec-split {
+    flex-direction: column;
+    height: auto !important;
+    min-height: calc(100vh - 80px);
+    overflow: visible !important;
+  }
+
+  .rec-split-left,
+  .rec-split-right {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 20px 16px 28px !important;
+  }
+
+  .rec-split-left {
+    border-right: none !important;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .rec-split-right {
+    min-height: 320px;
+    scroll-margin-top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rec-marks-row {
+    flex-direction: column;
+    gap: 0 !important;
+  }
+
+  /* Card grids whose minimum column (320px) is wider than a phone's content area. */
+  .scholarship-grid,
+  .saved-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

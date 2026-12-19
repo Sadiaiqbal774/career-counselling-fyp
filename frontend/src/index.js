@@ -5,6 +5,7 @@ import App from './App';
 import './theme-navy.css';
 import './theme-unified.css';
 import './theme-lavender.css';
+import './mobile-responsive.css';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

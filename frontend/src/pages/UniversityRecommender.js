@@ -976,6 +976,10 @@ function UniversityRecommender() {
 
     setError("");
     setLoading(true);
+    // On phones the results panel sits below the form, so bring it into view.
+    if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches && resultRef.current) {
+      resultRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     const avgMarks = (parseFloat(formData.Matric) + parseFloat(formData.Inter)) / 2;
     const skillPayload = Object.fromEntries(
@@ -1032,7 +1036,7 @@ function UniversityRecommender() {
   };
 
   return (
-    <div style={{
+    <div className="rec-split" style={{
       display: "flex",
       height: "calc(100vh - 80px)",
       fontFamily: "var(--font-body)",
@@ -1040,7 +1044,7 @@ function UniversityRecommender() {
       overflow: "hidden"
     }}>
       {/* ── LEFT PANEL ── */}
-      <div style={{
+      <div className="rec-split-left" style={{
         width: "48%",
         height: "100%",
         padding: "24px 28px 36px 28px",
@@ -1119,7 +1123,7 @@ function UniversityRecommender() {
             <span className="step-badge">2</span> Academic Information
           </p>
 
-          <div style={{ display: "flex", gap: "14px" }}>
+          <div className="rec-marks-row" style={{ display: "flex", gap: "14px" }}>
             <div className="field-group" style={{ flex: 1 }}>
               <span className="field-label">Matric Percentage</span>
               <p className="field-desc">Your Matric result (e.g., 85)</p>
@@ -1193,6 +1197,7 @@ function UniversityRecommender() {
       {/* ── RIGHT PANEL ── */}
       <div
         ref={resultRef}
+        className="rec-split-right"
         style={{
           width: "52%",
           height: "100%",
