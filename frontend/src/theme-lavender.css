@@ -1,6 +1,7 @@
 /* ==========================================================================
-   theme-lavender.css - Navy + Dusty Lavender colours for the whole site
-   (student + admin). Colours only: no layout or behaviour changes.
+   theme-lavender.css - Shared palette overrides.
+   Student pages use a coordinated aqua/ivory palette; admin keeps its
+   existing palette.
    Loaded last from index.js, so these tokens win over the older themes.
 
    Light: bg #F4F5FA, card #FFFFFF, secondary #DDE1EF, navy #66749A,
@@ -11,18 +12,18 @@
 
 /* ---------- Palette ---------- */
 #root {
-  --nl-bg: #F4F5FA;
-  --nl-card: #FFFFFF;
-  --nl-soft: #DDE1EF;
-  --nl-navy: #66749A;
-  --nl-navy-hover: #56638A;
-  --nl-lav: #A6A0CC;
-  --nl-lav-soft: #ECEAF5;
-  --nl-text: #252D42;
-  --nl-muted: #697386;
-  --nl-border: #E2E5EF;
+  --nl-bg: #F6EFE4;
+  --nl-card: #FFFBF5;
+  --nl-soft: #EFE2CE;
+  --nl-navy: #B8643F;
+  --nl-navy-hover: #9E5233;
+  --nl-lav: #8A9A7B;
+  --nl-lav-soft: #E7EBDD;
+  --nl-text: #3B2F2A;
+  --nl-muted: #7A6A5E;
+  --nl-border: #E6D9C6;
   --nl-on-navy: #FFFFFF;
-  --nl-ring: rgba(102, 116, 154, 0.3);
+  --nl-ring: rgba(184, 100, 63, 0.3);
 
   /* shared app tokens (index.css) */
   --bg: var(--nl-bg);
@@ -32,7 +33,7 @@
   --border: var(--nl-border);
   --accent: var(--nl-navy);
   --accent-hover: var(--nl-navy-hover);
-  --accent-light: rgba(102, 116, 154, 0.12);
+  --accent-light: rgba(184, 100, 63, 0.12);
 
   /* older gold-theme names still read by a few rules */
   --g-gold: var(--nl-navy);
@@ -83,6 +84,81 @@ html.dark-mode #root {
   --nl-on-navy: #191F2B;
   --nl-ring: rgba(145, 168, 197, 0.35);
   --accent-light: rgba(145, 168, 197, 0.18);
+}
+
+/* Student-side palette. The admin portal keeps its existing theme. */
+.app-shell--user {
+  --nl-bg: #E7F2F3;
+  --nl-card: #FCFCF7;
+  --nl-soft: #D4E8EA;
+  --nl-navy: #20535D;
+  --nl-navy-hover: #173F48;
+  --nl-lav: #73AAB4;
+  --nl-lav-soft: #E0EEF0;
+  --nl-text: #19383E;
+  --nl-muted: #527076;
+  --nl-border: #CADDE0;
+  --nl-on-navy: #FFFFFF;
+  --nl-ring: rgba(32, 83, 93, 0.25);
+  --nl-placeholder: #58777C;
+  --nl-hero: linear-gradient(115deg, #4F98A2 0%, #72ADB5 56%, #8EBEC4 100%);
+  --nl-hero-text: #FFFFFF;
+  --bg: var(--nl-bg);
+  --surface: var(--nl-card);
+  --text: var(--nl-text);
+  --muted: var(--nl-muted);
+  --border: var(--nl-border);
+  --accent: var(--nl-navy);
+  --accent-hover: var(--nl-navy-hover);
+  --accent-light: rgba(32, 83, 93, 0.12);
+  --g-gold: var(--nl-navy);
+  --g-gold-hover: var(--nl-navy-hover);
+  --g-gold-text: var(--nl-navy);
+  --g-gold-soft: var(--nl-lav-soft);
+  --g-gold-line: var(--nl-lav);
+  --g-on-gold: var(--nl-on-navy);
+  --u-primary: var(--nl-navy);
+  --u-primary-hover: var(--nl-navy-hover);
+  --u-primary-soft: var(--nl-lav-soft);
+  --u-primary-ring: var(--nl-ring);
+  --u-text: var(--nl-text);
+  --u-muted: var(--nl-muted);
+  --u-border: var(--nl-border);
+  --u-soft: var(--nl-soft);
+  --u-card: var(--nl-card);
+  --u-bg: var(--nl-bg);
+  --nv-navy: var(--nl-navy);
+  --nv-navy-dark: var(--nl-navy-hover);
+  --nv-gold: var(--nl-lav);
+  --nv-gold-hover: var(--nl-navy);
+  --nv-ink: var(--nl-text);
+  --nv-muted: var(--nl-muted);
+  --nv-bg: var(--nl-bg);
+  --nv-card: var(--nl-card);
+  --nv-line: var(--nl-border);
+  --nv-line-strong: var(--nl-soft);
+  --nv-soft: var(--nl-soft);
+}
+
+html.dark .app-shell--user,
+html.dark-mode .app-shell--user,
+:root[data-theme="dark"] .app-shell--user {
+  --nl-bg: #171F24;
+  --nl-card: #232E33;
+  --nl-soft: #303D43;
+  --nl-navy: #A9C9CF;
+  --nl-navy-hover: #C2DDE0;
+  --nl-lav: #8FB8BF;
+  --nl-lav-soft: #2B3A40;
+  --nl-text: #F1F6F5;
+  --nl-muted: #B9C9CB;
+  --nl-border: #45565B;
+  --nl-on-navy: #17272B;
+  --nl-ring: rgba(169, 201, 207, 0.34);
+  --nl-placeholder: #E5F0F1;
+  --nl-hero: linear-gradient(115deg, #26383E 0%, #35484E 56%, #435D64 100%);
+  --nl-hero-text: #F1F6F5;
+  --accent-light: rgba(169, 201, 207, 0.18);
 }
 
 /* ---------- Buttons: navy fill ---------- */
@@ -175,15 +251,15 @@ html.dark-mode #root {
 /* Login / register brand panel */
 #root .app-main:not(.app-main--admin) .auth-hero:not(#g),
 #root .app-main:not(.app-main--admin) .auth-hero--accent:not(#g) {
-  background: linear-gradient(150deg, #7783A6 0%, #66749A 55%, #56638A 100%);
-  box-shadow: 0 24px 50px rgba(37, 45, 66, 0.22);
+  background: linear-gradient(150deg, #4D999B 0%, #327C80 55%, #236B70 100%);
+  box-shadow: 0 24px 50px rgba(24, 76, 80, 0.2);
 }
 html.dark #root .app-main:not(.app-main--admin) .auth-hero:not(#g),
 html.dark-mode #root .app-main:not(.app-main--admin) .auth-hero:not(#g) {
-  background: linear-gradient(150deg, #303B50 0%, #252F40 100%);
+  background: linear-gradient(150deg, #294448 0%, #1D3034 100%);
 }
-#root .app-main:not(.app-main--admin) .auth-hero::after { background: radial-gradient(circle, rgba(166, 160, 204, 0.35), transparent 70%); }
-#root .app-main:not(.app-main--admin) .auth-brand-mark:not(#g) { background: #FFFFFF; color: #66749A; }
+#root .app-main:not(.app-main--admin) .auth-hero::after { background: radial-gradient(circle, rgba(181, 232, 228, 0.34), transparent 70%); }
+#root .app-main:not(.app-main--admin) .auth-brand-mark:not(#g) { background: #FFFFFF; color: #236B70; }
 #root .app-main:not(.app-main--admin) .auth-switch-text a:not(#g) { color: var(--nl-navy); }
 
 /* ---------- Older student dashboard (.fb) ---------- */
@@ -240,8 +316,8 @@ html.dark-mode #root .app-main .quiz-card .option-button.selected:not(#u):not(#g
   animation: quiz-arrow-pulse-nl 1.6s ease-in-out infinite;
 }
 @keyframes quiz-arrow-pulse-nl {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(166, 160, 204, 0.55); }
-  50% { box-shadow: 0 0 0 10px rgba(166, 160, 204, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(117, 183, 182, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(117, 183, 182, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   #root .quiz-arrow--highlight:not(#u):not(#g):not(:disabled) { animation: none; }
@@ -397,4 +473,839 @@ html.dark #root .admin-domain-card--clickable:hover, html.dark #root .admin-dash
   #root .admin-grid-card:hover, #root .admin-top-role-card:hover,
   #root .admin-dash-quick-card:hover, #root .admin-domain-card--clickable:hover,
   #root .admin-dashboard-stat:hover { transform: none; }
+}
+
+/* Student-side controls and fields share the aqua palette; admin is excluded. */
+#root .app-shell--user {
+  accent-color: var(--nl-navy);
+  color-scheme: light;
+}
+
+#root .app-shell--user .app-navbar:not(.app-navbar--landing) {
+  background: rgba(252, 254, 253, 0.94);
+  border-bottom-color: var(--nl-border);
+}
+
+#root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link:hover,
+#root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link--active {
+  color: var(--nl-navy) !important;
+  background: var(--nl-lav-soft);
+}
+
+html.dark #root .app-shell--user,
+html.dark-mode #root .app-shell--user,
+:root[data-theme="dark"] #root .app-shell--user {
+  color-scheme: dark;
+}
+
+html.dark #root .app-shell--user .app-navbar:not(.app-navbar--landing),
+html.dark-mode #root .app-shell--user .app-navbar:not(.app-navbar--landing),
+:root[data-theme="dark"] #root .app-shell--user .app-navbar:not(.app-navbar--landing) {
+  background: rgba(20, 34, 38, 0.94);
+  border-bottom-color: var(--nl-border);
+}
+
+html.dark #root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link,
+html.dark-mode #root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link,
+:root[data-theme="dark"] #root .app-shell--user .app-navbar:not(.app-navbar--landing) .app-navbar__link {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .app-main:not(.app-main--admin) input:not([type="checkbox"]):not([type="radio"]),
+#root .app-shell--user .app-main:not(.app-main--admin) select,
+#root .app-shell--user .app-main:not(.app-main--admin) textarea,
+#root .app-shell--user .chatbot-panel__input input {
+  accent-color: var(--nl-navy);
+}
+
+#root .app-shell--user input::placeholder,
+#root .app-shell--user textarea::placeholder {
+  color: var(--nl-placeholder);
+  opacity: 1;
+}
+
+html.dark #root .app-shell--user input::placeholder,
+html.dark-mode #root .app-shell--user input::placeholder,
+:root[data-theme="dark"] #root .app-shell--user input::placeholder,
+html.dark #root .app-shell--user textarea::placeholder,
+html.dark-mode #root .app-shell--user textarea::placeholder,
+:root[data-theme="dark"] #root .app-shell--user textarea::placeholder {
+  color: var(--nl-placeholder) !important;
+  opacity: 1;
+}
+
+html.dark #root .app-shell--user .app-main:not(.app-main--admin) input:not([type="checkbox"]):not([type="radio"]),
+html.dark-mode #root .app-shell--user .app-main:not(.app-main--admin) input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] #root .app-shell--user .app-main:not(.app-main--admin) input:not([type="checkbox"]):not([type="radio"]),
+html.dark #root .app-shell--user .app-main:not(.app-main--admin) select,
+html.dark-mode #root .app-shell--user .app-main:not(.app-main--admin) select,
+:root[data-theme="dark"] #root .app-shell--user .app-main:not(.app-main--admin) select,
+html.dark #root .app-shell--user .app-main:not(.app-main--admin) textarea,
+html.dark-mode #root .app-shell--user .app-main:not(.app-main--admin) textarea,
+:root[data-theme="dark"] #root .app-shell--user .app-main:not(.app-main--admin) textarea,
+html.dark #root .app-shell--user .chatbot-panel__input input,
+html.dark-mode #root .app-shell--user .chatbot-panel__input input,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__input input {
+  background-color: var(--nl-card) !important;
+  border-color: var(--nl-border) !important;
+  color: var(--nl-text) !important;
+}
+
+/* Keep every student-facing page on the same aqua and ivory palette. */
+#root .app-shell--user,
+#root .app-shell--user .app-main {
+  background-color: var(--nl-bg);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .app-navbar--landing {
+  background: rgba(252, 252, 247, 0.96);
+  border-bottom-color: var(--nl-border);
+}
+
+#root .app-shell--user .career-guide-logo__tile {
+  background: var(--nl-navy);
+}
+
+#root .app-shell--user .career-guide-logo__svg {
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .career-guide-logo__title {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .career-guide-logo__subtitle {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .app-navbar--landing .career-guide-logo__title,
+#root .app-shell--user .app-navbar--landing .app-navbar__link {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .app-navbar--landing .app-navbar__link:hover,
+#root .app-shell--user .app-navbar--landing .app-navbar__link--active {
+  color: var(--nl-navy) !important;
+  background: var(--nl-lav-soft);
+}
+
+#root .app-shell--user .app-navbar--landing .app-navbar__get-started {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .app-navbar--landing .app-navbar__menu-icon,
+#root .app-shell--user .app-navbar--landing .app-navbar__menu-icon::before,
+#root .app-shell--user .app-navbar--landing .app-navbar__menu-icon::after {
+  background: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-wrapper {
+  --landing-bg: var(--nl-bg);
+  --landing-surface: var(--nl-card);
+  --landing-ink: var(--nl-text);
+  --landing-ink-muted: var(--nl-muted);
+  --landing-ink-faint: var(--nl-muted);
+  --landing-bronze: var(--nl-navy);
+  --landing-bronze-dark: var(--nl-navy-hover);
+  --landing-bronze-deep: var(--nl-navy);
+  --landing-bronze-tint: var(--nl-lav-soft);
+  --landing-line: var(--nl-border);
+  background: var(--nl-bg);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-section {
+  background: var(--nl-bg);
+}
+
+#root .app-shell--user .landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(760px, calc(100vh - 80px));
+  box-sizing: border-box;
+  background: none;
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-hero::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(231, 242, 243, 0.58) 0%,
+    rgba(231, 242, 243, 0.4) 38%,
+    rgba(231, 242, 243, 0.12) 62%,
+    rgba(231, 242, 243, 0.04) 100%
+  );
+}
+
+#root .app-shell--user .landing-hero__background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+#root .app-shell--user .landing-hero__container {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-width: 1200px;
+}
+
+#root .app-shell--user .landing-hero__copy {
+  width: min(58%, 650px);
+  max-width: 650px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
+}
+
+#root .app-shell--user .landing-hero__badge {
+  color: var(--nl-navy);
+  background: rgba(252, 252, 247, 0.84);
+  border-color: var(--nl-border);
+}
+
+#root .app-shell--user .landing-hero__headline,
+#root .app-shell--user .landing-hero__subtitle,
+#root .app-shell--user .landing-hero__trust {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-hero__headline em {
+  background: none;
+  color: var(--nl-navy);
+  -webkit-text-fill-color: currentColor;
+}
+
+#root .app-shell--user .landing-hero__trust svg {
+  color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-hero__badge-pulse,
+#root .app-shell--user .landing-hero__spark {
+  background: var(--nl-lav);
+  box-shadow: 0 0 0 3px var(--nl-lav-soft);
+}
+
+#root .app-shell--user .landing-hero__spark--two {
+  background: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-btn--primary {
+  background: var(--nl-navy);
+  border-color: var(--nl-navy);
+  color: var(--nl-on-navy);
+  box-shadow: 0 8px 22px rgba(20, 63, 72, 0.2);
+}
+
+#root .app-shell--user .landing-btn--primary:hover {
+  background: var(--nl-navy-hover);
+  border-color: var(--nl-navy-hover);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .landing-btn--primary svg {
+  color: var(--nl-navy);
+  background: var(--nl-card);
+}
+
+#root .app-shell--user .landing-btn--replay {
+  color: var(--nl-text);
+  background: rgba(252, 252, 247, 0.84);
+  border-color: var(--nl-border);
+}
+
+#root .app-shell--user .landing-btn--replay:hover {
+  color: var(--nl-navy);
+  background: var(--nl-card);
+  border-color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-preview-card {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+  box-shadow: 0 20px 50px rgba(17, 58, 65, 0.18);
+}
+
+#root .app-shell--user .landing-preview-card__eyebrow,
+#root .app-shell--user .landing-preview-card__badge,
+#root .app-shell--user .landing-preview-card__muted,
+#root .app-shell--user .landing-preview-card--match h2,
+#root .app-shell--user .landing-preview-card__confidence,
+#root .app-shell--user .landing-preview-card__confidence strong,
+#root .app-shell--user .landing-preview-card__skill-labels,
+#root .app-shell--user .landing-university-row strong,
+#root .app-shell--user .landing-university-row small {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-preview-card__progress,
+#root .app-shell--user .landing-university-row__initial {
+  background: var(--nl-soft);
+}
+
+#root .app-shell--user .landing-preview-card__progress span,
+#root .app-shell--user .landing-radar__value {
+  background: var(--nl-lav);
+  fill: var(--nl-lav);
+  stroke: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-university-row__initial {
+  color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-university-row__action {
+  color: var(--nl-navy);
+  background: var(--nl-lav-soft);
+}
+
+#root .app-shell--user .landing-hero-stats .landing-hero__stats,
+#root .app-shell--user .landing-stats-banner,
+#root .app-shell--user .landing-step-card,
+#root .app-shell--user .landing-degree-card,
+#root .app-shell--user .landing-feat-card,
+#root .app-shell--user .landing-test-card,
+#root .app-shell--user .faq-item,
+#root .app-shell--user .landing-footer-main,
+#root .app-shell--user .landing-cta-banner__card {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-cta-banner__card {
+  background: linear-gradient(135deg, var(--nl-card), var(--nl-soft));
+}
+
+#root .app-shell--user .landing-cta-badge {
+  background: var(--nl-lav-soft);
+  border-color: var(--nl-border);
+  color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-cta-headline {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .landing-cta-body {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .landing-btn--primary-gold {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy);
+  box-shadow: 0 8px 20px rgba(25, 56, 62, 0.18);
+}
+
+#root .app-shell--user .landing-btn--primary-gold:hover {
+  background: var(--nl-navy-hover);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .landing-btn--ghost-white {
+  color: var(--nl-text);
+  border-color: var(--nl-border);
+}
+
+#root .app-shell--user .landing-btn--ghost-white:hover {
+  background: var(--nl-soft);
+  border-color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-hero-stats .landing-hero__stat {
+  border-right-color: var(--nl-border);
+}
+
+#root .app-shell--user .landing-hero__stat-number,
+#root .app-shell--user .landing-stat-card__number,
+#root .app-shell--user .landing-hero-stats .landing-hero__stat-number,
+#root .app-shell--user .landing-hero__stat-label,
+#root .app-shell--user .landing-stat-card__label,
+#root .app-shell--user .landing-section-title,
+#root .app-shell--user .landing-section-subtitle,
+#root .app-shell--user .landing-step-card__title,
+#root .app-shell--user .landing-step-card__desc,
+#root .app-shell--user .landing-degree-card__title,
+#root .app-shell--user .landing-degree-card__desc,
+#root .app-shell--user .landing-feat-card__title,
+#root .app-shell--user .landing-feat-card__desc,
+#root .app-shell--user .faq-question-btn,
+#root .app-shell--user .faq-answer-panel p {
+  color: var(--nl-text);
+  -webkit-text-fill-color: currentColor;
+}
+
+#root .app-shell--user .landing-section--tinted {
+  background: var(--nl-soft);
+  border-color: var(--nl-border);
+}
+
+#root .app-shell--user .landing-section--tinted .landing-section-eyebrow {
+  color: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-footer-bottom p,
+#root .app-shell--user .landing-footer-bottom .footer-sec-note,
+#root .app-shell--user .footer-col button,
+#root .app-shell--user .footer-desc {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .intro {
+  background: var(--nl-bg);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .intro__stage {
+  background:
+    radial-gradient(75% 65% at 12% 8%, rgba(115, 170, 180, 0.22) 0%, transparent 72%),
+    radial-gradient(55% 60% at 92% 84%, rgba(212, 232, 234, 0.65) 0%, transparent 72%),
+    linear-gradient(135deg, var(--nl-card) 0%, var(--nl-bg) 55%, var(--nl-soft) 100%);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .intro__head h1,
+#root .app-shell--user .intro__final h2 {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .intro__head p,
+#root .app-shell--user .intro__final p,
+#root .app-shell--user .intro__hint {
+  color: var(--nl-muted);
+}
+
+#root .app-shell--user .intro__eyebrow {
+  color: var(--nl-navy);
+  background: var(--nl-lav-soft);
+}
+
+#root .app-shell--user .intro__final h2 span {
+  color: var(--nl-navy);
+}
+
+#root .app-shell--user .intro__arrow {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .intro__skip {
+  color: var(--nl-text);
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+}
+
+#root .app-shell--user .intro__progress {
+  background: var(--nl-border);
+}
+
+#root .app-shell--user .intro__progress i {
+  background: linear-gradient(90deg, var(--nl-navy), var(--nl-lav), var(--nl-soft));
+}
+
+#root .app-shell--user .md {
+  --md-bg: var(--nl-bg);
+  --md-card: var(--nl-card);
+  --md-card2: var(--nl-bg);
+  --md-line: var(--nl-border);
+  --md-text: var(--nl-text);
+  --md-muted: var(--nl-muted);
+  --md-p: var(--nl-navy);
+  --md-p-h: var(--nl-navy-hover);
+  --md-on-p: var(--nl-on-navy);
+  --md-soft: var(--nl-soft);
+  --md-icon: var(--nl-navy);
+  --md-ring: var(--nl-lav);
+  --md-ring-bg: var(--nl-soft);
+  --md-hero1: var(--nl-soft);
+  --md-hero2: var(--nl-bg);
+  --md-curve: rgba(115, 170, 180, 0.12);
+  --md-sky1: var(--nl-soft);
+  --md-sky2: var(--nl-bg);
+  --md-bld: var(--nl-soft);
+  --md-bld2: var(--nl-border);
+  --md-roof: var(--nl-navy);
+  --md-tree: #6D9484;
+  --md-tree2: #85A996;
+}
+
+#root .app-shell--user .md-nav {
+  isolation: isolate;
+  min-height: 164px;
+  background: var(--nl-card);
+}
+
+#root .app-shell--user .md-nav > .md-nav__background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#root .app-shell--user .md-nav--university > .md-nav__background {
+  object-fit: cover;
+  object-position: center;
+}
+
+#root .app-shell--user .md-nav--university > .md-nav__background {
+  opacity: 0.36;
+}
+
+#root .app-shell--user .md-nav > .md-nav__shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(252, 252, 247, 0.38) 0%, rgba(252, 252, 247, 0.24) 64%, rgba(252, 252, 247, 0.04) 100%);
+  pointer-events: none;
+}
+
+#root .app-shell--user .md-nav > :not(.md-nav__background):not(.md-nav__shade):not(.md-arr) {
+  position: relative;
+  z-index: 2;
+}
+
+#root .app-shell--user .md-nav > .md-arr {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+}
+
+#root .app-shell--user .md-nav h4 {
+  color: var(--nl-text);
+  font-weight: 800;
+  text-shadow: 0 1px 3px var(--nl-card);
+}
+
+#root .app-shell--user .md-nav p {
+  color: var(--nl-text);
+  font-weight: 600;
+  opacity: 1;
+  text-shadow: 0 1px 3px var(--nl-card);
+}
+
+html.dark #root .app-shell--user .md-nav > .md-nav__shade,
+html.dark-mode #root .app-shell--user .md-nav > .md-nav__shade,
+:root[data-theme="dark"] #root .app-shell--user .md-nav > .md-nav__shade {
+  background: linear-gradient(90deg, rgba(20, 30, 35, 0.68) 0%, rgba(20, 30, 35, 0.44) 64%, rgba(20, 30, 35, 0.12) 100%);
+}
+
+html.dark #root .app-shell--user .md-nav > .md-nav__background,
+html.dark-mode #root .app-shell--user .md-nav > .md-nav__background,
+:root[data-theme="dark"] #root .app-shell--user .md-nav > .md-nav__background {
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+#root .app-shell--user .md-nav:hover .md-arr {
+  background: var(--nl-navy) !important;
+  border-color: var(--nl-navy);
+  color: var(--nl-on-navy) !important;
+}
+
+#root .app-shell--user .md-nav:hover .md-arr svg {
+  color: var(--nl-on-navy) !important;
+  stroke: currentColor;
+}
+
+#root .app-shell--user .md-hero__name {
+  font-family: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-size: 0.96em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#root .app-shell--user .md-hero__wave {
+  display: inline-block;
+  margin-left: 0.24em;
+  font-size: 0.9em;
+  line-height: 1;
+  transform-origin: 70% 70%;
+  animation: md-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes md-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30%, 50% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .app-shell--user .md-hero__wave {
+    animation: none;
+  }
+}
+
+#root .app-shell--user .profile-panel,
+#root .app-shell--user .profile-modal-card,
+#root .app-shell--user .result-topbar,
+#root .app-shell--user .result-chart-card,
+#root .app-shell--user .result-actions-card,
+#root .app-shell--user .saved-card,
+#root .app-shell--user .saved-empty-card,
+#root .app-shell--user .auth-card {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .profile-avatar,
+#root .app-shell--user .profile-save-button,
+#root .app-shell--user .result-header-avatar,
+#root .app-shell--user .result-hero-card {
+  background: var(--nl-navy);
+  border-color: var(--nl-navy);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .profile-save-button:hover {
+  background: var(--nl-navy-hover);
+  border-color: var(--nl-navy-hover);
+}
+
+#root .app-shell--user .profile-field input,
+#root .app-shell--user .profile-field select {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .profile-field input:focus,
+#root .app-shell--user .profile-field select:focus {
+  border-color: var(--nl-navy);
+  box-shadow: 0 0 0 3px var(--nl-ring);
+}
+
+#root .app-shell--user .result-header-label,
+#root .app-shell--user .result-header-fullname,
+#root .app-shell--user .result-topbar-pill,
+#root .app-shell--user .result-chart-title,
+#root .app-shell--user .result-actions-heading,
+#root .app-shell--user .result-recommended-role {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .result-hero-card {
+  background: linear-gradient(135deg, var(--nl-navy), var(--nl-lav));
+}
+
+#root .app-shell--user .chatbot-toggle,
+#root .app-shell--user .chatbot-panel__header,
+#root .app-shell--user .chatbot-panel__input button,
+#root .app-shell--user .chatbot-message--user {
+  background: var(--nl-navy);
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .chatbot-panel {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .chatbot-message--bot,
+#root .app-shell--user .chatbot-panel__input input {
+  background: var(--nl-soft);
+  border-color: var(--nl-border);
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .chatbot-message__link {
+  color: var(--nl-navy);
+}
+
+html.dark #root .app-shell--user .chatbot-panel__header,
+html.dark-mode #root .app-shell--user .chatbot-panel__header,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__header {
+  background: var(--nl-card);
+  color: var(--nl-text);
+  border-bottom-color: var(--nl-border);
+}
+
+html.dark #root .app-shell--user .chatbot-panel__action-btn,
+html.dark-mode #root .app-shell--user .chatbot-panel__action-btn,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__action-btn,
+html.dark #root .app-shell--user .chatbot-panel__close-btn,
+html.dark-mode #root .app-shell--user .chatbot-panel__close-btn,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__close-btn {
+  background: var(--nl-soft);
+  border: 1px solid var(--nl-border);
+  color: var(--nl-text);
+}
+
+html.dark #root .app-shell--user .chatbot-panel__action-btn:hover,
+html.dark-mode #root .app-shell--user .chatbot-panel__action-btn:hover,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__action-btn:hover,
+html.dark #root .app-shell--user .chatbot-panel__close-btn:hover,
+html.dark-mode #root .app-shell--user .chatbot-panel__close-btn:hover,
+:root[data-theme="dark"] #root .app-shell--user .chatbot-panel__close-btn:hover {
+  background: var(--nl-border);
+}
+
+#root .app-shell--user .auth-hero {
+  background: linear-gradient(145deg, var(--nl-soft), var(--nl-bg));
+}
+
+#root .app-shell--user .auth-hero h1,
+#root .app-shell--user .auth-hero p,
+#root .app-shell--user .auth-brand-name,
+#root .app-shell--user .auth-brand-subtitle,
+#root .app-shell--user .auth-feature-list div {
+  color: var(--nl-text);
+}
+
+#root .app-shell--user .auth-feature-list div {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
+}
+
+html.dark #root .app-shell--user .app-navbar--landing,
+html.dark-mode #root .app-shell--user .app-navbar--landing,
+:root[data-theme="dark"] #root .app-shell--user .app-navbar--landing {
+  background: rgba(19, 39, 44, 0.96);
+}
+
+html.dark #root .app-shell--user .app-navbar--landing .career-guide-logo__title,
+html.dark #root .app-shell--user .app-navbar--landing .app-navbar__link,
+html.dark-mode #root .app-shell--user .app-navbar--landing .career-guide-logo__title,
+html.dark-mode #root .app-shell--user .app-navbar--landing .app-navbar__link,
+:root[data-theme="dark"] #root .app-shell--user .app-navbar--landing .career-guide-logo__title,
+:root[data-theme="dark"] #root .app-shell--user .app-navbar--landing .app-navbar__link {
+  color: var(--nl-text);
+}
+
+html.dark #root .app-shell--user .landing-preview-card__progress span,
+html.dark-mode #root .app-shell--user .landing-preview-card__progress span,
+:root[data-theme="dark"] #root .app-shell--user .landing-preview-card__progress span {
+  background: var(--nl-navy);
+}
+
+#root .app-shell--user .landing-hero__background {
+  object-position: 64% center;
+}
+
+@media (max-width: 960px) {
+  #root .app-shell--user .landing-hero__copy {
+    width: min(68%, 600px);
+  }
+
+  #root .app-shell--user .landing-hero__background {
+    object-position: 68% center;
+  }
+}
+
+@media (max-width: 640px) {
+  #root .app-shell--user .landing-hero {
+    min-height: calc(100svh - 72px);
+    padding: 48px 20px 56px;
+  }
+
+  #root .app-shell--user .landing-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(19, 56, 64, 0.74) 0%,
+      rgba(19, 56, 64, 0.58) 58%,
+      rgba(19, 56, 64, 0.24) 100%
+    );
+  }
+
+  #root .app-shell--user .landing-hero__copy {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  #root .app-shell--user .landing-hero__badge,
+  #root .app-shell--user .landing-hero__headline,
+  #root .app-shell--user .landing-hero__subtitle,
+  #root .app-shell--user .landing-hero__trust,
+  #root .app-shell--user .landing-hero__trust svg,
+  #root .app-shell--user .landing-hero__headline em {
+    color: #FFFFFF;
+  }
+
+  #root .app-shell--user .landing-hero__badge,
+  #root .app-shell--user .landing-btn--replay {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  #root .app-shell--user .landing-btn--replay {
+    color: #FFFFFF;
+  }
+}
+
+html.dark #root .app-shell--user .landing-hero::before,
+html.dark-mode #root .app-shell--user .landing-hero::before,
+:root[data-theme="dark"] #root .app-shell--user .landing-hero::before {
+  background: linear-gradient(
+    90deg,
+    rgba(19, 39, 44, 0.7) 0%,
+    rgba(19, 39, 44, 0.58) 38%,
+    rgba(19, 39, 44, 0.32) 62%,
+    rgba(19, 39, 44, 0.08) 100%
+  );
+}
+
+html.dark #root .app-shell--user .landing-hero__badge,
+html.dark-mode #root .app-shell--user .landing-hero__badge,
+:root[data-theme="dark"] #root .app-shell--user .landing-hero__badge {
+  color: var(--nl-text);
+  background: rgba(23, 31, 36, 0.88);
+  border-color: rgba(229, 240, 241, 0.48);
+}
+
+html.dark #root .app-shell--user .landing-btn--replay,
+html.dark-mode #root .app-shell--user .landing-btn--replay,
+:root[data-theme="dark"] #root .app-shell--user .landing-btn--replay {
+  color: var(--nl-text);
+  background: rgba(23, 31, 36, 0.84);
+  border-color: rgba(229, 240, 241, 0.56);
+}
+
+html.dark #root .app-shell--user .landing-btn--replay:hover,
+html.dark-mode #root .app-shell--user .landing-btn--replay:hover,
+:root[data-theme="dark"] #root .app-shell--user .landing-btn--replay:hover {
+  background: var(--nl-soft);
+  border-color: var(--nl-navy);
+}
+
+@media (max-width: 640px) {
+  html.dark #root .app-shell--user .landing-hero::before,
+  html.dark-mode #root .app-shell--user .landing-hero::before,
+  :root[data-theme="dark"] #root .app-shell--user .landing-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(19, 39, 44, 0.76) 0%,
+      rgba(19, 39, 44, 0.62) 58%,
+      rgba(19, 39, 44, 0.3) 100%
+    );
+  }
 }

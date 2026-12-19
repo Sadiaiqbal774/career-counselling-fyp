@@ -5,14 +5,11 @@
 // page shows the same saved items, and pages re-render through useUserCloudData().
 import { useEffect, useSyncExternalStore } from 'react';
 import { useAuth } from '../context/AuthContext';
+import supabase from '../lib/supabase';
 
 const resolveApiUrl = () => {
   const envUrl = (process.env.REACT_APP_API_URL || '').trim().replace(/\/+$/, '');
-  if (envUrl) return envUrl;
-  if (typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-    return 'https://career-counselling-fyp.onrender.com';
-  }
-  return 'http://127.0.0.1:5000';
+  return envUrl || 'https://career-counselling-fyp.onrender.com';
 };
 
 const API_URL = resolveApiUrl();
@@ -33,7 +30,6 @@ const emptyState = () => ({
 });
 
 let state = emptyState();
-let tokenGetter = null;
 let loadingFor = null;
 const listeners = new Set();
 
@@ -50,8 +46,10 @@ function subscribe(listener) {
 const getSnapshot = () => state;
 
 async function apiRequest(path, options = {}) {
-  const token = tokenGetter ? await tokenGetter() : null;
-  if (!token) throw new Error('Please sign in again to sync your saved items.');
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  const token = data.session?.access_token;
+  if (!token) throw new Error('Your session has expired. Please sign in again to sync your saved items.');
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
@@ -169,18 +167,17 @@ export async function clearRecommenderResult() {
 
 /** The signed-in student's saved items and last recommender result, loaded from Supabase. */
 export function useUserCloudData() {
-  const { currentUser, getAccessToken } = useAuth();
+  const { currentUser } = useAuth();
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
   const userId = currentUser?.id || null;
 
   useEffect(() => {
-    tokenGetter = getAccessToken || null;
     if (!userId) {
       if (state.userId) setState(emptyState());
       return;
     }
     if (state.userId !== userId) loadFor(userId);
-  }, [userId, getAccessToken]);
+  }, [userId]);
 
   return snapshot.userId === userId ? snapshot : { ...emptyState(), userId };
 }

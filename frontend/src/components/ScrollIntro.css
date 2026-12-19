@@ -1,0 +1,62 @@
+.intro { position: relative; height: calc(300vh + 80px); margin-top: -80px; background: var(--nl-bg); }
+.intro__stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background:
+    radial-gradient(75% 65% at 12% 8%, rgba(115, 170, 180, .22) 0%, transparent 72%),
+    radial-gradient(55% 60% at 92% 84%, rgba(212, 232, 234, .65) 0%, transparent 72%),
+    linear-gradient(135deg, var(--nl-card) 0%, var(--nl-bg) 55%, var(--nl-soft) 100%);
+  cursor: pointer; font-family: 'Inter', system-ui, sans-serif; color: var(--nl-text);
+}
+.intro__glow { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+.intro__glow--a { width: 46vw; height: 46vw; left: -12vw; top: -14vw; background: var(--nl-lav); }
+.intro__glow--b { width: 40vw; height: 40vw; right: -10vw; bottom: -14vw; background: var(--nl-soft); }
+
+.intro__head, .intro__final {
+  position: absolute; left: 50%; top: 50%; width: min(760px, 88vw);
+  text-align: center; z-index: 30; pointer-events: none;
+}
+.intro__head { width: min(1100px, 84vw); text-align: left; }
+.intro__head h1, .intro__head p { max-width: 48%; }
+.intro__eyebrow {
+  display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 999px;
+  background: var(--nl-lav-soft); color: var(--nl-navy); font-weight: 700; font-size: .82rem; letter-spacing: .04em;
+}
+.intro__head h1, .intro__final h2 {
+  margin: 18px 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 700;
+  font-size: clamp(2rem, 5.2vw, 3.8rem); line-height: 1.12; letter-spacing: -.02em; color: var(--nl-text);
+}
+.intro__final h2 span { color: var(--nl-navy); font-style: italic; }
+.intro__head p, .intro__final p { margin: 0; color: var(--nl-muted); font-size: clamp(1rem, 1.6vw, 1.2rem); }
+
+.intro__card {
+  position: absolute; left: 50%; top: 50%; width: min(300px, 74vw); aspect-ratio: 3 / 4;
+  border-radius: 28px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
+  box-shadow: 0 30px 60px rgba(25, 56, 62, .18), 0 2px 0 rgba(255,255,255,.55) inset; will-change: transform, opacity;
+}
+.intro__card svg { position: absolute; top: 26px; left: 24px; }
+.intro__card h3 { margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.9rem; line-height: 1.1; }
+.intro__card span { opacity: .8; font-size: .95rem; }
+.intro__card em { position: absolute; top: 28px; right: 24px; font-style: normal; font-weight: 700; font-size: .8rem; opacity: .6; }
+
+.intro__final .intro__arrow { display: inline-grid; place-items: center; margin-top: 22px; width: 46px; height: 46px; border-radius: 50%; background: var(--nl-navy); color: var(--nl-on-navy); animation: introBob 1.6s ease-in-out infinite; }
+@keyframes introBob { 50% { transform: translateY(8px); } }
+
+.intro__skip {
+  position: absolute; top: 96px; right: 18px; z-index: 50; border: 1px solid var(--nl-border); background: var(--nl-card);
+  color: var(--nl-text); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: .85rem; cursor: pointer;
+}
+.intro__skip:hover { color: var(--nl-navy); border-color: var(--nl-lav); }
+.intro__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--nl-border); z-index: 40; }
+.intro__progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--nl-navy), var(--nl-lav), var(--nl-soft)); transform-origin: left; }
+.intro__hint {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; display: inline-flex; gap: 8px; align-items: center;
+  color: var(--nl-muted); font-weight: 600; font-size: .9rem; transition: opacity .3s;
+}
+.intro__hint svg { animation: introBob 1.6s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .intro__head { top: 25%; width: 88vw; text-align: center; }
+  .intro__head h1, .intro__head p { max-width: none; }
+  .intro__card { top: 65%; width: min(190px, 52vw); aspect-ratio: 4 / 5; padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

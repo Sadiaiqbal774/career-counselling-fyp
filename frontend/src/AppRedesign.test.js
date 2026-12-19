@@ -23,6 +23,10 @@ describe('CareerGuide App Redesign Verification', () => {
     // Settings nav link should NOT exist in navigation
     const navSettings = screen.queryByRole('link', { name: /^Settings$/i });
     expect(navSettings).not.toBeInTheDocument();
+
+    expect(screen.queryByRole('link', { name: 'Universities' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Scholarships' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument();
   });
 
   test('Requirement 1: Root theme persistence and dark-mode toggle', async () => {

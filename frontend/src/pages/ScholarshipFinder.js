@@ -268,7 +268,7 @@ function ScholarshipFinder() {
 
   const handleToggleBookmark = (scholarship) => {
     toggleItemBookmark(currentUser?.id, "scholarships", scholarship)
-      .catch((err) => toast.error(err.message || "Could not save. Please try again."));
+      .catch((err) => toast.error(err.message || "Could not save. Please try again.", { id: "bookmark-save-error" }));
   };
 
   const renderCard = (scholarship, key) => {

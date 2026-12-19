@@ -2,14 +2,17 @@
 
 :root {
   --base-font-size: 1rem;
-  --bg: #F4F5FA;
-  --surface: #FFFFFF;
-  --text: #252D42;
-  --muted: #697386;
-  --border: #E2E5EF;
-  --accent: #66749A;
-  --accent-hover: #56638A;
-  --accent-light: rgba(102, 116, 154, 0.12);
+  --bg: #F6EFE4;
+  --surface: #FFFBF5;
+  --text: #3B2F2A;
+  --muted: #7A6A5E;
+  --border: #E6D9C6;
+  --accent: #B8643F;
+  --accent-hover: #9E5233;
+  --accent-light: rgba(184, 100, 63, 0.12);
+  --sage: #8A9A7B;
+  --rose: #D9A79B;
+  --sand: #E3B98F;
 }
 
 :root[data-theme="dark"],
@@ -2712,6 +2715,7 @@ html.dark-mode {
 }
 
 .career-guide-logo__tile {
+  perspective: 320px;
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -2724,6 +2728,22 @@ html.dark-mode {
 .career-guide-logo__svg {
   width: 24px;
   height: 24px;
+  color: var(--nl-on-navy, #FFFFFF);
+  transform-origin: center;
+  transform-style: preserve-3d;
+  animation: career-guide-compass-3d-spin 6s linear infinite;
+}
+
+@keyframes career-guide-compass-3d-spin {
+  from { transform: rotateY(0deg) rotateX(8deg); }
+  to { transform: rotateY(360deg) rotateX(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-guide-logo__svg {
+    animation: none;
+    transform: none;
+  }
 }
 
 .career-guide-logo__copy {

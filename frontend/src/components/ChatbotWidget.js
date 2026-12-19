@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Maximize2, MessageCircle, Minus, RotateCcw, Save, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { readUserQuizData } from '../data/userData';
 import './ChatbotWidget.css';
@@ -88,6 +89,7 @@ function getDefaultMessages(hasCompletedQuiz) {
 function ChatbotWidget() {
   const { currentUser, getAccessToken } = useAuth();
   const [open, setOpen] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [responses, setResponses] = useState([]);
   const listRef = useRef(null);
   const [draft, setDraft] = useState('');
@@ -145,7 +147,7 @@ function ChatbotWidget() {
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
-  }, [messages, open]);
+  }, [messages, open, minimized]);
 
   if (currentUser?.isAdmin) {
     return null;
@@ -281,100 +283,128 @@ function ChatbotWidget() {
   return (
     <div className="chatbot-widget">
       {open && (
-        <div className="chatbot-panel">
+        <div className={`chatbot-panel${minimized ? ' chatbot-panel--minimized' : ''}`}>
           <div className="chatbot-panel__header">
             <div className="chatbot-panel__title-wrap">
               <span className="chatbot-panel__title">CareerGuide Assistant</span>
               {saveNotice && <span className="chatbot-panel__save-badge">{saveNotice}</span>}
             </div>
             <div className="chatbot-panel__actions">
+              {!minimized && (
+                <>
+                  <button
+                    type="button"
+                    className="chatbot-panel__action-btn"
+                    onClick={handleSaveChatHistory}
+                    title="Save chat history"
+                    aria-label="Save chat history"
+                  >
+                    <Save size={16} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="chatbot-panel__action-btn"
+                    onClick={handleClearChat}
+                    title="Restart chat session"
+                    aria-label="Restart chat session"
+                  >
+                    <RotateCcw size={16} aria-hidden="true" />
+                  </button>
+                </>
+              )}
               <button
                 type="button"
                 className="chatbot-panel__action-btn"
-                onClick={handleSaveChatHistory}
-                title="Save chat history (FR-07 / UC-07 Step 6)"
-                aria-label="Save chat history"
+                onClick={() => setMinimized((value) => !value)}
+                title={minimized ? 'Restore chat' : 'Minimize chat'}
+                aria-label={minimized ? 'Restore chat assistant' : 'Minimize chat assistant'}
               >
-                💾
-              </button>
-              <button
-                type="button"
-                className="chatbot-panel__action-btn"
-                onClick={handleClearChat}
-                title="Restart chat session"
-                aria-label="Restart chat session"
-              >
-                ↺
+                {minimized ? <Maximize2 size={16} aria-hidden="true" /> : <Minus size={16} aria-hidden="true" />}
               </button>
               <button
                 type="button"
                 className="chatbot-panel__close-btn"
                 aria-label="Close chat"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  setMinimized(false);
+                }}
               >
-                ×
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
-          <div className="chatbot-panel__messages" ref={listRef}>
-            {messages.map((message, index) => (
-              <div key={index} className={`chatbot-message chatbot-message--${message.sender}`}>
-                <div className="chatbot-message__text">{message.text}</div>
-                {message.links && message.links.length > 0 && (
-                  <div className="chatbot-message__links">
-                    {message.links.map((item, i) => (
-                      /^https?:\/\//i.test(item.link || '') ? (
-                        <a
-                          key={i}
-                          className="chatbot-message__link"
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {item.label} ↗
-                        </a>
-                      ) : (
-                        <Link
-                          key={i}
-                          className="chatbot-message__link"
-                          to={item.link}
-                          onClick={() => setOpen(false)}
-                        >
-                          {item.label} →
-                        </Link>
-                      )
-                    ))}
+          {!minimized && (
+            <>
+              <div className="chatbot-panel__messages" ref={listRef}>
+                {messages.map((message, index) => (
+                  <div key={index} className={`chatbot-message chatbot-message--${message.sender}`}>
+                    <div className="chatbot-message__text">{message.text}</div>
+                    {message.links && message.links.length > 0 && (
+                      <div className="chatbot-message__links">
+                        {message.links.map((item, i) => (
+                          /^https?:\/\//i.test(item.link || '') ? (
+                            <a
+                              key={i}
+                              className="chatbot-message__link"
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {item.label} ↗
+                            </a>
+                          ) : (
+                            <Link
+                              key={i}
+                              className="chatbot-message__link"
+                              to={item.link}
+                              onClick={() => {
+                                setOpen(false);
+                                setMinimized(false);
+                              }}
+                            >
+                              {item.label} →
+                            </Link>
+                          )
+                        ))}
+                      </div>
+                    )}
+                    {message.time && <span className="chatbot-message__time">{message.time}</span>}
+                  </div>
+                ))}
+                {pending && (
+                  <div className="chatbot-message chatbot-message--bot chatbot-message--typing" aria-live="polite">
+                    <div className="chatbot-message__text">Typing…</div>
                   </div>
                 )}
-                {message.time && <span className="chatbot-message__time">{message.time}</span>}
               </div>
-            ))}
-            {pending && (
-              <div className="chatbot-message chatbot-message--bot chatbot-message--typing" aria-live="polite">
-                <div className="chatbot-message__text">Typing…</div>
-              </div>
-            )}
-          </div>
-          <form className="chatbot-panel__input" onSubmit={send}>
-            <input
-              type="text"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Type a message..."
-              aria-label="Chat message"
-            />
-            <button type="submit" disabled={pending}>Send</button>
-          </form>
+              <form className="chatbot-panel__input" onSubmit={send}>
+                <input
+                  type="text"
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  placeholder="Type a message..."
+                  aria-label="Chat message"
+                />
+                <button type="submit" disabled={pending}>Send</button>
+              </form>
+            </>
+          )}
         </div>
       )}
-      <button
-        type="button"
-        className="chatbot-toggle"
-        onClick={() => setOpen((value) => !value)}
-        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
-      >
-        {open ? '×' : '💬'}
-      </button>
+      {!open && (
+        <button
+          type="button"
+          className="chatbot-toggle"
+          onClick={() => {
+            setOpen(true);
+            setMinimized(false);
+          }}
+          aria-label="Open chat assistant"
+        >
+          <MessageCircle size={23} strokeWidth={2} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

@@ -30,6 +30,7 @@ function Header() {
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
   const isAdmin = Boolean(currentUser?.isAdmin);
+  const isLandingPage = location.pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -40,7 +41,7 @@ function Header() {
   };
 
   return (
-    <header className="app-navbar">
+    <header className={isLandingPage ? 'app-navbar app-navbar--landing' : 'app-navbar'}>
       <div className="app-navbar__inner">
         <CareerGuideLogo className="app-navbar__brand" />
         <button
@@ -74,15 +75,19 @@ function Header() {
               )}
             </>
           )}
-          {currentUser ? (
+          {currentUser && isAdmin ? (
             <button type="button" className="app-navbar__link app-navbar__logout-btn" onClick={handleSignOut}>
               Sign out
             </button>
-          ) : (
+          ) : !currentUser && isLandingPage ? (
+            <Link className="app-navbar__link app-navbar__get-started" to="/register">
+              Get started
+            </Link>
+          ) : !currentUser ? (
             <Link className={location.pathname === '/login' ? 'app-navbar__link app-navbar__link--active' : 'app-navbar__link'} to="/login">
               Sign in
             </Link>
-          )}
+          ) : null}
         </nav>
       </div>
     </header>
@@ -148,7 +153,7 @@ function AppLayout() {
   }, [isAdminPortal, currentUser?.id]);
 
   return (
-    <div className="app-shell">
+    <div className={isAdminPortal ? 'app-shell app-shell--admin' : 'app-shell app-shell--user'}>
       {!isAdminPortal && <Header />}
       <main className={isAdminPortal ? 'app-main app-main--admin' : 'app-main'}>
         <Routes>

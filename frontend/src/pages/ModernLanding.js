@@ -1,12 +1,42 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { ArrowRight, Check, RotateCcw } from 'lucide-react';
+import ScrollIntro from '../components/ScrollIntro';
 import './ModernLanding.css';
 
 function ModernLanding() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [openFaq, setOpenFaq] = useState(null);
+  const [introSeen, setIntroSeen] = useState(() => {
+    try { return window.sessionStorage.getItem('cg-intro-seen') === '1'; } catch (_) { return false; }
+  });
+
+  useEffect(() => {
+    if (introSeen) return undefined;
+    // mark as seen once the visitor reaches the landing page
+    const onScroll = () => {
+      const el = document.getElementById('landing-start');
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) {
+        try { window.sessionStorage.setItem('cg-intro-seen', '1'); } catch (_) {}
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [introSeen]);
+
+  const skipIntro = () => {
+    const el = document.getElementById('landing-start');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const replayIntro = () => {
+    try { window.sessionStorage.removeItem('cg-intro-seen'); } catch (_) {}
+    setIntroSeen(false);
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  };
 
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -123,7 +153,14 @@ function ModernLanding() {
 
   return (
     <div className="landing-wrapper">
-      <section className="landing-hero">
+      {!introSeen && <ScrollIntro onSkip={skipIntro} />}
+      <section className="landing-hero" id="landing-start">
+        <img
+          className="landing-hero__background"
+          src="/career-choice-guide.png"
+          alt=""
+          aria-hidden="true"
+        />
         <div className="landing-hero__container">
           <div className="landing-hero__copy">
             <div className="landing-hero__badge">
@@ -132,47 +169,40 @@ function ModernLanding() {
             </div>
 
             <h1 className="landing-hero__headline">
-              Discover Your Ideal Career & University in Pakistan
+              Discover your <em>ideal career</em> &amp; university in Pakistan
             </h1>
 
             <p className="landing-hero__subtitle">
-              Take a 5-minute assessment and get matched with the right degree, top Pakistani
-              universities and the scholarships you qualify for.
+              Take a 5-minute assessment and find career paths, universities and scholarships
+              that match your interests and academic background.
             </p>
 
-            <div className="landing-hero__stats">
-              {stats.map((s) => (
-                <div key={s.label} className="landing-hero__stat">
-                  <span className="landing-hero__stat-number">{s.number}</span>
-                  <span className="landing-hero__stat-label">{s.label}</span>
-                </div>
-              ))}
+            <div className="landing-hero__actions">
+              <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
+                Start free assessment <ArrowRight size={17} aria-hidden="true" />
+              </button>
+              <button type="button" className="landing-btn landing-btn--replay" onClick={replayIntro}>
+                <RotateCcw size={15} aria-hidden="true" /> Replay intro
+              </button>
             </div>
-
-            {!currentUser && (
-              <div className="landing-hero__actions">
-                <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
-                  Start Free Assessment →
-                </button>
-                <button type="button" className="landing-btn landing-btn--secondary" onClick={() => navigate('/login')}>
-                  Sign In
-                </button>
-              </div>
-            )}
-
+            <p className="landing-hero__trust">
+              <Check size={15} aria-hidden="true" />
+              Designed around Pakistani admission pathways
+            </p>
           </div>
 
-          <div className="landing-hero__visual">
-            <div className="landing-hero__blob-frame">
-              <img
-                src={`${process.env.PUBLIC_URL}/landing%20image.jpg`}
-                alt="Student exploring career and university pathways"
-                className="landing-hero__blob-img"
-              />
-            </div>
-          </div>
         </div>
       </section>
+      <div className="landing-hero-stats">
+        <div className="landing-hero__stats">
+          {stats.map((s) => (
+            <div key={s.label} className="landing-hero__stat">
+              <span className="landing-hero__stat-number">{s.number}</span>
+              <span className="landing-hero__stat-label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
       <section className="landing-section">
         <div className="landing-section-header">
           <span className="landing-section-eyebrow">HOW IT WORKS</span>
