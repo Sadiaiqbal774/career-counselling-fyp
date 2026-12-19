@@ -58,4 +58,19 @@
     font-size: 14px;
     padding: 14px 20px;
   }
+
+  /* Same menu icon and link colours as the other pages; the open (X) icon hides its middle bar. */
+  #root .app-shell--user .app-navbar.app-navbar--landing .app-navbar__menu-icon,
+  #root .app-shell--user .app-navbar.app-navbar--landing .app-navbar__menu-icon::before,
+  #root .app-shell--user .app-navbar.app-navbar--landing .app-navbar__menu-icon::after {
+    background: var(--nl-text);
+  }
+
+  #root .app-shell--user .app-navbar.app-navbar--landing .app-navbar__menu-icon.app-navbar__menu-icon--open {
+    background: transparent;
+  }
+
+  #root .app-shell--user .app-navbar.app-navbar--landing .app-navbar__nav--open .app-navbar__link:not(.app-navbar__link--active):not(.app-navbar__get-started) {
+    color: var(--nl-muted);
+  }
 }
