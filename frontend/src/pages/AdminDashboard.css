@@ -4103,3 +4103,57 @@ button.admin-program-chip--more:hover {
 html.dark-mode .admin-scholarship-card__facts > div { background: #191F2B; border-color: #252F40; }
 html.dark-mode .admin-scholarship-card__facts dd { color: #ECEAF5; }
 html.dark-mode .admin-scholarship-card__provider { color: #A6BAD3; }
+
+/* ---------- Phone layout and dark-mode readability fixes ---------- */
+
+/* Phones: single-column grids were sized by their widest child, so cards ran off screen. */
+@media (max-width: 900px) {
+  .admin-dashboard-overview,
+  .admin-domain-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-main > *,
+  .admin-dashboard-overview > *,
+  .admin-domain-layout > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-domain-list {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-domain-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .admin-domain-header > * {
+    min-width: 0;
+  }
+}
+
+/* Dark mode: these parts kept light backgrounds while their text turned light, so it could not be read. */
+html.dark-mode .admin-app {
+  --surface-sunken: #1F2736;
+}
+
+html.dark-mode .admin-app .admin-grid-card { background: #252F40; border-color: #303B50; }
+html.dark-mode .admin-app .admin-grid-card__programs-wrap { background: #1F2736; border-color: #303B50; color: #E2E5EF; }
+html.dark-mode .admin-app .admin-grid-card__programs-header { color: #E2E5EF; }
+html.dark-mode .admin-app .admin-program-chip { background: #303B50; border-color: #3A465A; color: #E2E5EF; }
+html.dark-mode .admin-app .admin-card-chip--location { background: #303B50; color: #E2E5EF; }
+html.dark-mode .admin-app .admin-card-chip--provider { background: #303B50; color: #C7CCDB; }
+html.dark-mode .admin-app .admin-card-link { color: #A6BAD3; }
+html.dark-mode .admin-app .admin-action { background: #303B50; border-color: #3A465A; color: #E2E5EF; }
+html.dark-mode .admin-app .admin-action--danger { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.4); color: #FCA5A5; }
+html.dark-mode .admin-app .admin-event-pill--chatbot { background: rgba(166, 160, 204, 0.18); color: #CFCBEA; }
+html.dark-mode .admin-app .admin-horizon-day-name--today { background: #303B50; color: #E2E5EF; }
+html.dark-mode .admin-app .admin-export-btn { background: #252F40 !important; color: #E2E5EF !important; border-color: #3A465A !important; }
+html.dark-mode .admin-app .admin-filter-pill--active,
+html.dark-mode .admin-app .admin-subnav-item--active { background: #56638A !important; border-color: #56638A !important; color: #ffffff !important; }
+html.dark-mode .admin-app .admin-edit-danger-zone h3,
+html.dark-mode .admin-app .admin-edit-danger-zone .admin-action--danger { color: #F87171 !important; }
