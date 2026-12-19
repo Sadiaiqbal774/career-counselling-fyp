@@ -1,42 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ArrowRight, Check, RotateCcw } from 'lucide-react';
-import ScrollIntro from '../components/ScrollIntro';
+import { ArrowRight, Check } from 'lucide-react';
 import './ModernLanding.css';
 
 function ModernLanding() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const [openFaq, setOpenFaq] = useState(null);
-  const [introSeen, setIntroSeen] = useState(() => {
-    try { return window.sessionStorage.getItem('cg-intro-seen') === '1'; } catch (_) { return false; }
-  });
-
-  useEffect(() => {
-    if (introSeen) return undefined;
-    // mark as seen once the visitor reaches the landing page
-    const onScroll = () => {
-      const el = document.getElementById('landing-start');
-      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.5) {
-        try { window.sessionStorage.setItem('cg-intro-seen', '1'); } catch (_) {}
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [introSeen]);
-
-  const skipIntro = () => {
-    const el = document.getElementById('landing-start');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const replayIntro = () => {
-    try { window.sessionStorage.removeItem('cg-intro-seen'); } catch (_) {}
-    setIntroSeen(false);
-    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  };
 
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -153,7 +124,6 @@ function ModernLanding() {
 
   return (
     <div className="landing-wrapper">
-      {!introSeen && <ScrollIntro onSkip={skipIntro} />}
       <section className="landing-hero" id="landing-start">
         <img
           className="landing-hero__background"
@@ -180,9 +150,6 @@ function ModernLanding() {
             <div className="landing-hero__actions">
               <button type="button" className="landing-btn landing-btn--primary" onClick={handleStartAssessment}>
                 Start free assessment <ArrowRight size={17} aria-hidden="true" />
-              </button>
-              <button type="button" className="landing-btn landing-btn--replay" onClick={replayIntro}>
-                <RotateCcw size={15} aria-hidden="true" /> Replay intro
               </button>
             </div>
             <p className="landing-hero__trust">
