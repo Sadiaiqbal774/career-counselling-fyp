@@ -350,16 +350,16 @@ html.dark-mode #root .app-main .quiz-card .option-button.selected:not(#u):not(#g
   --accent-hover: var(--nl-navy-hover);
 }
 #root .admin-main .admin-welcome-card:not(#g) {
-  background: linear-gradient(120deg, #66749A 0%, #56638A 100%);
+  background: linear-gradient(120deg, var(--nl-navy) 0%, var(--nl-navy-hover) 100%);
   border-color: transparent;
 }
 html.dark #root .admin-main .admin-welcome-card:not(#g),
 html.dark-mode #root .admin-main .admin-welcome-card:not(#g) {
-  background: linear-gradient(120deg, #303B50 0%, #252F40 100%);
-  border-color: #3A465A;
+  background: linear-gradient(120deg, var(--nl-soft) 0%, var(--nl-card) 100%);
+  border-color: var(--nl-border);
 }
 #root .admin-main .admin-welcome-card:not(#g) .admin-welcome-title { color: #FFFFFF; }
-#root .admin-main .admin-welcome-card:not(#g) p { color: #E6E8F2; }
+#root .admin-main .admin-welcome-card:not(#g) p { color: rgba(255, 255, 255, 0.88); }
 #root .admin-main .admin-welcome-card .admin-dash-action-btn:not(#u):not(#g),
 #root .admin-main .admin-welcome-card .admin-export-btn:not(#u):not(#g) {
   color: #FFFFFF !important;
@@ -369,11 +369,11 @@ html.dark-mode #root .admin-main .admin-welcome-card:not(#g) {
 #root .admin-main .admin-welcome-card .admin-dash-action-btn:not(#u):not(#g):hover,
 #root .admin-main .admin-welcome-card .admin-export-btn:not(#u):not(#g):hover {
   background: #FFFFFF;
-  color: #56638A !important;
+  color: #20535D !important;
 }
 #root .admin-main .admin-export-btn:hover,
-#root .admin-main .admin-dash-action-btn:hover { box-shadow: 0 2px 8px rgba(102, 116, 154, 0.3); }
-#root .admin-main .admin-filter-pill--active { box-shadow: 0 1px 3px rgba(102, 116, 154, 0.35); }
+#root .admin-main .admin-dash-action-btn:hover { box-shadow: 0 2px 8px rgba(32, 83, 93, 0.3); }
+#root .admin-main .admin-filter-pill--active { box-shadow: 0 1px 3px rgba(32, 83, 93, 0.35); }
 #root .admin-main .admin-assessment-recommendation-card { background: var(--nl-lav-soft); }
 
 /* ---------- Admin sidebar ---------- */
@@ -558,9 +558,11 @@ html.dark-mode #root .app-shell--user .chatbot-panel__input input,
   color: var(--nl-text) !important;
 }
 
-/* Keep every student-facing page on the same aqua and ivory palette. */
+/* Keep every page, student and admin, on the same aqua and ivory palette. */
 #root .app-shell--user,
-#root .app-shell--user .app-main {
+#root .app-shell--user .app-main,
+#root .app-shell--admin,
+#root .app-shell--admin .app-main {
   background-color: var(--nl-bg);
   color: var(--nl-text);
 }
@@ -600,6 +602,16 @@ html.dark-mode #root .app-shell--user .chatbot-panel__input input,
 #root .app-shell--user .app-navbar--landing .app-navbar__get-started {
   background: var(--nl-navy);
   color: var(--nl-on-navy);
+}
+
+html.dark #root .app-shell--user .app-navbar--landing .app-navbar__link.app-navbar__get-started,
+html.dark-mode #root .app-shell--user .app-navbar--landing .app-navbar__link.app-navbar__get-started {
+  color: var(--nl-on-navy);
+}
+
+#root .app-shell--user .app-navbar__nav--open {
+  background: var(--nl-card);
+  border-color: var(--nl-border);
 }
 
 #root .app-shell--user .app-navbar--landing .app-navbar__menu-icon,

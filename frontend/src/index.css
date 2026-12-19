@@ -3578,29 +3578,22 @@ html.dark-mode .uni-link.secondary {
 }
 
 /* ==========================================================================
-   Admin portal keeps its original bronze palette
+   Admin portal uses the same palette as the student side
    ========================================================================== */
 .app-main--admin {
-  --bg: #F4F5FA;
-  --surface: #FFFFFF;
-  --text: #252D42;
-  --muted: #697386;
-  --border: #E2E5EF;
-  --accent: #66749A;
-  --accent-hover: #56638A;
-  --accent-light: rgba(102, 116, 154, 0.12);
+  --bg: var(--nl-bg);
+  --surface: var(--nl-card);
+  --text: var(--nl-text);
+  --muted: var(--nl-muted);
+  --border: var(--nl-border);
+  --accent: var(--nl-navy);
+  --accent-hover: var(--nl-navy-hover);
+  --accent-light: rgba(32, 83, 93, 0.12);
 }
 
 html.dark .app-main--admin,
 html.dark-mode .app-main--admin {
-  --bg: #191F2B;
-  --surface: #252F40;
-  --text: #F1F2F7;
-  --muted: #B5BDCE;
-  --border: #3A465A;
-  --accent: #91A8C5;
-  --accent-hover: #A6BAD3;
-  --accent-light: rgba(145, 168, 197, 0.18);
+  --accent-light: rgba(169, 201, 207, 0.18);
 }
 
 /* ==========================================================================
