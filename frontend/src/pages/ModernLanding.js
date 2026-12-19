@@ -267,32 +267,6 @@ function ModernLanding() {
           })}
         </div>
       </section>
-      <section className="landing-cta-banner">
-        <div className="landing-cta-banner__card">
-          <span className="landing-cta-badge">GET STARTED TODAY</span>
-          <h2 className="landing-cta-headline">Ready to Find Your Ideal Degree & University?</h2>
-          <p className="landing-cta-body">
-            Take our 5-minute personalized assessment and discover career paths where you are most likely to thrive.
-            It's free, confidential, and built for your success.
-          </p>
-          <div className="landing-cta-actions">
-            {currentUser ? (
-              <button type="button" className="landing-btn landing-btn--primary-gold" onClick={handleStartAssessment}>
-                Go to Career Assessment →
-              </button>
-            ) : (
-              <>
-                <button type="button" className="landing-btn landing-btn--primary-gold" onClick={() => navigate('/register')}>
-                  Create Free Account & Start →
-                </button>
-                <button type="button" className="landing-btn landing-btn--ghost-white" onClick={() => navigate('/login')}>
-                  Already have an account? Sign In
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
       <footer className="landing-footer-main">
         <div className="landing-footer-content">
           <div className="landing-footer-brand">
