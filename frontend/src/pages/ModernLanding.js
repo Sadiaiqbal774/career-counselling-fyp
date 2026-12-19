@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ArrowRight, Check } from 'lucide-react';
+import CareerGuideLogo from '../components/CareerGuideLogo';
 import './ModernLanding.css';
 
 function ModernLanding() {
@@ -295,10 +296,7 @@ function ModernLanding() {
       <footer className="landing-footer-main">
         <div className="landing-footer-content">
           <div className="landing-footer-brand">
-            <div className="footer-logo">
-              <span className="footer-logo__tile">CG</span>
-              <span className="footer-logo__name">CareerGuide</span>
-            </div>
+            <CareerGuideLogo className="footer-logo" />
             <p className="footer-desc">
               Pakistan's comprehensive AI career counselling platform, helping students navigate degree
               selection, admission merits, and scholarships with evidence-based guidance.
