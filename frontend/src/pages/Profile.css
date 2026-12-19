@@ -312,7 +312,7 @@ html.dark .profile-identity p,
 html.dark-mode .profile-panel__heading p,
 html.dark .profile-panel__heading p,
 :root[data-theme="dark"] .profile-panel__heading p {
-  color: #A6A0CC !important;
+  color: #B9C9CB !important;
 }
 
 html.dark-mode .profile-completion,
@@ -327,7 +327,7 @@ html.dark .profile-completion strong,
 html.dark-mode .profile-completion small,
 html.dark .profile-completion small,
 :root[data-theme="dark"] .profile-completion small {
-  color: #A6A0CC !important;
+  color: #B9C9CB !important;
 }
 
 html.dark-mode .profile-ring__track,
@@ -381,7 +381,7 @@ html.dark .profile-field,
 html.dark-mode .profile-field small,
 html.dark .profile-field small,
 :root[data-theme="dark"] .profile-field small {
-  color: #A6A0CC !important;
+  color: #B9C9CB !important;
 }
 
 html.dark-mode .profile-field input,
@@ -483,7 +483,7 @@ html.dark .profile-modal-card li,
 :root[data-theme="dark"] .profile-modal-card p,
 :root[data-theme="dark"] .profile-modal-card ul,
 :root[data-theme="dark"] .profile-modal-card li {
-  color: #A6A0CC !important;
+  color: #B9C9CB !important;
 }
 
 html.dark-mode .profile-modal-card strong,
@@ -618,7 +618,7 @@ html.dark .profile-page {
 .profile-layout__side .profile-settings-section {
   padding: 26px;
   background: #ffffff;
-  border: 1px solid #ECEAF5;
+  border: 1px solid #D4E8EA;
   border-radius: 20px;
 }
 
@@ -634,7 +634,7 @@ html.dark .profile-page {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: #ECEAF5;
+  background: #D4E8EA;
   color: #252D42;
   font-size: 0;
 }
@@ -664,7 +664,7 @@ html.dark .profile-panel__icon {
 
 html.dark-mode .profile-panel__heading p,
 html.dark .profile-panel__heading p {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 /* ===== Dark mode readability safety net (generated) ===== */
@@ -690,7 +690,7 @@ html.dark .profile-info-button {
 html.dark-mode .profile-step,
 html.dark .profile-step,
 :root[data-theme="dark"] .profile-step {
-  color: #A6A0CC !important;
+  color: #B9C9CB !important;
 }
 
 html.dark-mode .profile-eyebrow,

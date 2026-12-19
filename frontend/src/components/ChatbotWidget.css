@@ -219,7 +219,7 @@
    Chatbot Dark Mode Overrides
    ========================================================================== */
 html.dark-mode .chatbot-toggle {
-  background: #A6A0CC;
+  background: #B9C9CB;
   color: #191F2B;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }

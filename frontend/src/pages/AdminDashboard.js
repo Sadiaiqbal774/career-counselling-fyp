@@ -1400,7 +1400,7 @@ function SystemReportsView({ records = [], users = [], assessments = [], chatbot
                   Student aptitude alignment across primary academic disciplines and recommended tracks
                 </p>
               </div>
-              <span className="admin-kpi-tag" style={{ background: '#f5f3ff', color: '#7c3aed', border: '1px solid #ddd6fe' }}>
+              <span className="admin-kpi-tag" style={{ background: 'var(--nl-soft)', color: 'var(--nl-navy)', border: '1px solid var(--nl-border)' }}>
                 Aptitude Analytics
               </span>
             </div>
@@ -2070,7 +2070,7 @@ function AdminOverview({ data, onNavigate }) {
         </div>
 
         <div className="admin-dash-quick-card" onClick={() => onNavigate('chatbot')}>
-          <div className="admin-quick-icon" style={{ background: '#f5f3ff', color: '#7c3aed' }}>
+          <div className="admin-quick-icon" style={{ background: 'var(--nl-soft)', color: 'var(--nl-navy)' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>

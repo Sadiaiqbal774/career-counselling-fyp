@@ -1898,7 +1898,7 @@ html.dark-mode .admin-app {
 }
 
 .admin-bar-segment--admin {
-  background: linear-gradient(180deg, #73aab4 0%, #655ba6 100%);
+  background: linear-gradient(180deg, #73aab4 0%, #20535D 100%);
 }
 
 .admin-horizon-day-name {
@@ -4150,7 +4150,7 @@ html.dark-mode .admin-app .admin-card-chip--provider { background: #303D43; colo
 html.dark-mode .admin-app .admin-card-link { color: #C2DDE0; }
 html.dark-mode .admin-app .admin-action { background: #303D43; border-color: #45565B; color: #E2EEEF; }
 html.dark-mode .admin-app .admin-action--danger { background: rgba(220, 38, 38, 0.16); border-color: rgba(248, 113, 113, 0.4); color: #FCA5A5; }
-html.dark-mode .admin-app .admin-event-pill--chatbot { background: rgba(115, 170, 180, 0.18); color: #CFCBEA; }
+html.dark-mode .admin-app .admin-event-pill--chatbot { background: rgba(115, 170, 180, 0.18); color: #B9C9CB; }
 html.dark-mode .admin-app .admin-horizon-day-name--today { background: #303D43; color: #E2EEEF; }
 html.dark-mode .admin-app .admin-export-btn { background: #232E33 !important; color: #E2EEEF !important; border-color: #45565B !important; }
 html.dark-mode .admin-app .admin-filter-pill--active,

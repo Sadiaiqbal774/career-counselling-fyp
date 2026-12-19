@@ -260,7 +260,7 @@ html.dark-mode .cg-dashboard__welcome-title {
 }
 
 html.dark-mode .cg-dashboard__welcome-body {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .cg-chip {
@@ -279,7 +279,7 @@ html.dark-mode .cg-dashboard__profile-name {
 }
 
 html.dark-mode .cg-dashboard__profile-email {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .cg-dashboard__progress {
@@ -308,7 +308,7 @@ html.dark-mode .cg-dashboard__metric-value {
 }
 
 html.dark-mode .cg-dashboard__metric-hint {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .cg-dashboard__steps-title {
@@ -325,7 +325,7 @@ html.dark-mode .cg-dashboard__step-title {
 }
 
 html.dark-mode .cg-dashboard__step-desc {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .cg-dashboard__iconbox {
@@ -363,7 +363,7 @@ html.dark-mode .landing-section__title em {
 }
 
 html.dark-mode .landing-section__body {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .landing-section__eyebrow {
@@ -381,7 +381,7 @@ html.dark-mode .landing-feature-card h3 {
 }
 
 html.dark-mode .landing-feature-card p {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .landing-career-card {
@@ -405,7 +405,7 @@ html.dark-mode .landing-faq-card h3 {
 }
 
 html.dark-mode .landing-faq-card p {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .landing-testimonial-card {
@@ -415,7 +415,7 @@ html.dark-mode .landing-testimonial-card {
 }
 
 html.dark-mode .landing-testimonial-card blockquote {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .landing-testimonial-card figcaption {
@@ -436,7 +436,7 @@ html.dark-mode .landing-footer {
 
 html.dark-mode .landing-footer__links a,
 html.dark-mode .landing-footer__links button {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .landing-footer__note {
@@ -470,7 +470,7 @@ html.dark-mode .category-label {
 }
 
 html.dark-mode .muted-text {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .eyebrow {
@@ -754,7 +754,7 @@ html.dark-mode .scholarship-title,
 html.dark .scholarship-subtitle,
 html.dark-mode .scholarship-subtitle,
 :root[data-theme="dark"] .scholarship-subtitle {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark .scholarship-search-input,
@@ -785,7 +785,7 @@ html.dark-mode .scholarship-card-provider,
 html.dark .scholarship-card-fact dt,
 html.dark-mode .scholarship-card-fact dt,
 :root[data-theme="dark"] .scholarship-card-fact dt {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark .scholarship-card-fact,
@@ -1940,7 +1940,7 @@ html.dark-mode .scholarship-row-card {
   --bg: #F4F5FA;
   --card: #FFFFFF;
   --primary: #66749A;
-  --secondary: #A6A0CC;
+  --secondary: #B9C9CB;
   --text: #252D42;
   --muted: #697386;
 }
@@ -1950,7 +1950,7 @@ html.dark-mode {
   --bg: #191F2B;
   --card: #252F40;
   --primary: #91A8C5;
-  --secondary: #AAA5D5;
+  --secondary: #B9C9CB;
   --text: #F1F2F7;
   --muted: #B5BDCE;
 }
@@ -3603,7 +3603,7 @@ html.dark-mode .app-main--admin {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid #ECEAF5;
+  border-bottom: 1px solid #D4E8EA;
 }
 
 .app-navbar__nav a,
@@ -3622,7 +3622,7 @@ html.dark-mode .app-main--admin {
 
 .app-navbar__link--active {
   color: #252D42 !important;
-  background: #ECEAF5;
+  background: #D4E8EA;
 }
 
 .app-navbar__logout-btn {

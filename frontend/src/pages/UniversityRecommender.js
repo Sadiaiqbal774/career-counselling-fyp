@@ -200,7 +200,7 @@ globalStyle.textContent = `
     --bg-right:   #FFFFFF;
     --accent:     #303B50;
     --accent-dk:  #252F40;
-    --accent-lt:  #ECEAF5;
+    --accent-lt:  #D4E8EA;
     --text:       #191F2B;
     --text-muted: #56638A;
     --border:     #E2E5EF;
@@ -220,7 +220,7 @@ globalStyle.textContent = `
     --accent-dk:  #A6BAD3;
     --accent-lt:  #303B50;
     --text:       #F1F2F7;
-    --text-muted: #A6A0CC;
+    --text-muted: #B9C9CB;
     --border:     #303B50;
     --success:    #34a869;
     --danger:     #e05244;
@@ -278,7 +278,7 @@ globalStyle.textContent = `
     transition: border-color .18s;
   }
   .mark-input:focus { border-color: var(--accent); }
-  .mark-input::placeholder { color: #A6A0CC; }
+  .mark-input::placeholder { color: #7F9A9F; }
 
   /* section title */
   .section-title {
@@ -399,7 +399,7 @@ globalStyle.textContent = `
   .uni-card-sub { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
   .uni-card .rank-badge { position: static; flex-shrink: 0; align-self: flex-start; }
   .uni-tag--program { background: #F1F2F7; color: var(--text); font-weight: 600; }
-  .uni-tag--exact { background: #ECEAF5; color: #3A465A; border: 1px solid #DDE1EF; font-weight: 600; }
+  .uni-tag--exact { background: #D4E8EA; color: #3A465A; border: 1px solid #DDE1EF; font-weight: 600; }
   .uni-tag--broader { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
   .uni-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .uni-stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }

@@ -17,16 +17,16 @@
   --md-on-p: #FFFFFF;
   --md-soft: #DDE1EF;
   --md-icon: #66749A;
-  --md-ring: #A6A0CC;
+  --md-ring: #7F9A9F;
   --md-ring-bg: #DDE1EF;
-  --md-hero1: #ECEAF5;
+  --md-hero1: #D4E8EA;
   --md-hero2: #F4F5FA;
   --md-shadow: 0 1px 2px rgba(58, 70, 90, 0.04), 0 8px 24px rgba(58, 70, 90, 0.06);
   --md-ok: #2b6e47;
   --md-ok-bg: #e3f1e8;
   --md-warn: #9b3b2e;
   --md-warn-bg: #f8e4df;
-  --md-curve: rgba(166, 160, 204, 0.12);
+  --md-curve: rgba(127, 154, 159, 0.12);
   --md-sky1: #DDE1EF;
   --md-sky2: #F1F2F7;
   --md-bld: #DDE1EF;
@@ -57,7 +57,7 @@ html.dark-mode .md {
   --md-on-p: #191F2B;
   --md-soft: #303B50;
   --md-icon: #91A8C5;
-  --md-ring: #AAA5D5;
+  --md-ring: #B9C9CB;
   --md-ring-bg: #3A465A;
   --md-hero1: #303B50;
   --md-hero2: #252F40;
@@ -66,7 +66,7 @@ html.dark-mode .md {
   --md-ok-bg: #22392d;
   --md-warn: #f2a99c;
   --md-warn-bg: #4a2a26;
-  --md-curve: rgba(170, 165, 213, 0.08);
+  --md-curve: rgba(185, 201, 203, 0.08);
   --md-sky1: #252F40;
   --md-sky2: #3A465A;
   --md-bld: #abafb9;

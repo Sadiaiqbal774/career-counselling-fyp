@@ -149,7 +149,7 @@ html.dark-mode .result-topbar-pill,
 :root[data-theme="dark"] .result-topbar-pill {
   background: rgba(255, 255, 255, 0.06);
   border-color: #303B50;
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 /* 2. TOP MATCH: FULL WIDTH CARD */

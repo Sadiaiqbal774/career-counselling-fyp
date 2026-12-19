@@ -325,7 +325,7 @@ html.dark-mode .auth-brand-name {
 }
 
 html.dark-mode .auth-brand-subtitle {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-hero h1 {
@@ -333,7 +333,7 @@ html.dark-mode .auth-hero h1 {
 }
 
 html.dark-mode .auth-hero p {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-feature-list div {
@@ -347,7 +347,7 @@ html.dark-mode .auth-feature-list h3 {
 }
 
 html.dark-mode .auth-feature-list p {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-card h2 {
@@ -355,7 +355,7 @@ html.dark-mode .auth-card h2 {
 }
 
 html.dark-mode .auth-card-subtitle {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-field label {
@@ -389,7 +389,7 @@ html.dark-mode .auth-secondary-button:hover:not(:disabled) {
 }
 
 html.dark-mode .auth-switch-text {
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-switch-text a {
@@ -529,7 +529,7 @@ html.dark-mode .auth-email-badge {
 html.dark-mode .auth-verification-instructions {
   background: #191F2B;
   border-color: #303B50;
-  color: #A6A0CC;
+  color: #B9C9CB;
 }
 
 html.dark-mode .auth-link-button {

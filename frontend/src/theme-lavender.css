@@ -4,9 +4,9 @@
    Loaded last from index.js, so these tokens win over the older themes.
 
    Light: bg #F4F5FA, card #FFFFFF, secondary #DDE1EF, navy #66749A,
-          lavender #A6A0CC, text #252D42, muted #697386, border #E2E5EF
+          lavender #7F9A9F, text #252D42, muted #697386, border #E2E5EF
    Dark:  bg #191F2B, card #252F40, secondary #303B50, navy #91A8C5,
-          lavender #AAA5D5, text #F1F2F7, muted #B5BDCE, border #3A465A
+          lavender #7F9A9F, text #F1F2F7, muted #B5BDCE, border #3A465A
    ========================================================================== */
 
 /* ---------- Palette ---------- */
@@ -75,8 +75,8 @@ html.dark-mode #root {
   --nl-soft: #303B50;
   --nl-navy: #91A8C5;
   --nl-navy-hover: #A6BAD3;
-  --nl-lav: #AAA5D5;
-  --nl-lav-soft: #343550;
+  --nl-lav: #B9C9CB;
+  --nl-lav-soft: #A9C9CF;
   --nl-text: #F1F2F7;
   --nl-muted: #B5BDCE;
   --nl-border: #3A465A;

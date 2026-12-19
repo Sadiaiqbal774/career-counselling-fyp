@@ -363,9 +363,9 @@ html.dark .saved-card-badge--uni,
 html.dark-mode .saved-card-badge--sch,
 html.dark .saved-card-badge--sch,
 :root[data-theme="dark"] .saved-card-badge--sch {
-  background: rgba(166, 160, 204, 0.2);
-  color: #AAA5D5;
-  border-color: rgba(166, 160, 204, 0.35);
+  background: rgba(185, 201, 203, 0.2);
+  color: #B9C9CB;
+  border-color: rgba(185, 201, 203, 0.35);
 }
 
 html.dark-mode .saved-remove-btn,

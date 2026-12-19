@@ -32,8 +32,8 @@ const careerDescriptions = {
 };
 
 // Existing brown and tan tokens mapped to descending point tiers
-const tierFills = ['url(#bubble0Gradient)', '#A6A0CC', '#cbd0de', '#E2E5EF', '#F1F2F7'];
-const tierDotColors = ['#3A465A', '#A6A0CC', '#cbd0de', '#E2E5EF', '#F1F2F7'];
+const tierFills = ['url(#bubble0Gradient)', '#73AAB4', '#cbd0de', '#E2E5EF', '#F1F2F7'];
+const tierDotColors = ['#3A465A', '#73AAB4', '#cbd0de', '#E2E5EF', '#F1F2F7'];
 const tierTextColors = ['#FFFFFF', '#252F40', '#252F40', '#252F40', '#252F40'];
 
 // Anchors calibrated for 460x280 SVG canvas with >=10px spacing across up to 5 bubbles
@@ -322,7 +322,7 @@ function Result() {
                       stroke = 'rgba(255, 255, 255, 0.2)';
                       strokeWidth = 3;
                     } else if (isSmallest) {
-                      stroke = '#A6A0CC';
+                      stroke = '#73AAB4';
                       strokeWidth = 1.5;
                     }
 
@@ -385,7 +385,7 @@ function Result() {
                           className="result-legend-dot"
                           style={{
                             backgroundColor: dotColor,
-                            border: isSmallest ? '1.5px solid #A6A0CC' : 'none',
+                            border: isSmallest ? '1.5px solid #73AAB4' : 'none',
                             boxSizing: 'border-box',
                           }}
                           aria-hidden="true"
