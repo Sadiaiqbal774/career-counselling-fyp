@@ -43,6 +43,14 @@
   }
 }
 
+/* Homepage hero on laptops: leave room under it so the stats strip (50+, 100+ ...)
+   is fully visible on the first screen instead of being cut off at the bottom. */
+@media (min-width: 961px) {
+  #root .app-shell--user .landing-hero {
+    min-height: max(460px, calc(100vh - 200px));
+  }
+}
+
 /* Phone menu: the homepage navbar had smaller links (11px) and hid the logo subtitle,
    so it looked different from every other page. Match the other pages. */
 @media (max-width: 640px) {

@@ -1991,3 +1991,64 @@ html.dark .landing-section-eyebrow { color: #8EABC7; }
   .landing-preview-card--match,
   .landing-preview-card--skills { animation: none; }
 }
+
+/* Stats strip under the hero: fully visible on the first screen of a laptop,
+   compact on desktop, and a tidy 2 x 2 grid on phones. */
+@media (min-width: 961px) {
+  .landing-hero {
+    padding-top: 28px;
+    padding-bottom: 64px;
+  }
+}
+
+.landing-hero-stats {
+  margin: -40px auto 40px;
+}
+
+.landing-hero-stats .landing-hero__stats {
+  padding: 14px 8px;
+}
+
+.landing-hero-stats .landing-hero__stat {
+  min-height: 52px;
+  padding: 4px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.landing-hero-stats .landing-hero__stat-number {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.landing-hero-stats .landing-hero__stat-label {
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+  .landing-hero-stats {
+    width: calc(100% - 32px);
+    margin: -56px auto 32px;
+  }
+
+  .landing-hero-stats .landing-hero__stats {
+    padding: 6px;
+  }
+
+  .landing-hero-stats .landing-hero__stat {
+    min-height: 0;
+    padding: 14px 12px;
+    align-items: flex-start;
+  }
+
+  .landing-hero-stats .landing-hero__stat-number {
+    font-size: 1.45rem;
+  }
+
+  .landing-hero-stats .landing-hero__stat-label {
+    font-size: 0.74rem;
+  }
+}
