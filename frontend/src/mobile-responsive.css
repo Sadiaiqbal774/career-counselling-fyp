@@ -42,3 +42,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phone menu: the homepage navbar had smaller links (11px) and hid the logo subtitle,
+   so it looked different from every other page. Match the other pages. */
+@media (max-width: 640px) {
+  .app-navbar.app-navbar--landing .career-guide-logo__subtitle {
+    display: block;
+  }
+
+  .app-navbar.app-navbar--landing .app-navbar__nav--open {
+    gap: 0;
+  }
+
+  .app-navbar.app-navbar--landing .app-navbar__nav--open .app-navbar__link {
+    font-size: 14px;
+    padding: 14px 20px;
+  }
+}
